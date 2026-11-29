@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-11-29T09:10:25.222Z",
+  "checkedAt": "2026-11-29T14:29:21.792Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "b78e16742dffcb80061bf2c31f3a5d8c079e9731432101250316c3f12daa8c16",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/46246057461",
+  "sourceSha256": "835cf1bac15da2c33a59a4fcd1206c362da03519e9dbe0f27c2087e3908e5875",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/46273070260",
   "maxAutoDelta": 0.5,
   "catalogueModels": 475,
   "previousCatalogueModels": 475,
