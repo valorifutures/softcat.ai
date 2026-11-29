@@ -88,11 +88,11 @@ export async function runPriceSnapshot({ write = false } = {}) {
   const runId = process.env.GITHUB_RUN_ID;
   const workflowUrl = process.env.GITHUB_REPOSITORY === 'valorifutures/softcat.ai' && /^\d+$/.test(runId ?? '')
     ? `https://github.com/valorifutures/softcat.ai/actions/runs/${runId}` : null;
-  const eventsPath = resolve(root, 'src/data/model-price-events.json');
-  const priceEvents = appendPriceEvents(JSON.parse(await readFile(eventsPath, 'utf8')), plan.checks, checkedAt, workflowUrl);
   const snapshot = { checkedAt, source: PRICE_SOURCE, sourceSha256: createHash('sha256').update(raw).digest('hex'),
     workflowUrl, maxAutoDelta: MAX_PRICE_DELTA, ...plan.summary, checks: plan.checks };
   if (write) {
+    const eventsPath = resolve(root, 'src/data/model-price-events.json');
+    const priceEvents = appendPriceEvents(JSON.parse(await readFile(eventsPath, 'utf8')), plan.checks, checkedAt, workflowUrl);
     const runsPath = resolve(root, 'src/data/pipeline/runs.json');
     const runs = JSON.parse(await readFile(runsPath, 'utf8'));
     if (!Array.isArray(runs)) throw new Error('The run history is not an array. Refusing to replace it.');
