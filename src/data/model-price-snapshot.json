@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-11-29T08:59:05.228Z",
+  "checkedAt": "2026-11-29T09:10:25.222Z",
   "source": "https://openrouter.ai/api/v1/models",
   "sourceSha256": "b78e16742dffcb80061bf2c31f3a5d8c079e9731432101250316c3f12daa8c16",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/46245129769",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/46246057461",
   "maxAutoDelta": 0.5,
   "catalogueModels": 475,
-  "previousCatalogueModels": 476,
-  "catalogueFloor": 381,
+  "previousCatalogueModels": 475,
+  "catalogueFloor": 380,
   "trackedModels": 39,
   "matched": 30,
-  "expectedListedModels": 31,
+  "expectedListedModels": 30,
   "expectedListedMatched": 30,
-  "newlyNotListed": 1,
+  "newlyNotListed": 0,
   "allowedNewlyNotListed": 3,
   "verified": 26,
   "notListed": 9,
   "reviewNeeded": 4,
   "unverified": 0,
-  "priceChanges": 1,
+  "priceChanges": 0,
   "checks": [
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -447,8 +447,8 @@
       "id": "moonshotai/kimi-k2",
       "status": "not-listed",
       "previous": {
-        "inputPrice": 0.57,
-        "outputPrice": 2.3
+        "inputPrice": null,
+        "outputPrice": null
       },
       "quoted": {
         "inputPrice": null,
