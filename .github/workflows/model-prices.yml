@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/model-prices.yml'
       - 'scripts/model-price-snapshot.mjs'
+      - 'src/lib/model-price-events.mjs'
 
 concurrency:
   group: model-price-snapshot
@@ -62,7 +63,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/data/models.json src/data/model-price-snapshot.json src/data/pipeline/runs.json
+          git add src/data/models.json src/data/model-price-snapshot.json src/data/model-price-events.json src/data/pipeline/runs.json
           TREE="$(git write-tree)"
           CANDIDATE="$(git commit-tree "$TREE" -p "$BASE_SHA" -m "data: record model price snapshot $GITHUB_RUN_ID")"
           git update-ref refs/heads/price-snapshot-candidate "$CANDIDATE"
@@ -114,7 +115,7 @@ jobs:
           test "$(git show -s --format=%P "$CANDIDATE_SHA")" = "$BASE_SHA"
           while IFS= read -r FILE; do
             case "$FILE" in
-              src/data/models.json|src/data/model-price-snapshot.json|src/data/pipeline/runs.json) ;;
+              src/data/models.json|src/data/model-price-snapshot.json|src/data/model-price-events.json|src/data/pipeline/runs.json) ;;
               *) echo "Unexpected candidate path: $FILE" >&2; exit 1 ;;
             esac
             test "$(git ls-tree "$CANDIDATE_SHA" -- "$FILE" | cut -d ' ' -f 1)" = '100644'

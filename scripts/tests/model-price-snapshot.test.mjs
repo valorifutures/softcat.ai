@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pricePerMillion, planPriceSnapshot, PRICE_SOURCE } from '../model-price-snapshot.mjs';
+import { readFile } from 'node:fs/promises';
+import { pricePerMillion, planPriceSnapshot, runPriceSnapshot, PRICE_SOURCE } from '../model-price-snapshot.mjs';
 
 const checkedAt = '2026-09-13T00:35:00Z';
 const roster = () => Array.from({ length: 5 }, (_, i) => ({ id: `example/model-${i}`, name: `Model ${i}`, provider: 'Example', context: { status: 'reported', catalogueTokens: 128000, providerTokens: 64000, outputTokens: 16000, checkedAt: '2026-09-13T02:31:34Z', source: 'https://openrouter.ai/api/v1/models' },
@@ -92,4 +93,31 @@ test('empty, incomplete or ambiguous catalogues fail before producing an update 
   }
   assert.throws(() => planPriceSnapshot([...roster(), roster()[0]], data, checkedAt));
   assert.throws(() => planPriceSnapshot(roster(), data, 'not a date'));
+});
+
+test('a local read-only check can report a proposed verified change without a publication receipt', async () => {
+  const models = JSON.parse(await readFile(new URL('../../src/data/models.json', import.meta.url), 'utf8'));
+  const listed = models.filter(model => model.pricingStatus !== 'not-listed');
+  const target = listed.find(model => Number.isFinite(model.inputPrice) && model.inputPrice > 0 && !model.lockedFields?.includes('inputPrice'));
+  const data = listed.map(model => ({ id: model.id, pricing: {
+    prompt: String(model.inputPrice / 1_000_000), completion: String(model.outputPrice / 1_000_000),
+  } }));
+  data.find(entry => entry.id === target.id).pricing.prompt = String(target.inputPrice * 1.1 / 1_000_000);
+  while (data.length < 476) data.push({ id: `test/untracked-${data.length}`, pricing: { prompt: '0', completion: '0' } });
+
+  const originalFetch = globalThis.fetch;
+  const originalRunId = process.env.GITHUB_RUN_ID;
+  const originalRepository = process.env.GITHUB_REPOSITORY;
+  globalThis.fetch = async () => ({ ok: true, text: async () => JSON.stringify({ data }) });
+  delete process.env.GITHUB_RUN_ID;
+  delete process.env.GITHUB_REPOSITORY;
+  try {
+    const snapshot = await runPriceSnapshot({ write: false });
+    assert.equal(snapshot.workflowUrl, null);
+    assert.ok(snapshot.priceChanges >= 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalRunId === undefined) delete process.env.GITHUB_RUN_ID; else process.env.GITHUB_RUN_ID = originalRunId;
+    if (originalRepository === undefined) delete process.env.GITHUB_REPOSITORY; else process.env.GITHUB_REPOSITORY = originalRepository;
+  }
 });

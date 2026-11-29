@@ -1,0 +1,842 @@
+[
+  {
+    "type": "changed",
+    "modelId": "meta-llama/llama-4-maverick",
+    "checkedAt": "2026-09-15T10:21:30.907Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/34957491798",
+    "previous": {
+      "inputPrice": 0.2,
+      "outputPrice": 0.696
+    },
+    "applied": {
+      "inputPrice": 0.1875,
+      "outputPrice": 0.6525
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "nvidia/nemotron-3-super-120b-a12b",
+    "checkedAt": "2026-09-15T10:21:30.907Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/34957491798",
+    "previous": {
+      "inputPrice": 0.085,
+      "outputPrice": 0.4
+    },
+    "applied": {
+      "inputPrice": 0.08,
+      "outputPrice": 0.45
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-35b-a3b",
+    "checkedAt": "2026-09-21T11:00:43.489Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/35591730008",
+    "previous": {
+      "inputPrice": 0.1,
+      "outputPrice": 0.9
+    },
+    "applied": {
+      "inputPrice": 0.15,
+      "outputPrice": 1
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "meta-llama/llama-4-maverick",
+    "checkedAt": "2026-09-21T11:00:43.489Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/35591730008",
+    "previous": {
+      "inputPrice": 0.1875,
+      "outputPrice": 0.6525
+    },
+    "applied": {
+      "inputPrice": 0.2,
+      "outputPrice": 0.8
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "meta-llama/llama-4-maverick",
+    "checkedAt": "2026-09-22T10:15:04.657Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/35714906288",
+    "previous": {
+      "inputPrice": 0.2,
+      "outputPrice": 0.8
+    },
+    "applied": {
+      "inputPrice": 0.1875,
+      "outputPrice": 0.6525
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-09-23T10:14:19.123Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/35847594819",
+    "previous": {
+      "inputPrice": 0.3,
+      "outputPrice": 2
+    },
+    "applied": {
+      "inputPrice": 0.32,
+      "outputPrice": 2.7
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2",
+    "checkedAt": "2026-09-24T10:25:09.656Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/35987069672",
+    "previous": {
+      "inputPrice": 0.255,
+      "outputPrice": 1.02
+    },
+    "applied": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    }
+  },
+  {
+    "type": "newly-available",
+    "modelId": "mistralai/mistral-large-2512",
+    "checkedAt": "2026-09-25T10:28:12.668Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36124115562",
+    "previous": {
+      "inputPrice": null,
+      "outputPrice": null
+    },
+    "applied": {
+      "inputPrice": 0.5,
+      "outputPrice": 1.5
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-09-25T10:28:12.668Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36124115562",
+    "previous": {
+      "inputPrice": 0.966,
+      "outputPrice": 3.036
+    },
+    "applied": {
+      "inputPrice": 0.9646,
+      "outputPrice": 3.0316
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-09-26T10:08:45.189Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36234883590",
+    "previous": {
+      "inputPrice": 0.32,
+      "outputPrice": 2.7
+    },
+    "applied": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2",
+    "checkedAt": "2026-09-27T10:41:29.855Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36313330410",
+    "previous": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    },
+    "applied": {
+      "inputPrice": 0.255,
+      "outputPrice": 1.02
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2.7",
+    "checkedAt": "2026-09-27T10:41:29.855Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36313330410",
+    "previous": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    },
+    "applied": {
+      "inputPrice": 0.21,
+      "outputPrice": 0.84
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "deepseek/deepseek-chat-v3-0324",
+    "checkedAt": "2026-09-28T11:55:27.425Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36418543340",
+    "previous": {
+      "inputPrice": 0.25,
+      "outputPrice": 1
+    },
+    "applied": {
+      "inputPrice": 0.29,
+      "outputPrice": 1.14
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2",
+    "checkedAt": "2026-09-28T11:55:27.425Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36418543340",
+    "previous": {
+      "inputPrice": 0.255,
+      "outputPrice": 1.02
+    },
+    "applied": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2.7",
+    "checkedAt": "2026-09-28T11:55:27.425Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36418543340",
+    "previous": {
+      "inputPrice": 0.21,
+      "outputPrice": 0.84
+    },
+    "applied": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "moonshotai/kimi-k2.6",
+    "checkedAt": "2026-09-28T11:55:27.425Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36418543340",
+    "previous": {
+      "inputPrice": 0.95,
+      "outputPrice": 4
+    },
+    "applied": {
+      "inputPrice": 0.65,
+      "outputPrice": 3.41
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-09-28T11:55:27.425Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36418543340",
+    "previous": {
+      "inputPrice": 0.9646,
+      "outputPrice": 3.0316
+    },
+    "applied": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2.7",
+    "checkedAt": "2026-09-29T11:30:47.986Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36562175600",
+    "previous": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    },
+    "applied": {
+      "inputPrice": 0.21,
+      "outputPrice": 0.84
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "moonshotai/kimi-k2.6",
+    "checkedAt": "2026-10-01T11:46:05.855Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36857401637",
+    "previous": {
+      "inputPrice": 0.65,
+      "outputPrice": 3.41
+    },
+    "applied": {
+      "inputPrice": 0.43415,
+      "outputPrice": 1.828
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-10-01T11:46:05.855Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/36857401637",
+    "previous": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    },
+    "applied": {
+      "inputPrice": 0.9646,
+      "outputPrice": 3.0316
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-10-03T10:33:11.627Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37116769807",
+    "previous": {
+      "inputPrice": 0.9646,
+      "outputPrice": 3.0316
+    },
+    "applied": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "deepseek/deepseek-chat-v3-0324",
+    "checkedAt": "2026-10-04T11:15:32.038Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37198104184",
+    "previous": {
+      "inputPrice": 0.29,
+      "outputPrice": 1.14
+    },
+    "applied": {
+      "inputPrice": 0.25,
+      "outputPrice": 1
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-10-05T12:32:37.290Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37310228649",
+    "previous": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.2
+    },
+    "applied": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.25
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "deepseek/deepseek-chat-v3-0324",
+    "checkedAt": "2026-10-05T12:32:37.290Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37310228649",
+    "previous": {
+      "inputPrice": 0.25,
+      "outputPrice": 1
+    },
+    "applied": {
+      "inputPrice": 0.29,
+      "outputPrice": 1.14
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-10-07T11:57:10.570Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37617548261",
+    "previous": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.25
+    },
+    "applied": {
+      "inputPrice": 0.3,
+      "outputPrice": 2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "moonshotai/kimi-k2.6",
+    "checkedAt": "2026-10-07T11:57:10.570Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37617548261",
+    "previous": {
+      "inputPrice": 0.43415,
+      "outputPrice": 1.828
+    },
+    "applied": {
+      "inputPrice": 0.465,
+      "outputPrice": 2.45
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-10-07T11:57:10.570Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37617548261",
+    "previous": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    },
+    "applied": {
+      "inputPrice": 0.966,
+      "outputPrice": 3.036
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "nvidia/nemotron-3-super-120b-a12b",
+    "checkedAt": "2026-10-08T12:12:03.928Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37775163264",
+    "previous": {
+      "inputPrice": 0.08,
+      "outputPrice": 0.45
+    },
+    "applied": {
+      "inputPrice": 0.085,
+      "outputPrice": 0.4
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "nvidia/nemotron-3-super-120b-a12b",
+    "checkedAt": "2026-10-09T12:03:25.915Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/37927547552",
+    "previous": {
+      "inputPrice": 0.085,
+      "outputPrice": 0.4
+    },
+    "applied": {
+      "inputPrice": 0.08,
+      "outputPrice": 0.45
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-10-10T11:19:52.837Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38048007657",
+    "previous": {
+      "inputPrice": 0.3,
+      "outputPrice": 2.7
+    },
+    "applied": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-35b-a3b",
+    "checkedAt": "2026-10-11T11:33:14.742Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38135966594",
+    "previous": {
+      "inputPrice": 0.15,
+      "outputPrice": 1
+    },
+    "applied": {
+      "inputPrice": 0.1,
+      "outputPrice": 0.95
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "moonshotai/kimi-k2.6",
+    "checkedAt": "2026-10-11T11:33:14.742Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38135966594",
+    "previous": {
+      "inputPrice": 0.465,
+      "outputPrice": 2.45
+    },
+    "applied": {
+      "inputPrice": 0.65,
+      "outputPrice": 3.41
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2.7",
+    "checkedAt": "2026-10-13T12:54:03.050Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38400707026",
+    "previous": {
+      "inputPrice": 0.21,
+      "outputPrice": 0.84
+    },
+    "applied": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2",
+    "checkedAt": "2026-10-14T10:30:23.925Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38550008920",
+    "previous": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    },
+    "applied": {
+      "inputPrice": 0.255,
+      "outputPrice": 1.02
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-10-14T10:30:23.925Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38550008920",
+    "previous": {
+      "inputPrice": 0.966,
+      "outputPrice": 3.036
+    },
+    "applied": {
+      "inputPrice": 1.33,
+      "outputPrice": 4.18
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-35b-a3b",
+    "checkedAt": "2026-10-15T10:14:15.332Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38718780793",
+    "previous": {
+      "inputPrice": 0.1,
+      "outputPrice": 0.95
+    },
+    "applied": {
+      "inputPrice": 0.15,
+      "outputPrice": 1
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-10-15T10:14:15.332Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38718780793",
+    "previous": {
+      "inputPrice": 1.33,
+      "outputPrice": 4.18
+    },
+    "applied": {
+      "inputPrice": 0.966,
+      "outputPrice": 3.036
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-10-16T10:03:32.309Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/38884642158",
+    "previous": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.2
+    },
+    "applied": {
+      "inputPrice": 0.25,
+      "outputPrice": 2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-35b-a3b",
+    "checkedAt": "2026-10-20T10:21:01.528Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/39407270550",
+    "previous": {
+      "inputPrice": 0.15,
+      "outputPrice": 1
+    },
+    "applied": {
+      "inputPrice": 0.1,
+      "outputPrice": 0.95
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-10-21T10:30:00.918Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/39584993290",
+    "previous": {
+      "inputPrice": 0.966,
+      "outputPrice": 3.036
+    },
+    "applied": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-10-27T10:50:28.646Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/40491536284",
+    "previous": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    },
+    "applied": {
+      "inputPrice": 0.966,
+      "outputPrice": 3.036
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-10-28T11:31:56.706Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/40680642645",
+    "previous": {
+      "inputPrice": 0.32,
+      "outputPrice": 2
+    },
+    "applied": {
+      "inputPrice": 0.45,
+      "outputPrice": 2.7
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-35b-a3b",
+    "checkedAt": "2026-10-28T11:31:56.706Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/40680642645",
+    "previous": {
+      "inputPrice": 0.1,
+      "outputPrice": 0.95
+    },
+    "applied": {
+      "inputPrice": 0.1,
+      "outputPrice": 0.9
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-10-28T11:31:56.706Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/40680642645",
+    "previous": {
+      "inputPrice": 0.966,
+      "outputPrice": 3.036
+    },
+    "applied": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-10-30T11:33:28.877Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/41048886437",
+    "previous": {
+      "inputPrice": 0.45,
+      "outputPrice": 2.7
+    },
+    "applied": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-10-31T11:07:40.358Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/41195535291",
+    "previous": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.2
+    },
+    "applied": {
+      "inputPrice": 0.45,
+      "outputPrice": 2.7
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-11-10T08:49:45.112Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/42785649634",
+    "previous": {
+      "inputPrice": 0.45,
+      "outputPrice": 2.7
+    },
+    "applied": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.2
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "minimax/minimax-m2.7",
+    "checkedAt": "2026-11-10T08:49:45.112Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/42785649634",
+    "previous": {
+      "inputPrice": 0.3,
+      "outputPrice": 1.2
+    },
+    "applied": {
+      "inputPrice": 0.21,
+      "outputPrice": 0.84
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "nvidia/nemotron-3-super-120b-a12b",
+    "checkedAt": "2026-11-10T08:49:45.112Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/42785649634",
+    "previous": {
+      "inputPrice": 0.08,
+      "outputPrice": 0.45
+    },
+    "applied": {
+      "inputPrice": 0.075,
+      "outputPrice": 0.4
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-11-11T12:54:29.075Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/43024351062",
+    "previous": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    },
+    "applied": {
+      "inputPrice": 1.33,
+      "outputPrice": 4.18
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-11-12T13:56:45.037Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/43232107825",
+    "previous": {
+      "inputPrice": 1.33,
+      "outputPrice": 4.18
+    },
+    "applied": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-11-19T14:38:38.556Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/44545938911",
+    "previous": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    },
+    "applied": {
+      "inputPrice": 1.19,
+      "outputPrice": 3.74
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "deepseek/deepseek-chat-v3-0324",
+    "checkedAt": "2026-11-21T13:39:44.211Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/44909948420",
+    "previous": {
+      "inputPrice": 0.29,
+      "outputPrice": 1.14
+    },
+    "applied": {
+      "inputPrice": 0.25,
+      "outputPrice": 1
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-11-21T13:39:44.211Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/44909948420",
+    "previous": {
+      "inputPrice": 1.19,
+      "outputPrice": 3.74
+    },
+    "applied": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-35b-a3b",
+    "checkedAt": "2026-11-23T16:22:50.976Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/45215787514",
+    "previous": {
+      "inputPrice": 0.1,
+      "outputPrice": 0.9
+    },
+    "applied": {
+      "inputPrice": 0.05,
+      "outputPrice": 0.7
+    }
+  },
+  {
+    "type": "newly-available",
+    "modelId": "moonshotai/kimi-k2",
+    "checkedAt": "2026-11-27T15:29:38.634Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/46025323284",
+    "previous": {
+      "inputPrice": null,
+      "outputPrice": null
+    },
+    "applied": {
+      "inputPrice": 0.57,
+      "outputPrice": 2.3
+    }
+  }
+]

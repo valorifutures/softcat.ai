@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve, dirname } from 'node:path';
+import { appendPriceEvents } from '../src/lib/model-price-events.mjs';
 
 export const PRICE_SOURCE = 'https://openrouter.ai/api/v1/models';
 export const MAX_PRICE_DELTA = 0.5;
@@ -90,6 +91,8 @@ export async function runPriceSnapshot({ write = false } = {}) {
   const snapshot = { checkedAt, source: PRICE_SOURCE, sourceSha256: createHash('sha256').update(raw).digest('hex'),
     workflowUrl, maxAutoDelta: MAX_PRICE_DELTA, ...plan.summary, checks: plan.checks };
   if (write) {
+    const eventsPath = resolve(root, 'src/data/model-price-events.json');
+    const priceEvents = appendPriceEvents(JSON.parse(await readFile(eventsPath, 'utf8')), plan.checks, checkedAt, workflowUrl);
     const runsPath = resolve(root, 'src/data/pipeline/runs.json');
     const runs = JSON.parse(await readFile(runsPath, 'utf8'));
     if (!Array.isArray(runs)) throw new Error('The run history is not an array. Refusing to replace it.');
@@ -100,13 +103,14 @@ export async function runPriceSnapshot({ write = false } = {}) {
       duration_s: Math.round((Date.now() - start) / 100) / 10, feeds_scanned: 1, items_found: plan.summary.catalogueModels,
       items_rejected: plan.summary.reviewNeeded + plan.summary.unverified, items_published: 1,
       model: '', cost_usd: 0, input_tokens: 0, output_tokens: 0,
-      output_files: ['src/data/models.json', 'src/data/model-price-snapshot.json'],
+      output_files: ['src/data/models.json', 'src/data/model-price-snapshot.json', 'src/data/model-price-events.json'],
       models_checked: models.length, models_verified: plan.summary.verified, models_not_listed: plan.summary.notListed,
       ...(workflowUrl ? { workflow_url: workflowUrl } : {}) };
     const json = value => JSON.stringify(value, null, 2) + '\n';
     // All parsing and catalogue checks finish before any file is changed.
     await writeFile(modelsPath, json(plan.models));
     await writeFile(snapshotPath, json(snapshot));
+    await writeFile(eventsPath, json(priceEvents));
     await writeFile(runsPath, json([...history, run]));
   }
   console.log(JSON.stringify({ write, checkedAt, ...plan.summary, workflowUrl }));

@@ -6,7 +6,9 @@ import allRuns from '../data/pipeline/runs.json';
 import allBots from '../data/pipeline/bots.json';
 import allModels from '../data/models.json';
 import priceSnapshot from '../data/model-price-snapshot.json';
-import { timestamp, newestRun, firstRunAfter, overdueHours, runsInWindow, formatRecordedTime, priceRunDetail, heldPriceChecks, appliedPriceChanges, newlyPricedModels, publishedRunCount, runStatusLabel } from '../lib/pipeline-status.mjs';
+import allPriceEvents from '../data/model-price-events.json';
+import { timestamp, newestRun, firstRunAfter, overdueHours, runsInWindow, formatRecordedTime, priceRunDetail, heldPriceChecks, publishedRunCount, runStatusLabel } from '../lib/pipeline-status.mjs';
+import { recentPriceEvents } from '../lib/model-price-events.mjs';
 
 const snapshot = new Date();
 const botMap = Object.fromEntries(allBots.map((bot) => [bot.id, bot]));
@@ -16,8 +18,7 @@ const runs = [...allRuns].filter((run) => Number.isFinite(timestamp(run.timestam
 const recentRuns = runsInWindow(runs, snapshot.getTime());
 const publishedRuns = publishedRunCount(recentRuns);
 const heldPrices = heldPriceChecks(priceSnapshot);
-const appliedPrices = appliedPriceChanges(priceSnapshot);
-const newPrices = newlyPricedModels(priceSnapshot);
+const priceEvents = recentPriceEvents(allPriceEvents, 6);
 const costedRuns = recentRuns.filter((run) => run.cost_usd != null);
 const totalCost = costedRuns.reduce((sum, run) => sum + run.cost_usd, 0);
 const lastRun = newestRun(runs);
@@ -86,36 +87,24 @@ const currentSchedule = [
       {!!costedRuns.length && <p class="mt-4 text-xs text-text-muted">Cost data exists for {costedRuns.length} of {recentRuns.length} runs. It excludes hosting and unlogged activity.</p>}
     </section>
 
-    {!!appliedPrices.length && <section class="mb-12" aria-labelledby="applied-prices-heading">
-      <h2 id="applied-prices-heading" class="font-mono text-lg text-text-bright mb-2">Verified price changes published</h2>
-      <p class="text-sm text-text-muted mb-5 max-w-3xl leading-relaxed">These latest catalogue changes passed the automatic checks and updated the prices used by our calculators.</p>
+    {!!priceEvents.length && <section class="mb-12" aria-labelledby="price-events-heading">
+      <h2 id="price-events-heading" class="font-mono text-lg text-text-bright mb-2">Recent verified price updates</h2>
+      <p class="text-sm text-text-muted mb-5 max-w-3xl leading-relaxed">These catalogue updates passed the automatic checks and changed the prices used by our calculators. Each receipt stays here after later checks find no change.</p>
       <div class="grid md:grid-cols-2 gap-4">
-        {appliedPrices.map((check) => <article class="rounded-lg border border-neon-green/30 bg-neon-green/5 p-5">
-          <h3 class="font-mono text-base text-text-bright">{modelMap[check.id]?.name ?? check.id}</h3>
-          <p class="mt-1 break-all font-mono text-xs text-text-muted">{check.id}</p>
+        {priceEvents.map((event) => <article class="rounded-lg border border-neon-green/30 bg-neon-green/5 p-5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <h3 class="font-mono text-base text-text-bright">{modelMap[event.modelId]?.name ?? event.modelId}</h3>
+            <span class="rounded border border-neon-green/30 px-2 py-1 font-mono text-[0.68rem] uppercase tracking-wide text-neon-green">{event.type === 'newly-available' ? 'First verified price' : 'Verified change'}</span>
+          </div>
+          <p class="mt-1 break-all font-mono text-xs text-text-muted">{event.modelId}</p>
           <dl class="mt-4 grid gap-3 text-sm">
-            <div class="flex flex-wrap items-baseline justify-between gap-2"><dt class="text-text-muted">Input USD / 1M</dt><dd class="font-mono text-text-primary"><span class="line-through text-text-muted">{priceLabel(check.previous.inputPrice)}</span> → {priceLabel(check.applied.inputPrice)}</dd></div>
-            <div class="flex flex-wrap items-baseline justify-between gap-2"><dt class="text-text-muted">Output USD / 1M</dt><dd class="font-mono text-text-primary"><span class="line-through text-text-muted">{priceLabel(check.previous.outputPrice)}</span> → {priceLabel(check.applied.outputPrice)}</dd></div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2"><dt class="text-text-muted">Input USD / 1M</dt><dd class="font-mono text-text-primary">{event.type === 'changed' && <><span class="line-through text-text-muted">{priceLabel(event.previous.inputPrice)}</span> → </>}{priceLabel(event.applied.inputPrice)}</dd></div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2"><dt class="text-text-muted">Output USD / 1M</dt><dd class="font-mono text-text-primary">{event.type === 'changed' && <><span class="line-through text-text-muted">{priceLabel(event.previous.outputPrice)}</span> → </>}{priceLabel(event.applied.outputPrice)}</dd></div>
           </dl>
+          <p class="mt-4 text-xs text-text-muted">Checked <RecordedTime value={event.checkedAt} relative={false} />. <a class="text-neon-cyan underline underline-offset-4" href={event.workflowUrl}>Inspect the workflow run ↗</a></p>
         </article>)}
       </div>
-      <p class="mt-4 text-xs text-text-muted leading-relaxed">Checked <RecordedTime value={priceSnapshot.checkedAt} relative={false} /> against OpenRouter's public catalogue. {priceWorkflow && <a class="text-neon-cyan underline underline-offset-4" href={priceWorkflow}>Inspect the snapshot run ↗</a>}</p>
-    </section>}
-
-    {!!newPrices.length && <section class="mb-12" aria-labelledby="new-prices-heading">
-      <h2 id="new-prices-heading" class="font-mono text-lg text-text-bright mb-2">Verified prices newly available</h2>
-      <p class="text-sm text-text-muted mb-5 max-w-3xl leading-relaxed">These tracked models previously had no published rates in our catalogue. The latest check supplied both input and output prices, so our calculators can now use them.</p>
-      <div class="grid md:grid-cols-2 gap-4">
-        {newPrices.map((check) => <article class="rounded-lg border border-neon-green/30 bg-neon-green/5 p-5">
-          <h3 class="font-mono text-base text-text-bright">{modelMap[check.id]?.name ?? check.id}</h3>
-          <p class="mt-1 break-all font-mono text-xs text-text-muted">{check.id}</p>
-          <dl class="mt-4 grid gap-3 text-sm">
-            <div class="flex flex-wrap items-baseline justify-between gap-2"><dt class="text-text-muted">Input USD / 1M</dt><dd class="font-mono text-text-primary">{priceLabel(check.applied.inputPrice)}</dd></div>
-            <div class="flex flex-wrap items-baseline justify-between gap-2"><dt class="text-text-muted">Output USD / 1M</dt><dd class="font-mono text-text-primary">{priceLabel(check.applied.outputPrice)}</dd></div>
-          </dl>
-        </article>)}
-      </div>
-      <p class="mt-4 text-xs text-text-muted leading-relaxed">Checked <RecordedTime value={priceSnapshot.checkedAt} relative={false} /> against OpenRouter's public catalogue. {priceWorkflow && <a class="text-neon-cyan underline underline-offset-4" href={priceWorkflow}>Inspect the snapshot run ↗</a>}</p>
+      <p class="mt-4 text-xs text-text-muted leading-relaxed">Receipts are append-only and come from OpenRouter's public catalogue. The latest six are shown.</p>
     </section>}
 
     {!!heldPrices.length && <section class="mb-12" aria-labelledby="held-prices-heading">

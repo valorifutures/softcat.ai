@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { contextRecordErrors } from '../src/lib/model-context.mjs';
 import { weightRecordErrors } from '../src/lib/model-weights.mjs';
+import { validatePriceEvents } from '../src/lib/model-price-events.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -28,6 +29,7 @@ const models = JSON.parse(readFileSync(join(root, 'src/data/models.json'), 'utf8
 if (!Array.isArray(models) || models.length === 0) {
   errors.push('models.json: must be a non-empty array');
 }
+
 const seen = new Set();
 for (const m of models) {
   const at = `models.json[${m.id ?? '?'}]`;
@@ -69,6 +71,9 @@ for (const m of models) {
     }
   }
 }
+
+const priceEvents = JSON.parse(readFileSync(join(root, 'src/data/model-price-events.json'), 'utf8'));
+for (const error of validatePriceEvents(priceEvents, { modelIds: seen })) errors.push(`model-price-events.json: ${error}`);
 
 // ---- tools-manifest.json ----------------------------------------------------
 const manifest = JSON.parse(readFileSync(join(root, 'src/data/tools-manifest.json'), 'utf8'));
