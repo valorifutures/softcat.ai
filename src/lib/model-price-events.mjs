@@ -78,3 +78,13 @@ export function recentPriceEvents(events, limit = 6) {
   return Array.isArray(events) ? events.filter(event => priceEventErrors(event).length === 0)
     .toSorted((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt)).slice(0, limit) : [];
 }
+
+export function priceEventCurrentStatus(event, model) {
+  if (!event || !model || event.modelId !== model.id) return 'Current status unavailable';
+  if (model.pricingStatus === 'not-listed') return 'Not listed in the latest catalogue';
+  if (model.pricingStatus === 'review-needed') return 'Latest catalogue quote held for review';
+  if (model.pricingStatus === 'unverified') return 'Latest catalogue price incomplete';
+  if (model.pricingStatus !== 'verified' || !finitePrices(model)) return 'Current status unavailable';
+  return PRICE_FIELDS.every(field => model[field] === event.applied?.[field])
+    ? 'Matches the latest verified price' : 'Superseded by a later verified price';
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { appendPriceEvents, priceEventsFromChecks, recentPriceEvents, validatePriceEvents } from '../../src/lib/model-price-events.mjs';
+import { appendPriceEvents, priceEventCurrentStatus, priceEventsFromChecks, recentPriceEvents, validatePriceEvents } from '../../src/lib/model-price-events.mjs';
 
 const source = 'https://openrouter.ai/api/v1/models';
 const workflow = 'https://github.com/valorifutures/softcat.ai/actions/runs/12345';
@@ -47,4 +47,14 @@ test('returns the newest valid receipts without exposing malformed entries', () 
   const malformed = { ...changed, workflowUrl: 'javascript:alert(1)' };
   assert.deepEqual(recentPriceEvents([changed, malformed, newer], 1), [newer]);
   assert.deepEqual(recentPriceEvents([changed], -1), []);
+});
+
+test('keeps a historical receipt distinct from the latest catalogue status', () => {
+  const model = { id: changed.modelId, pricingStatus: 'verified', inputPrice: 1.5, outputPrice: 2 };
+  assert.equal(priceEventCurrentStatus(changed, model), 'Matches the latest verified price');
+  assert.equal(priceEventCurrentStatus(changed, { ...model, outputPrice: 3 }), 'Superseded by a later verified price');
+  assert.equal(priceEventCurrentStatus(changed, { ...model, pricingStatus: 'not-listed', inputPrice: null, outputPrice: null }), 'Not listed in the latest catalogue');
+  assert.equal(priceEventCurrentStatus(changed, { ...model, pricingStatus: 'review-needed' }), 'Latest catalogue quote held for review');
+  assert.equal(priceEventCurrentStatus(changed, { ...model, pricingStatus: 'unverified', outputPrice: null }), 'Latest catalogue price incomplete');
+  assert.equal(priceEventCurrentStatus(changed, null), 'Current status unavailable');
 });
