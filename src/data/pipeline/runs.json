@@ -1822,5 +1822,30 @@
     "models_verified": 27,
     "models_not_listed": 8,
     "workflow_url": "https://github.com/valorifutures/softcat.ai/actions/runs/46154741186"
+  },
+  {
+    "bot": "model_bot",
+    "job": "prices",
+    "runner": "github-actions",
+    "timestamp": "2026-11-29T08:59:05.228Z",
+    "status": "partial",
+    "duration_s": 0.1,
+    "feeds_scanned": 1,
+    "items_found": 475,
+    "items_rejected": 4,
+    "items_published": 1,
+    "model": "",
+    "cost_usd": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "output_files": [
+      "src/data/models.json",
+      "src/data/model-price-snapshot.json",
+      "src/data/model-price-events.json"
+    ],
+    "models_checked": 39,
+    "models_verified": 26,
+    "models_not_listed": 9,
+    "workflow_url": "https://github.com/valorifutures/softcat.ai/actions/runs/46245129769"
   }
 ]
