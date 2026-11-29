@@ -2699,3 +2699,70 @@ No duplicate refresh was launched. The operating guide remains on main and the
 Feral workflow remains manual-only. No Horizon prediction, review date, Feral
 creative file, archive, retired generator, editorial content or price datum
 changed in this maintenance batch.
+
+## 29 November 2026, keep verified price receipts after the next refresh
+
+Pipeline derived its verified price-change and first-price receipts from only the
+latest daily snapshot. The next unchanged snapshot therefore removed the public
+evidence for a real earlier change. Kimi K2's first verified $0.57 input and
+$2.30 output prices disappeared from the receipt view when the model later left
+the catalogue, even though the checked historical event remained relevant.
+
+[PR #334](https://github.com/valorifutures/softcat.ai/pull/334) adds an
+append-only archive derived from 76 committed snapshots. Its 56 verified events
+retain the model, previous and applied rates, exact check time and workflow URL.
+The daily owner validates and appends events only during a write run; a read-only
+local check can still report a proposed change without fabricating a GitHub
+receipt. Pipeline now shows the six most recent durable receipts.
+
+The initial review found that the read-only snapshot command would reject a real
+proposed change because no workflow receipt exists outside GitHub Actions. That
+path was corrected and covered with a 476-entry catalogue integration fixture
+before publication. The exact corrected head
+`a1eb3a80b922318b47d5bd9c90e53679dcfd1c7e` passed
+[hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/46244875903)
+with no remaining review findings and merged as
+`c81a969d040f8552d7d99cb6e09deb294c4e76a3`.
+[Pages run 46245129821](https://github.com/valorifutures/softcat.ai/actions/runs/46245129821)
+passed for that merge.
+
+[PR #335](https://github.com/valorifutures/softcat.ai/pull/335) makes the
+historical meaning explicit. Every receipt now states whether it matches the
+latest verified price, has been superseded, is held for review, is incomplete or
+is no longer listed. This prevents an old receipt from looking like a current
+quote. Exact head `5f0e1c4ccda1b41bd2108ae776743a4876d267c4` passed
+[hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/46245832623)
+with no review findings and merged as
+`3737a2830e8444a0387003e4b13b5b1e2a73bcce`.
+[Pages run 46246057455](https://github.com/valorifutures/softcat.ai/actions/runs/46246057455)
+passed for that release.
+
+Local validation for the archive passed 245 JavaScript tests, 31 Python
+publication tests, 141 bot tests, every content/data/Horizon validator, the
+653-page production build and the offline audit. The audit checked 34,454
+internal links, 3,355 assets or metadata references and 46,883 accessibility and
+document elements with zero errors. The current-status clarification then
+passed 14 focused tests, the tools-data validator, production build, offline
+audit and every required hosted job.
+
+The live [Pipeline](https://softcat.ai/pipeline/) renders the durable archive,
+six recent receipts and explicit historical wording. Kimi K2's retained first
+price now says “Not listed in the latest catalogue,” agreeing with the live
+model comparison instead of implying that $0.57 and $2.30 remain current. The
+document has no duplicate IDs. Home, Pipeline, model comparison, Horizon,
+Feral, tools, prompts and glossary routes returned HTTP 200 after deployment.
+Narrow-viewport rendering and physical touch were not available for verification
+in this runtime.
+
+The code changes automatically triggered the repository's price owner through
+its declared workflow paths; no manual duplicate refresh was launched. The final
+[owner run 46246057461](https://github.com/valorifutures/softcat.ai/actions/runs/46246057461)
+checked 475 catalogue models at 29 November 2026 09:10 UTC: 39 tracked, 30
+matched, 26 verified, nine not listed, four held for review, none unverified and
+no applied price change. It published data commit
+`229aea8948fc2e6aba0605d024fb8a5a52cd2f3b`, and the event archive remained at
+56 records after the refresh.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml` is
+still manual-only. No Horizon prediction or review date, Feral creative file,
+archived News or Radar output, retired generator or editorial forecast changed.

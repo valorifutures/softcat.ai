@@ -1,28 +1,49 @@
 {
-  "updated_at": "2026-11-28T09:03:30Z",
+  "updated_at": "2026-11-29T09:18:01Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "b2fdb3392c4e00999945e126479926d52ec58a50",
-    "at": "2026-11-28T09:00:46Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/46128205704"
+    "sha": "229aea8948fc2e6aba0605d024fb8a5a52cd2f3b",
+    "at": "2026-11-29T09:18:01Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/46246057461"
   },
   "maintenance_receipt": {
-    "date": "2026-11-28",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/332",
-    "reviewed_head": "3052f7e3755d673c9914b5ca562a1908b81ae96e",
-    "merge_sha": "b2fdb3392c4e00999945e126479926d52ec58a50",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/46127990355",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/46128205704",
-    "outcome": "Pipeline now distinguishes a model that gains its first complete verified prices from an ordinary rate change. The 27 November snapshot’s Kimi K2 input and output rates, check time and exact workflow receipt are visible before the held-change panel.",
-    "validation": "241 JavaScript tests, 31 Python publication tests, 141 bot tests, every content/data/Horizon validator, the 653-page production build and offline audit of 34,454 internal links, 3,355 assets or metadata references and 46,873 accessibility elements passed with zero errors. All 418 indexed live routes returned successful range responses without redirects.",
-    "live_checks": [
-      "Pages run 46128205704 passed boundary, recovery, build and deploy jobs for merge b2fdb3392c4e00999945e126479926d52ec58a50.",
-      "The live Pipeline showed Kimi K2 at $0.57 input and $2.3 output per million tokens, the 27 November 2026 15:29 UTC check and exact snapshot run 46025323284.",
-      "The live Model Comparison filter returned Kimi K2 with the same rates and a $1.72 estimate for the visible default workload. At a 1,363-pixel viewport both checked routes had one h1, no duplicate IDs, broken images or document-level horizontal overflow; no site-origin console warning or error appeared."
+    "date": "2026-11-29",
+    "pull_requests": [
+      "https://github.com/valorifutures/softcat.ai/pull/334",
+      "https://github.com/valorifutures/softcat.ai/pull/335"
     ],
-    "price_status": "Scheduled run 46025323284 passed on 27 November: 477 catalogue models, 39 tracked, 31 matched, 27 verified, eight not listed, four held for review and one newly available verified price. No manual duplicate refresh was launched.",
-    "scope": "No Horizon prediction or review date, editorial content, Feral creative file, archive, price data or retired generator changed. The Feral workflow remains manual-only and docs/site-operations.md remains on main. Narrow-viewport and physical-touch rendering remain unverified."
+    "reviewed_heads": [
+      "a1eb3a80b922318b47d5bd9c90e53679dcfd1c7e",
+      "5f0e1c4ccda1b41bd2108ae776743a4876d267c4"
+    ],
+    "merge_shas": [
+      "c81a969d040f8552d7d99cb6e09deb294c4e76a3",
+      "3737a2830e8444a0387003e4b13b5b1e2a73bcce"
+    ],
+    "hosted_checks": [
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46244875903",
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46245832623"
+    ],
+    "deployments": [
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46245129821",
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46246057455"
+    ],
+    "price_workflows": [
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46245129769",
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46246057461"
+    ],
+    "latest_data_commit": "229aea8948fc2e6aba0605d024fb8a5a52cd2f3b",
+    "outcome": "Pipeline now keeps verified price-change and first-price receipts across later daily snapshots. Each historical receipt also states whether its price still matches the latest catalogue, has been superseded, is held for review, is incomplete or is no longer listed.",
+    "validation": "The first exact head passed 245 JavaScript tests, 31 Python publication tests, 141 bot tests, every content/data/Horizon validator, the 653-page production build and an offline audit of 34,454 internal links, 3,355 assets or metadata references and 46,883 accessibility elements with zero errors. The status clarification then passed 14 focused tests, the tools-data validator, production build, offline audit and all required hosted jobs.",
+    "live_checks": [
+      "Pages runs 46245129821 and 46246057455 passed for the two exact reviewed releases.",
+      "The live Pipeline renders the durable receipt archive, six recent receipts, explicit historical wording and Kimi K2 current status as not listed in the latest catalogue; the document contains no duplicate IDs.",
+      "The latest automatic owner run 46246057461 published its checked snapshot and data commit 229aea8948fc2e6aba0605d024fb8a5a52cd2f3b. Key home, Pipeline, comparison, Horizon, Feral, tools, prompts and glossary routes returned HTTP 200."
+    ],
+    "price_status": "Automatic owner run 46246057461 checked the catalogue on 29 November at 09:10 UTC: 475 catalogue models, 39 tracked, 30 matched, 26 verified, nine not listed, four held for review, zero unverified and zero applied changes. The append-only archive retained all 56 prior events. No manual duplicate refresh was launched.",
+    "operations_check": "docs/site-operations.md is present on main and .github/workflows/feral.yml remains manual-only. The retired News, Radar and essay timers were not run.",
+    "scope": "No Horizon prediction or review date, editorial forecast, Feral creative file, archived output or retired generator changed. Narrow-viewport rendering and physical touch were not verified in this runtime."
   },
   "horizon_review_receipt": {
     "date": "2026-09-16",
@@ -1182,5 +1203,43 @@
     ],
     "price_status": "Scheduled run 45851208281 passed on 26 November: 475 catalogue models, 39 tracked, 30 matched, 26 verified, nine not listed, four held for review and zero price changes. No manual duplicate refresh was launched.",
     "scope": "No Horizon prediction or review date, editorial content, Feral creative file, archive, price data or retired generator changed. The Feral workflow remains manual-only and docs/site-operations.md remains on main. Physical touch and a narrow live viewport were not available for recheck; the production and offline publication audits passed."
+  },
+  "maintenance_2026_11_29": {
+    "date": "2026-11-29",
+    "pull_requests": [
+      "https://github.com/valorifutures/softcat.ai/pull/334",
+      "https://github.com/valorifutures/softcat.ai/pull/335"
+    ],
+    "reviewed_heads": [
+      "a1eb3a80b922318b47d5bd9c90e53679dcfd1c7e",
+      "5f0e1c4ccda1b41bd2108ae776743a4876d267c4"
+    ],
+    "merge_shas": [
+      "c81a969d040f8552d7d99cb6e09deb294c4e76a3",
+      "3737a2830e8444a0387003e4b13b5b1e2a73bcce"
+    ],
+    "hosted_checks": [
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46244875903",
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46245832623"
+    ],
+    "deployments": [
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46245129821",
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46246057455"
+    ],
+    "price_workflows": [
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46245129769",
+      "https://github.com/valorifutures/softcat.ai/actions/runs/46246057461"
+    ],
+    "latest_data_commit": "229aea8948fc2e6aba0605d024fb8a5a52cd2f3b",
+    "outcome": "Pipeline now keeps verified price-change and first-price receipts across later daily snapshots. Each historical receipt also states whether its price still matches the latest catalogue, has been superseded, is held for review, is incomplete or is no longer listed.",
+    "validation": "The first exact head passed 245 JavaScript tests, 31 Python publication tests, 141 bot tests, every content/data/Horizon validator, the 653-page production build and an offline audit of 34,454 internal links, 3,355 assets or metadata references and 46,883 accessibility elements with zero errors. The status clarification then passed 14 focused tests, the tools-data validator, production build, offline audit and all required hosted jobs.",
+    "live_checks": [
+      "Pages runs 46245129821 and 46246057455 passed for the two exact reviewed releases.",
+      "The live Pipeline renders the durable receipt archive, six recent receipts, explicit historical wording and Kimi K2 current status as not listed in the latest catalogue; the document contains no duplicate IDs.",
+      "The latest automatic owner run 46246057461 published its checked snapshot and data commit 229aea8948fc2e6aba0605d024fb8a5a52cd2f3b. Key home, Pipeline, comparison, Horizon, Feral, tools, prompts and glossary routes returned HTTP 200."
+    ],
+    "price_status": "Automatic owner run 46246057461 checked the catalogue on 29 November at 09:10 UTC: 475 catalogue models, 39 tracked, 30 matched, 26 verified, nine not listed, four held for review, zero unverified and zero applied changes. The append-only archive retained all 56 prior events. No manual duplicate refresh was launched.",
+    "operations_check": "docs/site-operations.md is present on main and .github/workflows/feral.yml remains manual-only. The retired News, Radar and essay timers were not run.",
+    "scope": "No Horizon prediction or review date, editorial forecast, Feral creative file, archived output or retired generator changed. Narrow-viewport rendering and physical touch were not verified in this runtime."
   }
 }
