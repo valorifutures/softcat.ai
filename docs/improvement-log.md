@@ -2766,3 +2766,48 @@ no applied price change. It published data commit
 `docs/site-operations.md` remains on main and `.github/workflows/feral.yml` is
 still manual-only. No Horizon prediction or review date, Feral creative file,
 archived News or Radar output, retired generator or editorial forecast changed.
+
+## 30 November 2026, protect the published price-event history
+
+The price owner appended verified receipts safely, but the ordinary validators
+checked only the candidate file. A later PR could delete, rewrite or reorder an
+older receipt and still pass its schema checks, weakening the historical evidence
+that Pipeline now promises to retain.
+
+[PR #337](https://github.com/valorifutures/softcat.ai/pull/337) adds an exact
+base-to-candidate prefix gate. New verified events may append after the existing
+archive, while any earlier removal, mutation or reordering fails PR validation,
+Pages builds and the price owner's candidate check. A controlled deletion of one
+record failed with the expected error before the original file was restored.
+
+Exact head `4369d61be6a0caa36e3ff28645cfa1431903aeb8` passed
+[hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/46386142851)
+and the exact-head review found no issues. It merged normally as
+`d9479bccf5052038ba6e4a740096a005681cb337`.
+[Pages run 46386691379](https://github.com/valorifutures/softcat.ai/actions/runs/46386691379)
+passed boundary, recovery, build and deployment for that merge.
+
+Local validation passed 248 JavaScript tests, 31 Python publication tests, 141
+bot tests, every content/data/Horizon validator, the 653-page production build
+and the offline audit. The audit checked 34,454 internal links, 3,355 assets or
+metadata references and 46,885 accessibility and document elements with zero
+errors.
+
+The workflow change automatically triggered the repository's price owner. No
+manual duplicate refresh was launched.
+[Run 46386691406](https://github.com/valorifutures/softcat.ai/actions/runs/46386691406)
+exercised the new guard, retained all 56 published events and wrote data commit
+`445688a177509635c7f5e9dbb6645675ff10418a`. Its 30 November 2026 09:01 UTC
+snapshot checked 472 catalogue models: 39 tracked, 30 matched, 26 verified, nine
+not listed, four held for review, none unverified and no applied price change.
+
+Pipeline, model comparison, Horizon, tools, prompts and glossary returned HTTP
+200 after publication. Pipeline showed the new run, the append-only explanation,
+Kimi K2's retained receipt and its current not-listed status. The full 418-route
+production sweep found one transient 503 on Feral Drift; the same route returned
+HTTP 200 on three immediate checks, so no persistent route failure is claimed.
+Narrow-viewport rendering and physical touch were unavailable in this runtime.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml` is
+still manual-only. No Horizon prediction or review date, Feral creative file,
+editorial content, archived output, retired generator or price value changed.
