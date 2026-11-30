@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-30T09:06:06Z",
+  "updated_at": "2026-11-30T16:09:20Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "445688a177509635c7f5e9dbb6645675ff10418a",
-    "at": "2026-11-30T09:06:06Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/46386691406"
+    "sha": "bec078a39428500d34eb6dbe3c6cb3cbfc39d955",
+    "at": "2026-11-30T16:07:56Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/46457752297"
   },
   "maintenance_receipt": {
     "date": "2026-11-30",
@@ -29,11 +29,25 @@
     "scope": "No Horizon prediction or review date, Feral creative file, editorial content, archive or price value changed. One live route returned a transient 503 during the 418-route sweep, then returned HTTP 200 on three immediate checks. Narrow-viewport rendering and physical touch were not available in this runtime."
   },
   "horizon_review_receipt": {
-    "date": "2026-09-16",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/238",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/35079376021",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/35079494551",
-    "outcome": "All five predictions genuinely reassessed. Dates, milestones and criteria unchanged, with zero days added or removed. Original history preserved. The already-open Education page received the review and retained selection. Every forecast and both history entries were checked live by keyboard."
+    "date": "2026-11-30",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/339",
+    "reviewed_head": "c46732851ec74512a49e970444775120f6081aec",
+    "merge_sha": "bec078a39428500d34eb6dbe3c6cb3cbfc39d955",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/46457274125",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/46457752297",
+    "outcome": "Two independent reviewers reassessed all five forecasts. The strongest change case and the exact-test challenge are preserved in every new record, with the carrying judgement, source URLs and a concrete reconsideration test. All targets, milestones and criteria stayed unchanged, with zero days added or removed; no claim was withdrawn.",
+    "validation": "All 248 JavaScript tests, 31 Python publication tests, 141 bot tests, 25 boundary tests, 46 isolated recovery tests, every content/data/Horizon validator, the 653-page production build and offline audit passed. The audit checked 34,454 internal links, 3,355 local assets and metadata references, and 46,896 accessibility elements with zero errors. Hosted boundary, recovery and build jobs passed, and the exact-head review found no issues.",
+    "live_checks": [
+      "Pages deployed the exact merge after all four jobs passed.",
+      "Horizon showed 30 November 2026 as the review date for all five forecasts, retained each target and reported zero days added or removed.",
+      "The live Agents at work history rendered both reviewer arguments, the denominator-based judgement, its reconsideration test and both source links."
+    ],
+    "companion_review": "The related benchmark and agentic-loop glossary entries, current tools and prompt recipes were checked for a material gap. No unsupported companion edit was warranted in this evidence batch.",
+    "next": [
+      "Seek a preregistered broad-domain evaluation that removes the AGI harness ambiguity.",
+      "Prioritise named, consecutive-case, failure-inclusive agent and software cohorts over vendor run counts.",
+      "Look for same-platform robotics intervention and full-cost data, and term-long education results with delayed unaided assessment."
+    ]
   },
   "feral_receipt": {
     "date": "2026-09-16",
@@ -1245,5 +1259,26 @@
     "price_status": "Owner run 46386691406 checked the catalogue on 30 November at 09:01 UTC: 472 catalogue models, 39 tracked, 30 matched, 26 verified, nine not listed, four held for review, zero unverified and zero applied changes. No manual duplicate refresh was launched.",
     "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. No open PR or active-work marker existed at the start. The retired News, Radar and essay timers were not run.",
     "scope": "No Horizon prediction or review date, Feral creative file, editorial content, archive or price value changed. One live route returned a transient 503 during the 418-route sweep, then returned HTTP 200 on three immediate checks. Narrow-viewport rendering and physical touch were not available in this runtime."
+  },
+  "horizon_review_2026_11_30": {
+    "date": "2026-11-30",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/339",
+    "reviewed_head": "c46732851ec74512a49e970444775120f6081aec",
+    "merge_sha": "bec078a39428500d34eb6dbe3c6cb3cbfc39d955",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/46457274125",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/46457752297",
+    "outcome": "Two independent reviewers reassessed all five forecasts. The strongest change case and the exact-test challenge are preserved in every new record, with the carrying judgement, source URLs and a concrete reconsideration test. All targets, milestones and criteria stayed unchanged, with zero days added or removed; no claim was withdrawn.",
+    "validation": "All 248 JavaScript tests, 31 Python publication tests, 141 bot tests, 25 boundary tests, 46 isolated recovery tests, every content/data/Horizon validator, the 653-page production build and offline audit passed. The audit checked 34,454 internal links, 3,355 local assets and metadata references, and 46,896 accessibility elements with zero errors. Hosted boundary, recovery and build jobs passed, and the exact-head review found no issues.",
+    "live_checks": [
+      "Pages deployed the exact merge after all four jobs passed.",
+      "Horizon showed 30 November 2026 as the review date for all five forecasts, retained each target and reported zero days added or removed.",
+      "The live Agents at work history rendered both reviewer arguments, the denominator-based judgement, its reconsideration test and both source links."
+    ],
+    "companion_review": "The related benchmark and agentic-loop glossary entries, current tools and prompt recipes were checked for a material gap. No unsupported companion edit was warranted in this evidence batch.",
+    "next": [
+      "Seek a preregistered broad-domain evaluation that removes the AGI harness ambiguity.",
+      "Prioritise named, consecutive-case, failure-inclusive agent and software cohorts over vendor run counts.",
+      "Look for same-platform robotics intervention and full-cost data, and term-long education results with delayed unaided assessment."
+    ]
   }
 }
