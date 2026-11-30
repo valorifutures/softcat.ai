@@ -39,6 +39,20 @@ export function validatePriceEvents(events, { modelIds = null, now = Date.now() 
   return errors;
 }
 
+export function priceEventHistoryErrors(baseEvents, candidateEvents) {
+  if (!Array.isArray(baseEvents)) return ['The base price-event history must be an array.'];
+  if (!Array.isArray(candidateEvents)) return ['The candidate price-event history must be an array.'];
+  if (candidateEvents.length < baseEvents.length) {
+    return [`The candidate removes ${baseEvents.length - candidateEvents.length} recorded price event(s).`];
+  }
+  for (let index = 0; index < baseEvents.length; index += 1) {
+    if (JSON.stringify(candidateEvents[index]) !== JSON.stringify(baseEvents[index])) {
+      return [`Recorded price event ${index + 1} was changed or reordered.`];
+    }
+  }
+  return [];
+}
+
 export function priceEventsFromChecks(checks, checkedAt, workflowUrl) {
   if (!Array.isArray(checks)) return [];
   const events = checks.flatMap(check => {

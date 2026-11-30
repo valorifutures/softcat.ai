@@ -34,6 +34,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node scripts/validate-price-event-history.mjs --base HEAD^
       - run: node scripts/validate-content.mjs
       - run: node scripts/validate-tools-data.mjs
       - run: node scripts/validate-horizon-refs.mjs
