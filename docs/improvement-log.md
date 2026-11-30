@@ -2811,3 +2811,54 @@ Narrow-viewport rendering and physical touch were unavailable in this runtime.
 `docs/site-operations.md` remains on main and `.github/workflows/feral.yml` is
 still manual-only. No Horizon prediction or review date, Feral creative file,
 editorial content, archived output, retired generator or price value changed.
+
+## 30 November 2026, Horizon evidence review
+
+Two independent reviewers reassessed all five Horizon forecasts against their
+published resolution tests. One made the strongest sourced case for moving each
+forecast; the other challenged that case against the exact test. Their arguments,
+source URLs, the judgement that carried and a concrete reconsideration test are
+preserved in the append-only 30 November record.
+
+The new evidence changed the direction of uncertainty without providing an
+honest calendar conversion. METR's 24 November loss analysis strengthened the
+case for earlier general intelligence. Anthropic's 23 November enterprise
+interviews broadened the agent-adoption evidence. iFood's 24 November customer
+story added production-scale coding-agent runs. EEF's 27 November trial plans
+strengthened the education evidence pipeline. The declared denominators still
+carried: independent ten-domain evaluation, named multi-organisation consecutive
+cases, one robot platform with intervention and cost data, a complete software
+delivery lifecycle, and term-long education trials with delayed unaided results.
+
+[PR #339](https://github.com/valorifutures/softcat.ai/pull/339) therefore retains
+all five targets with zero days added or removed: general intelligence and
+robotics at 31 December 2031, agents at work at 31 December 2028, software
+creation at 31 December 2027 and education at 31 December 2029. No milestone or
+criterion changed and no claim was withdrawn. The thirteen earlier reviews remain
+unaltered.
+
+Exact head `c46732851ec74512a49e970444775120f6081aec` passed
+[hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/46457274125)
+and its exact-head review completed with no findings. It merged normally as
+`bec078a39428500d34eb6dbe3c6cb3cbfc39d955`.
+[Pages run 46457752297](https://github.com/valorifutures/softcat.ai/actions/runs/46457752297)
+passed recovery, boundary, build and deployment.
+
+Local validation passed 248 JavaScript tests, 31 Python publication tests, 141
+bot tests, 25 boundary tests, 46 isolated recovery tests, every content/data and
+Horizon validator, the 653-page production build and offline publication audit.
+The audit checked 34,454 internal links, 3,355 local assets or metadata references
+and 46,896 accessibility elements with zero errors.
+
+The live [Horizon](https://softcat.ai/horizon/) showed 30 November 2026 for all
+five reviews, the unchanged targets, distinct day counts and zero-day movement.
+The expanded Agents at work record rendered the change case, exact-test
+challenge, carrying judgement, reconsideration test and both primary-source
+links. Related benchmark and agentic-loop glossary entries, current tools and
+prompt recipes were checked; no material companion edit was justified.
+
+Next evidence priorities are an independent broad-domain evaluation without the
+AGI harness ambiguity; named, consecutive-case and failure-inclusive agent and
+software cohorts; same-platform robotics intervention and full-cost results; and
+term-long education trials with delayed unaided assessments. Feral and the daily
+price owner remain separate and were not run or changed.
