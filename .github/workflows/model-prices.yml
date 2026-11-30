@@ -42,6 +42,8 @@ jobs:
         run: node scripts/validate-tools-data.mjs
       - name: Fetch the public price catalogue
         run: node scripts/model-price-snapshot.mjs --write
+      - name: Preserve the published price-event history
+        run: node scripts/validate-price-event-history.mjs --base HEAD
       - name: Validate the candidate data and site
         run: |
           node scripts/validate-content.mjs

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { appendPriceEvents, priceEventCurrentStatus, priceEventsFromChecks, recentPriceEvents, validatePriceEvents } from '../../src/lib/model-price-events.mjs';
+import { appendPriceEvents, priceEventCurrentStatus, priceEventHistoryErrors, priceEventsFromChecks, recentPriceEvents, validatePriceEvents } from '../../src/lib/model-price-events.mjs';
 
 const source = 'https://openrouter.ai/api/v1/models';
 const workflow = 'https://github.com/valorifutures/softcat.ai/actions/runs/12345';
@@ -40,6 +40,14 @@ test('appends new receipts while preserving history and making retries idempoten
   assert.deepEqual(appendPriceEvents(added, checks, '2026-01-03T00:00:00Z', workflow), added);
   assert.throws(() => appendPriceEvents([changed], checks, '2026-01-01T00:00:00Z', workflow), /predates/);
   assert.throws(() => priceEventsFromChecks(checks, '2026-01-03T00:00:00Z', null), /workflow receipt/);
+});
+
+test('rejects removal, mutation or reordering of recorded price events', () => {
+  const newer = { ...changed, checkedAt: '2026-01-03T03:04:05.000Z', modelId: 'maker/newer' };
+  assert.deepEqual(priceEventHistoryErrors([changed], [changed, newer]), []);
+  assert.match(priceEventHistoryErrors([changed, newer], [changed])[0], /removes 1/);
+  assert.match(priceEventHistoryErrors([changed], [{ ...changed, applied: { inputPrice: 9, outputPrice: 2 } }])[0], /changed or reordered/);
+  assert.match(priceEventHistoryErrors([changed, newer], [newer, changed])[0], /changed or reordered/);
 });
 
 test('returns the newest valid receipts without exposing malformed entries', () => {
