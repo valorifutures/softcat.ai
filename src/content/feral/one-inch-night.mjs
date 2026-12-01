@@ -60,3 +60,27 @@ export function shadowProjection(object, lamp) {
 export function objectById(state, id) {
   return state.objects.find((object) => object.id === id) ?? null;
 }
+
+export function pointerCanStart(activePointerId, pointerId, isPrimary, button) {
+  return activePointerId == null && Number.isInteger(pointerId) && isPrimary === true && button === 0;
+}
+
+export function pointerMatches(activePointerId, pointerId) {
+  return activePointerId != null && activePointerId === pointerId;
+}
+
+export function shortcutIntent(key, options = {}) {
+  const { inside = false, ctrlKey = false, metaKey = false, altKey = false, shiftKey = false, input = false } = options;
+  if (!inside || ctrlKey || metaKey || altKey || input) return null;
+  const step = shiftKey ? 16 : 4;
+  const moves = {
+    ArrowLeft: { kind: 'move', dx: -step, dy: 0 },
+    ArrowRight: { kind: 'move', dx: step, dy: 0 },
+    ArrowUp: { kind: 'move', dx: 0, dy: -step },
+    ArrowDown: { kind: 'move', dx: 0, dy: step },
+  };
+  if (moves[key]) return moves[key];
+  if (String(key).toLowerCase() === 'q') return { kind: 'turn', degrees: -5 };
+  if (String(key).toLowerCase() === 'e') return { kind: 'turn', degrees: 5 };
+  return null;
+}
