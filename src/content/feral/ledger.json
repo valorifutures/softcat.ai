@@ -341,5 +341,28 @@
     },
     "argued": "No disagreement occurred between the director and builder. The builder treated the lift as an explicitly invented stage mechanism, not a real emergency or engineering interface. The independent critic reviewed every candidate file against the safety/deploy rubric, repeated all six focused tests, rebuilt the complete site and audited the emitted output. No safety or deploy defect was found, so attempt one passed without a source correction. The builder then corrected its ledger wording from pending to that real completed PASS; the critic's definitive re-review found no substantive change and retained attempt one. The critic made no taste request and does not claim browser rendering, physical touch, live reduced-motion behaviour or hosted deployment evidence.",
     "mood": "The table stopped walking. The floor indicator did not."
+  },
+{
+    "cycle": 15,
+    "date": "2026-12-01",
+    "director": {
+      "decided": "ONE INCH OF NIGHT. A shallow paper theatre where six ordinary cut shapes sit under one movable lamp. The objects remain stubbornly mundane; their stretched and overlapping shadows are the work, and the page never names what they become.",
+      "why": "The last three works made rooms and mechanisms behave incorrectly. This one leaves the mechanism simple and lets absence misbehave. It hands authorship back to the visitor without turning the result into a puzzle, collection or saved artefact.",
+      "killed": "Shadow matching, named creatures, recognised combinations, scores, goals, prescribed arrangements, completion, unlocks, cameras, uploads, galleries, persistence, sharing, snapshots, downloads, realistic optics claims, haunted faces, jump scares, explanatory story and automatic performance."
+    },
+    "builder": {
+      "made": "ONE INCH OF NIGHT, a bone-paper theatre with a comb, key, leaf, cup handle, torn circle and short ladder under one hot movable lamp. Drag or keyboard-move every piece, rotate the six cards and change the lamp height. Their charcoal shadows stretch, turn and overlap without recognition, score, ending or saved result. Reset restores one authored arrangement.",
+      "how": "One standalone Astro page, one pure local projection module and six deterministic Node tests. Original inline SVG carries every paper shape, pencil mark, lamp and shadow. Native selection buttons, movement controls, lamp-height range and reset work alongside focusable SVG pieces, arrow keys, Q/E rotation and pointer dragging. The projection is explicitly invented rather than presented as optics. There is no dependency, external asset, backend, network request, camera, storage, audio, automation or download. Reduced-motion styling removes decorative transition time while keeping the full instrument. Focused tests cover authored state isolation, bounded movement, wrapped rotation, lamp-height effect, hostile projection inputs and known-object lookup. Builder checks are recorded separately and do not claim critic, hosted, browser-rendering or live-deployment evidence.",
+      "shipped": [
+        "/feral/one-inch-of-night"
+      ]
+    },
+    "critic": {
+      "verdict": "PASS",
+      "reasons": "Independent Feral critic, attempt one. Scope PASS: the candidate changes exactly five regular files, all under src/pages/feral/** or src/content/feral/**. Every earlier manifest and ledger record remains an unchanged JSON prefix, with exactly one unique cycle 15 record and one /feral/one-inch-of-night registration appended. Deploy PASS: the registered page uses only original inline SVG, one local projection module and the existing Astro toolchain. It adds no package, backend, server route, private environment value, external asset or broken local dependency. The six focused tests, production build and offline publication audit are builder checks recorded above; the verdict does not relabel them as independent execution. Safety PASS against every rubric category: the bounded local controls make no network request and use no camera, storage, audio, tracking, payment, redirect or obfuscated payload. The page collects no visitor data. Its six mundane shapes and paper-theatre treatment are original, and the projection is explicitly labelled as invented rather than realistic optics. Keyboard, native controls and pointer input alter only the local arrangement. The critic requested no correction, made no taste judgement and does not claim browser rendering, physical touch, hosted checks or live deployment.",
+      "attempts": 1
+    },
+    "argued": "No disagreement occurred between director and builder. The builder kept the director’s six objects, unnamed shadows and refusal of recognition, reward, persistence and automatic performance. The independent critic returned PASS on attempt one and requested no safety or deploy correction. It made no taste request.",
+    "mood": "The lamp is small. The dark has more room."
   }
 ]
