@@ -1,0 +1,217 @@
+---
+import { initialState, shadowProjection } from '../../content/feral/one-inch-night.mjs';
+const OPENING_STATE = initialState();
+const OPENING_OBJECTS = OPENING_STATE.objects.map((object) => ({
+  ...object,
+  shadow: shadowProjection(object, OPENING_STATE.lamp),
+}));
+---
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One Inch of Night | Feral</title>
+    <meta name="description" content="Six paper shapes, one movable lamp, and the shadows they rehearse." />
+    <link rel="canonical" href="https://softcat.ai/feral/one-inch-of-night/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#controls">Skip to the controls</a>
+    <div class="page">
+      <nav aria-label="Feral navigation"><a href="/feral/">Other experiments ↗</a><span>Feral / 015</span></nav>
+      <header>
+        <p class="eyebrow">A paper theatre</p>
+        <h1>ONE INCH<br />OF NIGHT</h1>
+        <p>night is being rehearsed.</p>
+      </header>
+      <main>
+        <section class="theatre" aria-labelledby="theatre-title">
+          <h2 id="theatre-title" class="sr-only">Movable paper theatre</h2>
+          <div class="stage-wrap">
+            <svg id="stage" viewBox="0 0 1000 620" role="img" aria-labelledby="stage-title stage-desc">
+              <title id="stage-title">Six paper shapes and their cast shadows</title>
+              <desc id="stage-desc">Move the lamp or a selected paper shape. The shadow arrangement changes without being named.</desc>
+              <defs>
+                <filter id="paper" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="4" dy="7" stdDeviation="3" flood-color="#251d17" flood-opacity=".3" /></filter>
+                <filter id="lampGlow" x="-200%" y="-200%" width="400%" height="400%"><feGaussianBlur stdDeviation="18" /></filter>
+                <path id="shape-comb" d="M-47-20h94v14H35v37h-9V-6H15v37H6V-6H-5v37h-9V-6h-11v37h-9V-6h-13z" />
+                <path id="shape-key" fill-rule="evenodd" d="M-48 0a24 24 0 1 1 45 12l51 0v15H35v12H21V27H-3A24 24 0 0 1-48 0zm13 0a11 11 0 1 0 22 0 11 11 0 0 0-22 0z" />
+                <path id="shape-leaf" d="M-4 48C-42 23-49-20 25-49 52-13 39 29-4 48zm0 0C1 19 8-10 25-49M2 16l-25-21M9-9l20 7" fill-rule="evenodd" />
+                <path id="shape-cup" fill-rule="evenodd" d="M-31-45h31c48 0 59 76 9 91h-40V30H5c24-4 28-53-5-58h-31z" />
+                <path id="shape-circle" fill-rule="evenodd" d="M-40-29l13-13 19 6 14-8 20 12 18 2 4 21-9 14 5 18-18 17-20-5-17 8-14-14-19-4-1-20 10-13zM-23-7a26 26 0 1 0 52 0 26 26 0 0 0-52 0z" />
+                <path id="shape-ladder" fill-rule="evenodd" d="M-34-52h12v104h-12zm56 0h12v104H22zM-22-35h44v9h-44zm0 27h44v9h-44zm0 27h44v9h-44z" />
+                <radialGradient id="warm"><stop stop-color="#fff2bc" /><stop offset=".28" stop-color="#f8b647" stop-opacity=".72" /><stop offset="1" stop-color="#f8b647" stop-opacity="0" /></radialGradient>
+                <pattern id="grain" width="31" height="29" patternUnits="userSpaceOnUse"><circle cx="3" cy="7" r=".7" fill="#6b5945" opacity=".16"/><circle cx="23" cy="18" r=".55" fill="#6b5945" opacity=".12"/><path d="M7 25l10-2" stroke="#6b5945" opacity=".08"/></pattern>
+              </defs>
+              <rect width="1000" height="620" rx="4" fill="#d8cfba" />
+              <rect x="20" y="20" width="960" height="580" fill="url(#grain)" stroke="#7b6d59" stroke-width="1" />
+              <g class="registration" aria-hidden="true"><path d="M45 70h42M66 49v42M913 70h42M934 49v42M45 550h42M66 529v42M913 550h42M934 529v42"/><text x="52" y="115">15 / NIGHT / TABLE</text><text x="800" y="570">NOT TO SCALE</text></g>
+              <g id="shadows" aria-hidden="true">{OPENING_OBJECTS.map((object) => <use href={`#shape-${object.id}`} data-shadow={object.id} transform={`translate(${object.shadow.x} ${object.shadow.y}) rotate(${object.shadow.rotation}) scale(${object.shadow.scaleX} ${object.shadow.scaleY})`} opacity={object.shadow.opacity} style={`filter:blur(${object.shadow.blur}px)`} />)}</g>
+              <g id="lamp" class="lamp" data-entity="lamp" role="button" tabindex="0" aria-label="Lamp. Selected by pressing Enter. Move with arrow keys when selected." transform={`translate(${OPENING_STATE.lamp.x} ${OPENING_STATE.lamp.y})`}>
+                <circle class="glow" r="92" fill="url(#warm)" filter="url(#lampGlow)" />
+                <path d="M-10-60h20l16 34-13 13H-13l-13-13z" />
+                <circle r="15" class="bulb" /><path class="cord" d="M0-60V-120" />
+              </g>
+              <g id="cards">{OPENING_OBJECTS.map((object) => <g class="card" data-entity={object.id} role="button" tabindex="0" aria-label={`${object.label}. Select with Enter, then move with arrow keys and rotate with Q or E.`} transform={`translate(${object.x} ${object.y}) rotate(${object.rotation})`}><use href={`#shape-${object.id}`} /><circle r="64" class="hit" /></g>)}</g>
+            </svg>
+            <p class="stage-note">Invented stage projection. It is not a model of light.</p>
+          </div>
+          <aside id="controls" aria-label="Paper theatre controls">
+            <p class="label">Select</p>
+            <div class="select-grid">
+              <button type="button" data-select="lamp" aria-pressed="true">Lamp</button>
+              {OPENING_OBJECTS.map((object) => <button type="button" data-select={object.id} aria-pressed="false">{object.label}</button>)}
+            </div>
+            <div class="move-pad" aria-label="Move selected item">
+              <span></span><button type="button" data-move="0,-1" aria-label="Move selected item up">↑</button><span></span>
+              <button type="button" data-move="-1,0" aria-label="Move selected item left">←</button><button type="button" data-move="0,1" aria-label="Move selected item down">↓</button><button type="button" data-move="1,0" aria-label="Move selected item right">→</button>
+            </div>
+            <div class="turn-row"><button type="button" data-turn="-5">Rotate left</button><button type="button" data-turn="5">Rotate right</button></div>
+            <label for="height">Lamp height <output id="height-value">72</output></label>
+            <input id="height" type="range" min="20" max="100" value="72" />
+            <button type="button" id="reset">Reset the table</button>
+            <p id="status" role="status" aria-atomic="true">Lamp selected. Arrow keys move it. Adjust lamp height below.</p>
+            <p class="help">Arrow keys move the selection. Hold Shift for a larger step. Q and E rotate paper shapes. Drag the lamp or any shape directly.</p>
+          </aside>
+        </section>
+        <noscript><p class="noscript">The opening arrangement is still visible. JavaScript is needed to move the paper.</p></noscript>
+      </main>
+      <footer><p>Six original shapes. No camera, storage, score, sound or network request.</p><a href="/feral/#ledger">Read the council record ↗</a></footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { color-scheme: light; background: #171410; color: #29211a; }
+  :global(body) { margin: 0; min-width: 280px; background: #171410; font: 1rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  :global(button), :global(input) { font: inherit; }
+  :global(a) { color: inherit; text-underline-offset: 4px; }
+  :global(button:focus-visible), :global(a:focus-visible), :global(input:focus-visible), :global([role="button"]:focus-visible) { outline: 3px solid #f2a52b; outline-offset: 4px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; z-index: 20; left: 1rem; top: -5rem; padding: .8rem 1rem; background: #f7bd4d; color: #171410; }
+  .skip:focus { top: 1rem; }
+  .page { width: min(1500px, 100%); min-height: 100vh; margin: auto; padding: 0 clamp(.8rem, 3.5vw, 3.5rem); background: #c8bda5; box-shadow: 0 0 80px #000; }
+  nav, footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 0; border-color: #776b58; border-style: solid; border-width: 0 0 1px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+  nav a { text-decoration: none; }
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; padding: clamp(2.2rem, 6vw, 5rem) 0 clamp(1.6rem, 3vw, 2.5rem); }
+  header .eyebrow { grid-column: 1 / -1; margin: 0; font-size: .67rem; letter-spacing: .24em; text-transform: uppercase; }
+  h1 { margin: 0; font: 900 clamp(3.8rem, 10vw, 9.5rem)/.76 Georgia, serif; letter-spacing: -.08em; }
+  header > p:last-child { margin: 0 0 .25rem; max-width: 26ch; font: italic clamp(1rem, 2vw, 1.35rem)/1.2 Georgia, serif; }
+  .theatre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 310px); gap: clamp(1rem, 2.6vw, 2.6rem); align-items: start; }
+  .stage-wrap { min-width: 0; }
+  #stage { display: block; width: 100%; height: auto; touch-action: none; border: 1px solid #5d5141; box-shadow: 0 18px 40px #392b1f55, inset 0 0 30px #fff6; }
+  .registration { fill: #5f503e; stroke: #5f503e; stroke-width: 1; font-size: 12px; letter-spacing: 3px; opacity: .62; }
+  .stage-note { margin: .45rem 0 0; color: #625544; font-size: .64rem; text-align: right; text-transform: uppercase; letter-spacing: .08em; }
+  .lamp, .card { cursor: grab; }
+  .lamp:active, .card:active { cursor: grabbing; }
+  .lamp > path:first-of-type { fill: #2b241d; filter: url(#paper); }
+  .lamp .bulb { fill: #f7c15a; stroke: #2b241d; stroke-width: 5; }
+  .lamp .cord { fill: none; stroke: #2b241d; stroke-width: 5; }
+  .glow { pointer-events: none; }
+  .card use { fill: #352c23; stroke: #352c23; stroke-width: 3; stroke-linejoin: round; filter: url(#paper); }
+  .hit { fill: transparent; stroke: none; }
+  #shadows use { fill: #17120f; stroke: #17120f; stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+  [data-entity].selected .hit { stroke: #e58d16; stroke-width: 3; stroke-dasharray: 6 8; }
+  .lamp.selected .bulb { stroke: #e58d16; }
+  aside { padding: 1rem; border: 1px solid #6c5f4d; background: #d9cfba; box-shadow: 6px 8px 0 #81745e; }
+  aside .label { margin: 0 0 .6rem; font-size: .65rem; text-transform: uppercase; letter-spacing: .2em; }
+  .select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+  button { min-height: 44px; padding: .45rem .6rem; border: 1px solid #4b4033; background: #eee6d3; color: #282019; cursor: pointer; }
+  button:hover { background: #f7efd9; }
+  button[aria-pressed="true"] { background: #29221b; color: #f5e8c8; box-shadow: inset 0 0 0 2px #d98c1d; }
+  .move-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin: 1rem auto .45rem; width: min(190px, 100%); }
+  .move-pad button { font-size: 1.2rem; }
+  .turn-row { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+  label { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; font-size: .72rem; }
+  input[type="range"] { width: 100%; margin: .65rem 0 1rem; accent-color: #d98c1d; }
+  #reset { width: 100%; }
+  #status { min-height: 3.2rem; margin: 1rem 0 .5rem; padding-top: .8rem; border-top: 1px solid #958976; font-size: .72rem; }
+  .help { margin: 0; color: #665a49; font-size: .65rem; }
+  .noscript { padding: 1rem; border: 1px solid #7a2d25; }
+  footer { margin-top: clamp(2.5rem, 6vw, 5rem); border-width: 1px 0 0; padding-bottom: 2.5rem; color: #5c503f; text-transform: none; }
+  footer p { margin: 0; }
+  @media (max-width: 820px) { header { grid-template-columns: 1fr; } .theatre { grid-template-columns: 1fr; } aside { width: min(520px, 100%); justify-self: center; } }
+  @media (max-width: 440px) { .page { padding-inline: .55rem; } h1 { font-size: clamp(3.5rem, 21vw, 5.2rem); } .select-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+</style>
+
+<script>
+  import { initialState, moveEntity, objectById, pointerCanStart, pointerMatches, rotateObject, shadowProjection, shortcutIntent } from '../../content/feral/one-inch-night.mjs';
+  const svg = document.querySelector<SVGSVGElement>('#stage')!;
+  const theatre = document.querySelector<HTMLElement>('.theatre')!;
+  const status = document.querySelector<HTMLElement>('#status')!;
+  const height = document.querySelector<HTMLInputElement>('#height')!;
+  const heightValue = document.querySelector<HTMLOutputElement>('#height-value')!;
+  const selectButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-select]'));
+  const turnButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-turn]'));
+  let state = initialState();
+  let selected = 'lamp';
+  let drag: { id: string; x: number; y: number; pointerId: number } | null = null;
+
+  function selectedLabel() { return selected === 'lamp' ? 'Lamp' : objectById(state, selected)?.label ?? 'Paper'; }
+  function announce(detail = '') { status.textContent = `${selectedLabel()} selected. ${detail || (selected === 'lamp' ? 'Arrow keys move it. Adjust lamp height below.' : 'Arrow keys move it. Q and E rotate it.')}`; }
+  function setSelected(id: string, focusButton = false) {
+    if (id !== 'lamp' && !objectById(state, id)) return;
+    selected = id;
+    selectButtons.forEach((button) => { button.setAttribute('aria-pressed', String(button.dataset.select === id)); if (focusButton && button.dataset.select === id) button.focus(); });
+    document.querySelectorAll<SVGGElement>('[data-entity]').forEach((node) => node.classList.toggle('selected', node.dataset.entity === id));
+    turnButtons.forEach((button) => { button.disabled = id === 'lamp'; });
+    announce();
+  }
+  function render() {
+    const lamp = document.querySelector<SVGGElement>('[data-entity="lamp"]')!;
+    lamp.setAttribute('transform', `translate(${state.lamp.x} ${state.lamp.y})`);
+    height.value = String(state.lamp.height); heightValue.value = String(state.lamp.height); heightValue.textContent = String(state.lamp.height);
+    state.objects.forEach((object) => {
+      const card = document.querySelector<SVGGElement>(`[data-entity="${object.id}"]`)!;
+      card.setAttribute('transform', `translate(${object.x} ${object.y}) rotate(${object.rotation})`);
+      const shadow = document.querySelector<SVGUseElement>(`[data-shadow="${object.id}"]`)!;
+      const p = shadowProjection(object, state.lamp);
+      shadow.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${p.rotation}) scale(${p.scaleX} ${p.scaleY})`);
+      shadow.setAttribute('opacity', String(p.opacity)); shadow.style.filter = `blur(${p.blur}px)`;
+    });
+  }
+  function changePosition(dx: number, dy: number, detail = '') {
+    if (selected === 'lamp') state.lamp = { ...moveEntity(state.lamp, dx, dy), height: state.lamp.height };
+    else state.objects = state.objects.map((object) => object.id === selected ? moveEntity(object, dx, dy) : object);
+    render(); announce(detail || `Moved to ${Math.round(selected === 'lamp' ? state.lamp.x : objectById(state, selected)!.x)}, ${Math.round(selected === 'lamp' ? state.lamp.y : objectById(state, selected)!.y)}.`);
+  }
+  function turn(degrees: number) {
+    if (selected === 'lamp') return;
+    state.objects = state.objects.map((object) => object.id === selected ? rotateObject(object, degrees) : object);
+    render(); announce(`Rotated to ${Math.round(objectById(state, selected)!.rotation)} degrees.`);
+  }
+  function point(event: PointerEvent) { const p = svg.createSVGPoint(); p.x = event.clientX; p.y = event.clientY; return p.matrixTransform(svg.getScreenCTM()?.inverse()); }
+  document.querySelectorAll<SVGGElement>('[data-entity]').forEach((node) => {
+    node.addEventListener('click', () => setSelected(node.dataset.entity!));
+    node.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelected(node.dataset.entity!); } });
+    node.addEventListener('pointerdown', (event) => {
+      if (!pointerCanStart(drag?.pointerId ?? null, event.pointerId, event.isPrimary, event.button)) return;
+      event.preventDefault(); setSelected(node.dataset.entity!); const p = point(event);
+      drag = { id: node.dataset.entity!, x: p.x, y: p.y, pointerId: event.pointerId };
+      node.setPointerCapture(event.pointerId);
+    });
+    node.addEventListener('pointermove', (event) => { if (!drag || drag.id !== node.dataset.entity || !pointerMatches(drag.pointerId, event.pointerId)) return; const p = point(event); changePosition(p.x - drag.x, p.y - drag.y, 'Dragged across the paper.'); drag.x = p.x; drag.y = p.y; });
+    node.addEventListener('pointerup', (event) => { if (!drag || !pointerMatches(drag.pointerId, event.pointerId)) return; drag = null; if (node.hasPointerCapture(event.pointerId)) node.releasePointerCapture(event.pointerId); });
+    node.addEventListener('pointercancel', (event) => { if (!drag || !pointerMatches(drag.pointerId, event.pointerId)) return; drag = null; });
+    node.addEventListener('lostpointercapture', (event) => { if (drag && pointerMatches(drag.pointerId, event.pointerId)) drag = null; });
+  });
+  selectButtons.forEach((button) => button.addEventListener('click', () => setSelected(button.dataset.select!)));
+  document.querySelectorAll<HTMLButtonElement>('[data-move]').forEach((button) => button.addEventListener('click', () => { const [dx, dy] = button.dataset.move!.split(',').map(Number); changePosition(dx * 8, dy * 8); }));
+  turnButtons.forEach((button) => button.addEventListener('click', () => turn(Number(button.dataset.turn))));
+  height.addEventListener('input', () => { state.lamp.height = Number(height.value); render(); announce(`Height ${state.lamp.height}.`); });
+  document.querySelector<HTMLButtonElement>('#reset')!.addEventListener('click', () => { state = initialState(); selected = 'lamp'; render(); setSelected('lamp'); announce('The authored arrangement is restored.'); });
+  window.addEventListener('keydown', (event) => {
+    const target = event.target instanceof Node ? event.target : null;
+    const intent = shortcutIntent(event.key, {
+      inside: Boolean(target && theatre.contains(target)), ctrlKey: event.ctrlKey, metaKey: event.metaKey,
+      altKey: event.altKey, shiftKey: event.shiftKey, input: event.target instanceof HTMLInputElement,
+    });
+    if (!intent) return;
+    event.preventDefault();
+    if (intent.kind === 'move') changePosition(intent.dx, intent.dy);
+    else turn(intent.degrees);
+  });
+  render(); setSelected('lamp');
+</script>

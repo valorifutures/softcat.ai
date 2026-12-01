@@ -138,5 +138,15 @@
     "concept_by": "feral-director",
     "type": "interactive",
     "born": "2026-11-27"
+  },
+{
+    "slug": "one-inch-of-night",
+    "title": "ONE INCH OF NIGHT",
+    "blurb": "Six ordinary paper shapes, one hot lamp, and no name for what their shadows become.",
+    "route": "/feral/one-inch-of-night",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "instrument",
+    "born": "2026-12-01"
   }
 ]
