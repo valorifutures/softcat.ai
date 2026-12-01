@@ -1,5 +1,10 @@
 ---
-import { OBJECTS } from '../../content/feral/one-inch-night.mjs';
+import { initialState, shadowProjection } from '../../content/feral/one-inch-night.mjs';
+const OPENING_STATE = initialState();
+const OPENING_OBJECTS = OPENING_STATE.objects.map((object) => ({
+  ...object,
+  shadow: shadowProjection(object, OPENING_STATE.lamp),
+}));
 ---
 <html lang="en-GB">
   <head>
@@ -41,13 +46,13 @@ import { OBJECTS } from '../../content/feral/one-inch-night.mjs';
               <rect width="1000" height="620" rx="4" fill="#d8cfba" />
               <rect x="20" y="20" width="960" height="580" fill="url(#grain)" stroke="#7b6d59" stroke-width="1" />
               <g class="registration" aria-hidden="true"><path d="M45 70h42M66 49v42M913 70h42M934 49v42M45 550h42M66 529v42M913 550h42M934 529v42"/><text x="52" y="115">15 / NIGHT / TABLE</text><text x="800" y="570">NOT TO SCALE</text></g>
-              <g id="shadows" aria-hidden="true">{OBJECTS.map((object) => <use href={`#shape-${object.id}`} data-shadow={object.id} />)}</g>
-              <g id="lamp" class="lamp" data-entity="lamp" role="button" tabindex="0" aria-label="Lamp. Selected by pressing Enter. Move with arrow keys when selected.">
+              <g id="shadows" aria-hidden="true">{OPENING_OBJECTS.map((object) => <use href={`#shape-${object.id}`} data-shadow={object.id} transform={`translate(${object.shadow.x} ${object.shadow.y}) rotate(${object.shadow.rotation}) scale(${object.shadow.scaleX} ${object.shadow.scaleY})`} opacity={object.shadow.opacity} style={`filter:blur(${object.shadow.blur}px)`} />)}</g>
+              <g id="lamp" class="lamp" data-entity="lamp" role="button" tabindex="0" aria-label="Lamp. Selected by pressing Enter. Move with arrow keys when selected." transform={`translate(${OPENING_STATE.lamp.x} ${OPENING_STATE.lamp.y})`}>
                 <circle class="glow" r="92" fill="url(#warm)" filter="url(#lampGlow)" />
                 <path d="M-10-60h20l16 34-13 13H-13l-13-13z" />
                 <circle r="15" class="bulb" /><path class="cord" d="M0-60V-120" />
               </g>
-              <g id="cards">{OBJECTS.map((object) => <g class="card" data-entity={object.id} role="button" tabindex="0" aria-label={`${object.label}. Select with Enter, then move with arrow keys and rotate with Q or E.`}><use href={`#shape-${object.id}`} /><circle r="64" class="hit" /></g>)}</g>
+              <g id="cards">{OPENING_OBJECTS.map((object) => <g class="card" data-entity={object.id} role="button" tabindex="0" aria-label={`${object.label}. Select with Enter, then move with arrow keys and rotate with Q or E.`} transform={`translate(${object.x} ${object.y}) rotate(${object.rotation})`}><use href={`#shape-${object.id}`} /><circle r="64" class="hit" /></g>)}</g>
             </svg>
             <p class="stage-note">Invented stage projection. It is not a model of light.</p>
           </div>
@@ -55,7 +60,7 @@ import { OBJECTS } from '../../content/feral/one-inch-night.mjs';
             <p class="label">Select</p>
             <div class="select-grid">
               <button type="button" data-select="lamp" aria-pressed="true">Lamp</button>
-              {OBJECTS.map((object) => <button type="button" data-select={object.id} aria-pressed="false">{object.label}</button>)}
+              {OPENING_OBJECTS.map((object) => <button type="button" data-select={object.id} aria-pressed="false">{object.label}</button>)}
             </div>
             <div class="move-pad" aria-label="Move selected item">
               <span></span><button type="button" data-move="0,-1" aria-label="Move selected item up">↑</button><span></span>
@@ -132,8 +137,9 @@ import { OBJECTS } from '../../content/feral/one-inch-night.mjs';
 </style>
 
 <script>
-  import { START_LAMP, initialState, moveEntity, objectById, rotateObject, shadowProjection } from '../../content/feral/one-inch-night.mjs';
+  import { initialState, moveEntity, objectById, pointerCanStart, pointerMatches, rotateObject, shadowProjection, shortcutIntent } from '../../content/feral/one-inch-night.mjs';
   const svg = document.querySelector<SVGSVGElement>('#stage')!;
+  const theatre = document.querySelector<HTMLElement>('.theatre')!;
   const status = document.querySelector<HTMLElement>('#status')!;
   const height = document.querySelector<HTMLInputElement>('#height')!;
   const heightValue = document.querySelector<HTMLOutputElement>('#height-value')!;
@@ -141,7 +147,7 @@ import { OBJECTS } from '../../content/feral/one-inch-night.mjs';
   const turnButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-turn]'));
   let state = initialState();
   let selected = 'lamp';
-  let drag: { id: string; x: number; y: number } | null = null;
+  let drag: { id: string; x: number; y: number; pointerId: number } | null = null;
 
   function selectedLabel() { return selected === 'lamp' ? 'Lamp' : objectById(state, selected)?.label ?? 'Paper'; }
   function announce(detail = '') { status.textContent = `${selectedLabel()} selected. ${detail || (selected === 'lamp' ? 'Arrow keys move it. Adjust lamp height below.' : 'Arrow keys move it. Q and E rotate it.')}`; }
@@ -180,10 +186,16 @@ import { OBJECTS } from '../../content/feral/one-inch-night.mjs';
   document.querySelectorAll<SVGGElement>('[data-entity]').forEach((node) => {
     node.addEventListener('click', () => setSelected(node.dataset.entity!));
     node.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelected(node.dataset.entity!); } });
-    node.addEventListener('pointerdown', (event) => { event.preventDefault(); setSelected(node.dataset.entity!); const p = point(event); drag = { id: node.dataset.entity!, x: p.x, y: p.y }; node.setPointerCapture(event.pointerId); });
-    node.addEventListener('pointermove', (event) => { if (!drag || drag.id !== node.dataset.entity) return; const p = point(event); changePosition(p.x - drag.x, p.y - drag.y, 'Dragged across the paper.'); drag.x = p.x; drag.y = p.y; });
-    node.addEventListener('pointerup', (event) => { drag = null; node.releasePointerCapture(event.pointerId); });
-    node.addEventListener('pointercancel', () => { drag = null; });
+    node.addEventListener('pointerdown', (event) => {
+      if (!pointerCanStart(drag?.pointerId ?? null, event.pointerId, event.isPrimary, event.button)) return;
+      event.preventDefault(); setSelected(node.dataset.entity!); const p = point(event);
+      drag = { id: node.dataset.entity!, x: p.x, y: p.y, pointerId: event.pointerId };
+      node.setPointerCapture(event.pointerId);
+    });
+    node.addEventListener('pointermove', (event) => { if (!drag || drag.id !== node.dataset.entity || !pointerMatches(drag.pointerId, event.pointerId)) return; const p = point(event); changePosition(p.x - drag.x, p.y - drag.y, 'Dragged across the paper.'); drag.x = p.x; drag.y = p.y; });
+    node.addEventListener('pointerup', (event) => { if (!drag || !pointerMatches(drag.pointerId, event.pointerId)) return; drag = null; if (node.hasPointerCapture(event.pointerId)) node.releasePointerCapture(event.pointerId); });
+    node.addEventListener('pointercancel', (event) => { if (!drag || !pointerMatches(drag.pointerId, event.pointerId)) return; drag = null; });
+    node.addEventListener('lostpointercapture', (event) => { if (drag && pointerMatches(drag.pointerId, event.pointerId)) drag = null; });
   });
   selectButtons.forEach((button) => button.addEventListener('click', () => setSelected(button.dataset.select!)));
   document.querySelectorAll<HTMLButtonElement>('[data-move]').forEach((button) => button.addEventListener('click', () => { const [dx, dy] = button.dataset.move!.split(',').map(Number); changePosition(dx * 8, dy * 8); }));
@@ -191,12 +203,15 @@ import { OBJECTS } from '../../content/feral/one-inch-night.mjs';
   height.addEventListener('input', () => { state.lamp.height = Number(height.value); render(); announce(`Height ${state.lamp.height}.`); });
   document.querySelector<HTMLButtonElement>('#reset')!.addEventListener('click', () => { state = initialState(); selected = 'lamp'; render(); setSelected('lamp'); announce('The authored arrangement is restored.'); });
   window.addEventListener('keydown', (event) => {
-    if (event.target instanceof HTMLInputElement) return;
-    const step = event.shiftKey ? 16 : 4;
-    const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
-    if (moves[event.key]) { event.preventDefault(); changePosition(...moves[event.key]); }
-    else if (event.key.toLowerCase() === 'q') { event.preventDefault(); turn(-5); }
-    else if (event.key.toLowerCase() === 'e') { event.preventDefault(); turn(5); }
+    const target = event.target instanceof Node ? event.target : null;
+    const intent = shortcutIntent(event.key, {
+      inside: Boolean(target && theatre.contains(target)), ctrlKey: event.ctrlKey, metaKey: event.metaKey,
+      altKey: event.altKey, shiftKey: event.shiftKey, input: event.target instanceof HTMLInputElement,
+    });
+    if (!intent) return;
+    event.preventDefault();
+    if (intent.kind === 'move') changePosition(intent.dx, intent.dy);
+    else turn(intent.degrees);
   });
   render(); setSelected('lamp');
 </script>
