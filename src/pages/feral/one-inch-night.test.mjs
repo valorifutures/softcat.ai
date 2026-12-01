@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { OBJECTS, START_LAMP, STAGE, initialState, moveEntity, objectById, rotateObject, shadowProjection } from '../../content/feral/one-inch-night.mjs';
+import { OBJECTS, START_LAMP, STAGE, initialState, moveEntity, objectById, pointerCanStart, pointerMatches, rotateObject, shadowProjection, shortcutIntent } from '../../content/feral/one-inch-night.mjs';
 
 test('authored state contains six distinct ordinary objects and an independent lamp', () => {
   const state = initialState();
@@ -43,4 +43,22 @@ test('lookup finds only the authored cards', () => {
   const state = initialState();
   assert.equal(objectById(state, 'leaf')?.label, 'Leaf');
   assert.equal(objectById(state, 'moon'), null);
+});
+
+test('one primary pointer owns a drag until its matching release', () => {
+  assert.equal(pointerCanStart(null, 7, true, 0), true);
+  assert.equal(pointerCanStart(7, 8, true, 0), false);
+  assert.equal(pointerCanStart(null, 8, false, 0), false);
+  assert.equal(pointerCanStart(null, 8, true, 2), false);
+  assert.equal(pointerMatches(7, 7), true);
+  assert.equal(pointerMatches(7, 8), false);
+});
+
+test('shortcuts require theatre focus and preserve browser modifier combinations', () => {
+  assert.deepEqual(shortcutIntent('ArrowRight', { inside: true }), { kind: 'move', dx: 4, dy: 0 });
+  assert.deepEqual(shortcutIntent('ArrowRight', { inside: true, shiftKey: true }), { kind: 'move', dx: 16, dy: 0 });
+  assert.deepEqual(shortcutIntent('q', { inside: true }), { kind: 'turn', degrees: -5 });
+  assert.equal(shortcutIntent('ArrowLeft', { inside: false }), null);
+  assert.equal(shortcutIntent('e', { inside: true, ctrlKey: true }), null);
+  assert.equal(shortcutIntent('ArrowUp', { inside: true, input: true }), null);
 });
