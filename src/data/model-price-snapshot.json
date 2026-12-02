@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-11-30T17:19:19.181Z",
+  "checkedAt": "2026-12-02T00:12:22.869Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "fa76cac4196306e3a5e0bf311f01c32c8aff80c083a4fbc7a5a6b969ac701918",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/46471949434",
+  "sourceSha256": "4610a88f452fd51ab1247daf56d5c8c952ef8d1c93ebb080a0971d3edcccfc6a",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/46776780644",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 468,
-  "previousCatalogueModels": 472,
-  "catalogueFloor": 378,
+  "catalogueModels": 469,
+  "previousCatalogueModels": 468,
+  "catalogueFloor": 375,
   "trackedModels": 39,
-  "matched": 30,
+  "matched": 29,
   "expectedListedModels": 30,
-  "expectedListedMatched": 30,
-  "newlyNotListed": 0,
+  "expectedListedMatched": 29,
+  "newlyNotListed": 1,
   "allowedNewlyNotListed": 3,
-  "verified": 26,
-  "notListed": 9,
+  "verified": 25,
+  "notListed": 10,
   "reviewNeeded": 4,
   "unverified": 0,
-  "priceChanges": 0,
+  "priceChanges": 2,
   "checks": [
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -44,12 +44,12 @@
         "outputPrice": 3.2
       },
       "quoted": {
-        "inputPrice": 0.32,
-        "outputPrice": 3.2
+        "inputPrice": 0.25,
+        "outputPrice": 2
       },
       "applied": {
-        "inputPrice": 0.32,
-        "outputPrice": 3.2
+        "inputPrice": 0.25,
+        "outputPrice": 2
       },
       "issues": []
     },
@@ -232,18 +232,18 @@
     },
     {
       "id": "google/gemini-2.5-flash",
-      "status": "verified",
+      "status": "not-listed",
       "previous": {
         "inputPrice": 0.3,
         "outputPrice": 2.5
       },
       "quoted": {
-        "inputPrice": 0.3,
-        "outputPrice": 2.5
+        "inputPrice": null,
+        "outputPrice": null
       },
       "applied": {
-        "inputPrice": 0.3,
-        "outputPrice": 2.5
+        "inputPrice": null,
+        "outputPrice": null
       },
       "issues": []
     },
