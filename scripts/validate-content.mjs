@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateEditorialRetirements } from '../src/lib/editorial-retirements.mjs';
+import { contentStyleErrors } from '../src/lib/content-style.mjs';
 import { recipeErrors, promptRetirementErrors } from '../src/lib/prompt-recipes.mjs';
 import { toolReviewErrors, toolRetirementErrors } from '../src/lib/tool-editorial.mjs';
 
@@ -29,6 +30,12 @@ function visit(dir) {
       const data = yaml.load(match[1]);
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('frontmatter must be a mapping');
       if (typeof data.title !== 'string' || !data.title.trim()) throw new Error('title is required');
+      // Retired news is historical evidence. Preserve it verbatim while enforcing
+      // current house style across every active editorial collection.
+      if (!label.includes('content/news-and-updates/')) {
+        const body = text.slice(match[0].length);
+        for (const error of contentStyleErrors(data, body)) errors.push(`${label}: ${error}`);
+      }
       if (label.includes('content/tools/')) for (const error of toolReviewErrors(data)) errors.push(`${label}: ${error}`);
       if (label.includes('content/prompts/')) {
         for (const key of ['description', 'category', 'prompt']) {
