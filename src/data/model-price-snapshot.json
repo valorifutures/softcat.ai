@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-12-02T00:12:22.869Z",
+  "checkedAt": "2026-12-03T05:28:58.057Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "4610a88f452fd51ab1247daf56d5c8c952ef8d1c93ebb080a0971d3edcccfc6a",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/46776780644",
+  "sourceSha256": "e120d7403c70aa657ef2642e7bc7e448bc9fa4ac5960d2b4b8832501d9d39d10",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/47042856783",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 469,
-  "previousCatalogueModels": 468,
-  "catalogueFloor": 375,
+  "catalogueModels": 468,
+  "previousCatalogueModels": 469,
+  "catalogueFloor": 376,
   "trackedModels": 39,
   "matched": 29,
-  "expectedListedModels": 30,
+  "expectedListedModels": 29,
   "expectedListedMatched": 29,
-  "newlyNotListed": 1,
-  "allowedNewlyNotListed": 3,
+  "newlyNotListed": 0,
+  "allowedNewlyNotListed": 2,
   "verified": 25,
   "notListed": 10,
   "reviewNeeded": 4,
   "unverified": 0,
-  "priceChanges": 2,
+  "priceChanges": 1,
   "checks": [
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -40,8 +40,8 @@
       "id": "qwen/qwen3.6-27b",
       "status": "verified",
       "previous": {
-        "inputPrice": 0.32,
-        "outputPrice": 3.2
+        "inputPrice": 0.25,
+        "outputPrice": 2
       },
       "quoted": {
         "inputPrice": 0.25,
@@ -61,19 +61,19 @@
         "outputPrice": 0.89
       },
       "quoted": {
-        "inputPrice": 0.1,
-        "outputPrice": 0.89
+        "inputPrice": 0.12,
+        "outputPrice": 0.9
       },
       "applied": {
         "inputPrice": 0.05,
-        "outputPrice": 0.89
+        "outputPrice": 0.9
       },
       "issues": [
         {
           "field": "inputPrice",
           "reason": "delta-over-50-percent",
           "previous": 0.05,
-          "quoted": 0.1
+          "quoted": 0.12
         }
       ]
     },
@@ -234,8 +234,8 @@
       "id": "google/gemini-2.5-flash",
       "status": "not-listed",
       "previous": {
-        "inputPrice": 0.3,
-        "outputPrice": 2.5
+        "inputPrice": null,
+        "outputPrice": null
       },
       "quoted": {
         "inputPrice": null,
