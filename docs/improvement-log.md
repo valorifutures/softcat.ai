@@ -2862,3 +2862,48 @@ AGI harness ambiguity; named, consecutive-case and failure-inclusive agent and
 software cohorts; same-platform robotics intervention and full-cost results; and
 term-long education trials with delayed unaided assessments. Feral and the daily
 price owner remain separate and were not run or changed.
+
+
+## 3 December 2026, enforce house style in the publication gate
+
+Active editorial prose could publish violations of `STYLE.md` because the
+content validator checked structure and metadata without applying the house-style
+rules. A simple text scanner would have rejected legitimate code and allowed
+Markdown or raw-HTML boundaries to hide visible prose.
+
+[PR #341](https://github.com/valorifutures/softcat.ai/pull/341) adds a
+parser-backed gate for em dashes, prose semicolons and the banned phrase list. It
+checks active content fields, prompt and recipe guidance, and visible correction
+summaries while preserving code, links, attributes, comments, samples, retired
+history and other non-prose data. Thirty-four focused regressions cover the
+Markdown and HTML boundaries exposed during review.
+
+Exact head `6af88ff925306f4f2ea82a066d11d37e8c9d37f2` passed
+[hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/47071333651).
+The final exact-head review completed without a fresh finding or review thread.
+It squash-merged as `ed79b9f360e8f41d929494ead2f5c7d9e9c68cb9`.
+[Pages run 47072195775](https://github.com/valorifutures/softcat.ai/actions/runs/47072195775)
+passed boundary, recovery, build and deployment for that merge. The live footer
+reported a 3 December 2026 09:05 UTC build.
+
+Local validation passed 282 JavaScript tests, 31 Python publication tests, every
+content, tools-data, price-history and Horizon validator, the 654-page production
+build and the offline publication audit. The audit checked 34,461 internal links,
+3,359 local assets or metadata references, 46,927 accessibility elements, 417
+search entries, 184 content records and 227 retirement notices with zero errors.
+
+Zero-Shot, prompts, tools, Horizon, Feral and Pipeline rendered their expected
+titles and h1, exactly one main landmark, no broken images and no document-width
+overflow at the available 1,348 by 936 pixel live viewport. Physical touch and a
+narrow live viewport were unavailable for recheck.
+
+The scheduled
+[price owner run 47042856783](https://github.com/valorifutures/softcat.ai/actions/runs/47042856783)
+passed refresh, validation, offline publication and Pages deployment and published
+data commit `9c12c87e201c83aed42b417d6d13ab1334ee1ff5`. No manual
+duplicate refresh was launched.
+
+`docs/site-operations.md` remains on main and the repository validator confirms
+`.github/workflows/feral.yml` remains manual-only. No Horizon prediction or
+review date, Feral creative file, editorial record, archive, price value or
+retired News, Radar or essay generator changed.
