@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-03T09:07:06Z",
+  "updated_at": "2026-12-04T08:29:06Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "ed79b9f360e8f41d929494ead2f5c7d9e9c68cb9",
-    "at": "2026-12-03T09:07:06Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/47072195775"
+    "sha": "46207326302b3dcef52a7c6a4a2be92f767cf083",
+    "at": "2026-12-04T08:27:36Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/47297296741"
   },
   "maintenance_receipt": {
-    "date": "2026-12-03",
-    "problem": "Active editorial prose could publish STYLE.md violations because the content validator checked structure and metadata but not the house-style rules. A naive scanner would also reject legitimate code or let Markdown and raw-HTML boundaries hide visible prose.",
-    "change": "The content gate now parses Markdown and HTML, rejects em dashes, prose semicolons and banned phrases in active reader-facing fields, and preserves exemptions for code, links, attributes, comments, samples and retired history. Thirty-four focused regressions cover the parser boundaries found during exact-head review.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/341",
-    "reviewed_head": "6af88ff925306f4f2ea82a066d11d37e8c9d37f2",
-    "merge_sha": "ed79b9f360e8f41d929494ead2f5c7d9e9c68cb9",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/47071333651",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/47072195775",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/47042856783",
-    "latest_data_commit": "9c12c87e201c83aed42b417d6d13ab1334ee1ff5",
-    "validation": "All 282 JavaScript tests, 31 Python publication tests, every content, tools-data, price-history and Horizon validator, the 654-page production build and the offline audit passed. The audit checked 34,461 internal links, 3,359 local assets or metadata references, 46,927 accessibility elements, 417 search entries, 184 content records and 227 retirement notices with zero errors. Hosted boundary, recovery, build and bot jobs passed. The final exact-head review completed without a fresh finding or review thread.",
+    "date": "2026-12-04",
+    "problem": "The home-page pipeline strip initially rendered the accurate Published with review holds result, then its browser refresh discarded the publication counts and replaced it with the vaguer Last run partial label.",
+    "change": "Run-state hydration now carries validated published and held counts through the DOM boundary. Unit and built-page regressions verify that a checked partial publication keeps its truthful label after JavaScript refreshes it.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/344",
+    "reviewed_head": "728f488390913f477b700ece43b19ae49810b08f",
+    "merge_sha": "46207326302b3dcef52a7c6a4a2be92f767cf083",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/47296842978",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/47297296741",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/47280120448",
+    "latest_data_commit": "4e16b32b23814382b085f98c4cbe090a51afb1e4",
+    "validation": "All 283 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every content, tools-data, price-history and Horizon validator, the 654-page production build and offline audit passed. The audit checked 34,461 internal links, 3,359 local assets or metadata references, 46,927 accessibility elements, 417 search entries, 184 content records and 227 retirement notices with zero errors.",
     "live_checks": [
-      "Pages run 47072195775 passed boundary, recovery, build and deploy for merge ed79b9f360e8f41d929494ead2f5c7d9e9c68cb9; the live site reported a 3 December 2026 09:05 UTC build.",
-      "Zero-Shot, prompts, tools, Horizon, Feral and Pipeline rendered their expected titles and h1, exactly one main landmark, no broken images and no document-width overflow at a 1,348 by 936 pixel viewport.",
-      "The scheduled price owner run 47042856783 passed its refresh, validation, offline publication and Pages jobs and published data commit 9c12c87e201c83aed42b417d6d13ab1334ee1ff5. No manual duplicate refresh was launched."
+      "Pages run 47297296741 passed boundary, recovery, build and deploy for merge 46207326302b3dcef52a7c6a4a2be92f767cf083. The live footer reported a 4 December 2026 08:27 UTC build.",
+      "The live home page retained Published with review holds after JavaScript ran, with one published snapshot and four held checks in its data. The page had one main landmark, no broken images and no document-width overflow at the available viewport.",
+      "The live Pipeline page showed the held-price section and the same preserved run label, with one main landmark, no broken images and no document-width overflow."
     ],
-    "operations_check": "docs/site-operations.md remains on main, and the validator confirms .github/workflows/feral.yml remains manual-only. Retired News, Radar and essay generators were not run or changed.",
-    "scope": "No Horizon prediction or review date, Feral creative file, editorial record, archive or price value changed. Physical touch and narrow live viewport rendering were not available; the production audit passed and the six checked live routes had no overflow at the available viewport."
+    "operations_check": "docs/site-operations.md remains on main, and the validator confirms .github/workflows/feral.yml remains manual-only. Today’s scheduled price run passed refresh, validation, offline publication and Pages deployment. No manual duplicate refresh or retired generator ran.",
+    "scope": "No Horizon prediction or review date, Feral creative file, editorial record, archive or price value changed. Physical touch and a narrow live viewport were unavailable."
   },
   "horizon_review_receipt": {
     "date": "2026-11-30",
@@ -1299,5 +1299,25 @@
     ],
     "operations_check": "docs/site-operations.md remains on main, and the validator confirms .github/workflows/feral.yml remains manual-only. Retired News, Radar and essay generators were not run or changed.",
     "scope": "No Horizon prediction or review date, Feral creative file, editorial record, archive or price value changed. Physical touch and narrow live viewport rendering were not available; the production audit passed and the six checked live routes had no overflow at the available viewport."
+  },
+  "maintenance_2026_12_04": {
+    "date": "2026-12-04",
+    "problem": "The home-page pipeline strip initially rendered the accurate Published with review holds result, then its browser refresh discarded the publication counts and replaced it with the vaguer Last run partial label.",
+    "change": "Run-state hydration now carries validated published and held counts through the DOM boundary. Unit and built-page regressions verify that a checked partial publication keeps its truthful label after JavaScript refreshes it.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/344",
+    "reviewed_head": "728f488390913f477b700ece43b19ae49810b08f",
+    "merge_sha": "46207326302b3dcef52a7c6a4a2be92f767cf083",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/47296842978",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/47297296741",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/47280120448",
+    "latest_data_commit": "4e16b32b23814382b085f98c4cbe090a51afb1e4",
+    "validation": "All 283 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every content, tools-data, price-history and Horizon validator, the 654-page production build and offline audit passed. The audit checked 34,461 internal links, 3,359 local assets or metadata references, 46,927 accessibility elements, 417 search entries, 184 content records and 227 retirement notices with zero errors.",
+    "live_checks": [
+      "Pages run 47297296741 passed boundary, recovery, build and deploy for merge 46207326302b3dcef52a7c6a4a2be92f767cf083. The live footer reported a 4 December 2026 08:27 UTC build.",
+      "The live home page retained Published with review holds after JavaScript ran, with one published snapshot and four held checks in its data. The page had one main landmark, no broken images and no document-width overflow at the available viewport.",
+      "The live Pipeline page showed the held-price section and the same preserved run label, with one main landmark, no broken images and no document-width overflow."
+    ],
+    "operations_check": "docs/site-operations.md remains on main, and the validator confirms .github/workflows/feral.yml remains manual-only. Today’s scheduled price run passed refresh, validation, offline publication and Pages deployment. No manual duplicate refresh or retired generator ran.",
+    "scope": "No Horizon prediction or review date, Feral creative file, editorial record, archive or price value changed. Physical touch and a narrow live viewport were unavailable."
   }
 }
