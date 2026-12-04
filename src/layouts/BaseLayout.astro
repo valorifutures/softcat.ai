@@ -124,13 +124,13 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
     </main>
     <Footer />
     <script>
-      import { relativeAge, recordState } from '../lib/pipeline-status.mjs';
+      import { relativeAge, recordState, runRecordFromDataset } from '../lib/pipeline-status.mjs';
       function refreshRecords() {
         document.querySelectorAll<HTMLElement>('[data-relative-time]').forEach((element) => {
           element.textContent = relativeAge(element.dataset.relativeTime);
         });
         document.querySelectorAll<HTMLElement>('[data-run-state]').forEach((element) => {
-          const state = recordState({ timestamp: element.dataset.timestamp, status: element.dataset.status }, Number(element.dataset.threshold) || 36);
+          const state = recordState(runRecordFromDataset(element.dataset), Number(element.dataset.threshold) || 36);
           element.textContent = state.label;
           element.dataset.tone = state.tone;
         });
