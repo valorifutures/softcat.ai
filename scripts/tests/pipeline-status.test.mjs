@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newestRun, firstRunAfter, recordState, relativeAge, runsInWindow, latestPriceRun, overdueHours, priceRunDetail, heldPriceChecks, appliedPriceChanges, newlyPricedModels, publishedRunCount, runStatusLabel } from '../../src/lib/pipeline-status.mjs';
+import { newestRun, firstRunAfter, recordState, relativeAge, runsInWindow, latestPriceRun, overdueHours, priceRunDetail, heldPriceChecks, appliedPriceChanges, newlyPricedModels, publishedRunCount, runStatusLabel, runRecordFromDataset } from '../../src/lib/pipeline-status.mjs';
 
 const now = Date.parse('2026-09-12T21:00:00Z');
 const old = { timestamp: '2026-07-03T08:30:48.697123+00:00', status: 'success' };
@@ -62,6 +62,18 @@ test('a partial price publication says what shipped and what was held', () => {
   assert.equal(priceRunDetail({ ...partial, items_rejected: 0 }), '');
   assert.equal(runStatusLabel({ ...partial, items_rejected: 0 }), 'partial');
   assert.equal(recordState({ status: 'partial', timestamp: '2026-09-12T20:30:00Z' }, 36, now).label, 'Last run partial');
+});
+
+test('the browser refresh preserves a partial publication and its review holds', () => {
+  const hydrated = runRecordFromDataset({
+    timestamp: '2026-09-12T20:30:00Z',
+    status: 'partial',
+    itemsPublished: '1',
+    itemsRejected: '4',
+  });
+  assert.equal(recordState(hydrated, 36, Date.parse('2026-09-13T00:00:00Z')).label, 'Published with review holds');
+  assert.equal(runStatusLabel(hydrated), 'published with review holds');
+  assert.equal(runRecordFromDataset({ itemsPublished: '-1', itemsRejected: '4.2' }).items_published, undefined);
 });
 
 test('held price details expose only complete review-needed comparisons', () => {

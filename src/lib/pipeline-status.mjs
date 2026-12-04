@@ -63,6 +63,17 @@ export function runStatusLabel(run) {
   return 'status unavailable';
 }
 
+export function runRecordFromDataset(dataset = {}) {
+  const optionalCount = (value) => typeof value === 'string' && /^(0|[1-9]\d*)$/.test(value)
+    ? Number(value) : undefined;
+  return {
+    timestamp: dataset.timestamp,
+    status: dataset.status,
+    items_published: optionalCount(dataset.itemsPublished),
+    items_rejected: optionalCount(dataset.itemsRejected),
+  };
+}
+
 export function priceRunDetail(run) {
   if (run?.bot !== 'model_bot' || run?.job !== 'prices' || run.status !== 'partial') return '';
   if (!Number.isSafeInteger(run.items_published) || run.items_published < 1) return '';
