@@ -1,0 +1,245 @@
+---
+import { AUTHORED_LINE, balanceReading, initialState } from '../../content/feral/sentence-mass.mjs';
+const opening = initialState();
+const openingReading = balanceReading(opening);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Break one sentence into metal sorts and distribute its invented weight across a brass balance." />
+    <title>THE SENTENCE HAS MASS. | /feral</title>
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to the composing bench</a>
+    <div class="page">
+      <nav aria-label="Feral navigation"><a href="/feral/">← all rooms</a><span>cycle 16 · compositor's instrument</span></nav>
+      <header>
+        <p class="eyebrow">case no. 16 / invented weights</p>
+        <h1>THE SENTENCE<br /><em>HAS MASS.</em></h1>
+        <p>Meaning is outside the inspector's remit.</p>
+      </header>
+
+      <main id="bench">
+        <section class="proof" aria-labelledby="proof-title">
+          <p id="proof-title">Matter submitted for weighing</p>
+          <blockquote id="proof-line">{AUTHORED_LINE}</blockquote>
+          <p class="proof-note">Every character remains on the bench. Spaces wear their own sorts.</p>
+        </section>
+
+        <section class="balance" aria-label="Brass word balance">
+          <div class="dial" aria-hidden="true"><span>LEFT</span><i></i><span>RIGHT</span></div>
+          <div class="beam-wrap" aria-hidden="true">
+            <div class="beam" id="beam" style={`--tilt:${openingReading.degrees}deg`}><span class="hook left-hook"></span><span class="hook right-hook"></span></div>
+            <div class="post"></div>
+          </div>
+          <div class="pans">
+            <section class="zone pan" data-zone="left" aria-labelledby="left-title">
+              <h2 id="left-title">Left pan</h2>
+              <p><output id="left-mass">0</output> invented units</p>
+              <div class="sorts" id="left-sorts"></div>
+            </section>
+            <section class="zone case" data-zone="tray" aria-labelledby="tray-title">
+              <h2 id="tray-title">Composing tray</h2>
+              <p>Unweighed sorts</p>
+              <div class="sorts" id="tray-sorts">
+                {opening.pieces.map((piece) => (
+                  <button class={`sort ${piece.kind}`} type="button" data-piece={piece.id} style={`--weight:${piece.weight}`} aria-label={`${piece.label}, weight ${piece.weight}, in composing tray`}>
+                    <span>{piece.kind === 'space' ? 'SPACE' : piece.raw}</span><small>{piece.weight}</small>
+                  </button>
+                ))}
+              </div>
+            </section>
+            <section class="zone pan" data-zone="right" aria-labelledby="right-title">
+              <h2 id="right-title">Right pan</h2>
+              <p><output id="right-mass">0</output> invented units</p>
+              <div class="sorts" id="right-sorts"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="controls" aria-labelledby="controls-title">
+          <div>
+            <p class="label" id="controls-title">Compositor's controls</p>
+            <p id="selection">THE selected. Invented weight <strong>{opening.pieces[0].weight}</strong>.</p>
+            <label for="destination">Move selected sort to</label>
+            <div class="move-control">
+              <select id="destination">
+                <option value="left">Left pan</option>
+                <option value="tray">Composing tray</option>
+                <option value="right">Right pan</option>
+              </select>
+              <button id="move-selected" type="button">Move sort</button>
+            </div>
+            <p class="help">Drag a sort directly. Or focus it and use Left or Right. Enter selects without moving.</p>
+          </div>
+          <form id="line-form">
+            <label for="new-line">Set different matter</label>
+            <input id="new-line" name="line" type="text" maxlength="80" value={AUTHORED_LINE} autocomplete="off" spellcheck="false" />
+            <button type="submit">Set the line</button>
+            <button id="reset" type="button">Restore authored line</button>
+          </form>
+          <p id="status" role="status" aria-live="polite">All sorts wait in the composing tray.</p>
+        </section>
+        <noscript><p class="noscript">The authored sentence and every sort remain visible. JavaScript is needed to move or replace them.</p></noscript>
+      </main>
+      <footer><p>Invented weights. Invented response. No analysis, storage, network request or correct arrangement.</p><a href="/feral/#ledger">Read the council record ↗</a></footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { color-scheme: dark; background: #090a09; color: #e8dfc8; }
+  :global(body) { margin: 0; min-width: 280px; background: radial-gradient(circle at 50% -10%, #30322d, #0a0b0a 52%); font: 1rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  :global(button), :global(input), :global(select) { font: inherit; }
+  :global(a) { color: inherit; text-underline-offset: 4px; }
+  :global(button:focus-visible), :global(a:focus-visible), :global(input:focus-visible), :global(select:focus-visible) { outline: 3px solid #f2bb5d; outline-offset: 4px; }
+  .skip { position: absolute; z-index: 50; left: 1rem; top: -6rem; padding: .8rem 1rem; color: #111; background: #f2bb5d; }
+  .skip:focus { top: 1rem; }
+  .page { width: min(1500px, 100%); min-height: 100vh; margin: auto; padding: 0 clamp(.75rem, 3vw, 3rem); background: linear-gradient(90deg, #131512, #1b1d19 50%, #121411); box-shadow: 0 0 90px #000; }
+  nav, footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 0; border-bottom: 1px solid #555344; color: #a9a28f; font-size: .68rem; letter-spacing: .11em; text-transform: uppercase; }
+  nav a { text-decoration: none; }
+  header { padding: clamp(2.4rem, 7vw, 6rem) 0 clamp(1.8rem, 4vw, 3.5rem); }
+  .eyebrow, .label { margin: 0 0 .8rem; color: #c29a4d; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }
+  h1 { margin: 0; max-width: 12ch; font: 800 clamp(3rem, 9.5vw, 9rem)/.75 Georgia, serif; letter-spacing: -.065em; }
+  h1 em { color: #c7a057; font-weight: 400; }
+  header > p:last-child { margin: 1.5rem 0 0; color: #9d9787; font: italic 1rem Georgia, serif; }
+  .proof { display: grid; grid-template-columns: auto 1fr; gap: .4rem 2rem; align-items: baseline; padding: 1rem 1.2rem; border: 1px solid #4d4b40; background: #11130f; }
+  .proof p { margin: 0; color: #9f9888; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+  .proof blockquote { grid-column: 2; margin: 0; overflow-wrap: anywhere; color: #f0e7d2; font: 700 clamp(1.3rem, 3vw, 2.5rem)/1.15 Georgia, serif; }
+  .proof .proof-note { grid-column: 2; text-transform: none; letter-spacing: 0; }
+  .balance { margin-top: 1rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #514e40; background: repeating-linear-gradient(90deg, #181a16 0 42px, #1c1e19 42px 84px); box-shadow: inset 0 0 55px #000a, 0 20px 45px #0007; }
+  .dial { display: flex; justify-content: center; align-items: center; gap: 1rem; color: #8f8876; font-size: .56rem; letter-spacing: .16em; }
+  .dial i { width: min(280px, 40vw); height: 1px; background: repeating-linear-gradient(90deg, #806d42 0 1px, transparent 1px 14px); }
+  .beam-wrap { position: relative; height: 120px; width: min(850px, 84%); margin: 0 auto -35px; }
+  .beam { position: absolute; z-index: 2; left: 5%; top: 40px; width: 90%; height: 12px; border: 2px solid #e3bf6d; border-radius: 50%; background: linear-gradient(#a77a28, #edca7c 45%, #69491b); transform: rotate(var(--tilt)); transform-origin: center; transition: transform .55s cubic-bezier(.2,.8,.2,1); box-shadow: 0 4px 10px #000; }
+  .beam::after { content: ''; position: absolute; left: 50%; top: -9px; width: 17px; height: 26px; translate: -50%; border-radius: 50%; background: #dab765; box-shadow: inset 0 0 0 4px #7d5a25; }
+  .hook { position: absolute; top: 8px; width: 1px; height: 70px; background: #9c7b3e; }
+  .left-hook { left: 6%; } .right-hook { right: 6%; }
+  .post { position: absolute; left: 50%; top: 49px; width: 16px; height: 75px; translate: -50%; background: linear-gradient(90deg, #715120, #d8b665, #67471b); clip-path: polygon(30% 0,70% 0,100% 100%,0 100%); }
+  .pans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+  .zone { min-width: 0; min-height: 220px; padding: 1rem; border: 1px solid #75623a; transition: border-color .2s, background .2s; }
+  .zone.drag-over { border-color: #f3c66f; background: #352b18; }
+  .zone h2, .zone p { margin: 0; }
+  .zone h2 { color: #c8a45e; font: 700 .72rem ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .zone p { color: #969080; font-size: .62rem; }
+  .pan { border-radius: 0 0 46% 46%; background: linear-gradient(#24231d, #151612); box-shadow: inset 0 -18px 35px #0009, 0 8px 20px #0009; }
+  .case { background: #242019; box-shadow: inset 0 0 0 5px #15130f, inset 0 0 0 6px #51462f; }
+  .sorts { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .42rem; min-height: 145px; padding-top: 1rem; }
+  .sort { position: relative; min-height: 44px; max-width: 100%; padding: .42rem .58rem .42rem .72rem; border: 1px solid #c39c52; border-radius: 2px; background: linear-gradient(135deg, #4b4b45, #191a18 60%); color: #eee5d1; cursor: grab; box-shadow: inset 0 0 0 2px #111, calc(var(--weight) * .025px) calc(var(--weight) * .045px) 0 #0009; touch-action: none; }
+  .sort:active { cursor: grabbing; }
+  .sort[aria-pressed="true"] { border-color: #ffe19e; box-shadow: inset 0 0 0 2px #111, 0 0 0 2px #f2bb5d; }
+  .sort small { margin-left: .45rem; color: #d3aa5a; font-size: .55rem; vertical-align: super; }
+  .sort.space { min-width: 58px; background: repeating-linear-gradient(135deg,#333 0 3px,#1c1d1a 3px 6px); color: #a9a391; font-size: .55rem; letter-spacing: .1em; }
+  .sort.dragging { z-index: 20; opacity: .88; box-shadow: 0 16px 26px #000; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; margin-top: 1rem; padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid #514e40; background: #10120f; }
+  .controls p { margin: .3rem 0; }
+  label { display: block; margin: .8rem 0 .3rem; color: #b4ad9c; font-size: .68rem; }
+  .move-control { display: flex; gap: .5rem; }
+  input, select, .controls button { min-height: 44px; border: 1px solid #7a6841; background: #262720; color: #f0e7d1; padding: .55rem .7rem; }
+  input { width: 100%; }
+  .controls button { cursor: pointer; }
+  .controls button:hover { background: #3a3528; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; align-content: start; }
+  form label, form input { grid-column: 1 / -1; }
+  .help { color: #898373; font-size: .64rem; }
+  #status { grid-column: 1 / -1; min-height: 1.5rem; padding-top: .8rem; border-top: 1px solid #3f3e35; color: #c8a45e; font-size: .7rem; }
+  .noscript { padding: 1rem; border: 1px solid #9b793d; }
+  footer { margin-top: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid #555344; border-bottom: 0; padding-bottom: 2.5rem; text-transform: none; letter-spacing: 0; }
+  footer p { margin: 0; }
+  @media (max-width: 820px) { .pans { grid-template-columns: 1fr 1fr; } .case { grid-column: 1 / -1; grid-row: 1; } .beam-wrap { width: 96%; } .controls { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .page { padding-inline: .55rem; } h1 { font-size: clamp(2.8rem, 16vw, 5rem); } .proof { grid-template-columns: 1fr; } .proof blockquote, .proof .proof-note { grid-column: 1; } .pans { grid-template-columns: 1fr; } .case { grid-column: auto; } .beam-wrap, .dial { display: none; } .zone { min-height: 150px; } form { grid-template-columns: 1fr; } form > * { grid-column: 1 !important; } .move-control { align-items: stretch; flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+</style>
+
+<script>
+  import { AUTHORED_LINE, adjacentZone, balanceReading, initialState, movePiece, pointerMayStart, pointerOwns } from '../../content/feral/sentence-mass.mjs';
+  const proof = document.querySelector<HTMLElement>('#proof-line')!;
+  const beam = document.querySelector<HTMLElement>('#beam')!;
+  const status = document.querySelector<HTMLElement>('#status')!;
+  const selection = document.querySelector<HTMLElement>('#selection')!;
+  const destination = document.querySelector<HTMLSelectElement>('#destination')!;
+  const input = document.querySelector<HTMLInputElement>('#new-line')!;
+  const zones = new Map(Array.from(document.querySelectorAll<HTMLElement>('[data-zone]')).map((node) => [node.dataset.zone!, node]));
+  let state = initialState();
+  let activePointer: { id: number; pieceId: string; node: HTMLButtonElement; x: number; y: number; moved: boolean } | null = null;
+
+  function selectedPiece() { return state.pieces.find((piece) => piece.id === state.selectedId) ?? state.pieces[0] ?? null; }
+  function zoneName(zone: string) { return zone === 'left' ? 'left pan' : zone === 'right' ? 'right pan' : 'composing tray'; }
+  function selectPiece(id: string, announce = false) {
+    if (!state.pieces.some((piece) => piece.id === id)) return;
+    state = { ...state, selectedId: id };
+    const piece = selectedPiece()!;
+    document.querySelectorAll<HTMLButtonElement>('[data-piece]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.piece === id)));
+    selection.innerHTML = `${piece.label.replaceAll('&', '&amp;').replaceAll('<', '&lt;')} selected. Invented weight <strong>${piece.weight}</strong>.`;
+    destination.value = piece.zone;
+    if (announce) status.textContent = `${piece.label} selected in the ${zoneName(piece.zone)}.`;
+  }
+  function makeButton(piece: typeof state.pieces[number]) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = `sort ${piece.kind}`; button.dataset.piece = piece.id; button.style.setProperty('--weight', String(piece.weight));
+    button.innerHTML = `<span>${piece.kind === 'space' ? 'SPACE' : piece.raw.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</span><small>${piece.weight}</small>`;
+    button.setAttribute('aria-label', `${piece.label}, weight ${piece.weight}, in ${zoneName(piece.zone)}`);
+    button.setAttribute('aria-pressed', String(piece.id === state.selectedId));
+    bindPiece(button);
+    return button;
+  }
+  function render(message = '') {
+    zones.forEach((zone) => zone.querySelector<HTMLElement>('.sorts')!.replaceChildren());
+    state.pieces.forEach((piece) => zones.get(piece.zone)!.querySelector<HTMLElement>('.sorts')!.append(makeButton(piece)));
+    const reading = balanceReading(state);
+    beam.style.setProperty('--tilt', `${reading.degrees}deg`);
+    document.querySelector<HTMLOutputElement>('#left-mass')!.value = String(reading.left);
+    document.querySelector<HTMLOutputElement>('#right-mass')!.value = String(reading.right);
+    proof.textContent = state.line; input.value = state.line;
+    selectPiece(state.selectedId);
+    if (message) status.textContent = message;
+  }
+  function move(id: string, zone: string, focus = true) {
+    const piece = state.pieces.find((item) => item.id === id); if (!piece || piece.zone === zone) { selectPiece(id, true); return; }
+    state = movePiece(state, id, zone); render(`${piece.label} moved to the ${zoneName(zone)}. The balance now carries ${balanceReading(state).left} left and ${balanceReading(state).right} right.`);
+    if (focus) document.querySelector<HTMLButtonElement>(`[data-piece="${id}"]`)?.focus();
+  }
+  function finishPointer(event: PointerEvent) {
+    if (!activePointer || !pointerOwns(activePointer.id, event.pointerId)) return;
+    const drag = activePointer; activePointer = null;
+    drag.node.classList.remove('dragging'); drag.node.style.removeProperty('transform');
+    if (drag.node.hasPointerCapture(event.pointerId)) drag.node.releasePointerCapture(event.pointerId);
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-zone]');
+    zones.forEach((zone) => zone.classList.remove('drag-over'));
+    if (drag.moved && target?.dataset.zone) move(drag.pieceId, target.dataset.zone);
+    else selectPiece(drag.pieceId, true);
+  }
+  function bindPiece(button: HTMLButtonElement) {
+    button.addEventListener('click', () => selectPiece(button.dataset.piece!, true));
+    button.addEventListener('keydown', (event) => {
+      const piece = state.pieces.find((item) => item.id === button.dataset.piece); if (!piece) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(piece.id, adjacentZone(piece.zone, event.key === 'ArrowLeft' ? -1 : 1)); }
+      else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectPiece(piece.id, true); }
+    });
+    button.addEventListener('pointerdown', (event) => {
+      if (!pointerMayStart(activePointer?.id ?? null, event.pointerId, event.isPrimary, event.button)) return;
+      selectPiece(button.dataset.piece!); activePointer = { id: event.pointerId, pieceId: button.dataset.piece!, node: button, x: event.clientX, y: event.clientY, moved: false };
+      button.setPointerCapture(event.pointerId);
+    });
+    button.addEventListener('pointermove', (event) => {
+      if (!activePointer || !pointerOwns(activePointer.id, event.pointerId)) return;
+      const dx = event.clientX - activePointer.x, dy = event.clientY - activePointer.y;
+      if (Math.hypot(dx, dy) > 5) activePointer.moved = true;
+      if (!activePointer.moved) return;
+      event.preventDefault(); button.classList.add('dragging'); button.style.transform = `translate(${dx}px, ${dy}px)`;
+      const zone = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-zone]');
+      zones.forEach((node) => node.classList.toggle('drag-over', node === zone));
+    });
+    button.addEventListener('pointerup', finishPointer);
+    button.addEventListener('pointercancel', (event) => { if (activePointer && pointerOwns(activePointer.id, event.pointerId)) { activePointer = null; render('Direct move cancelled.'); } });
+    button.addEventListener('lostpointercapture', () => { if (activePointer?.node === button) { activePointer = null; zones.forEach((zone) => zone.classList.remove('drag-over')); render('Direct move cancelled.'); } });
+  }
+  document.querySelector<HTMLButtonElement>('#move-selected')!.addEventListener('click', () => { const piece = selectedPiece(); if (piece) move(piece.id, destination.value); });
+  document.querySelector<HTMLFormElement>('#line-form')!.addEventListener('submit', (event) => { event.preventDefault(); if (!input.value.length) { status.textContent = 'The composing case cannot weigh an empty line.'; input.focus(); return; } state = initialState(input.value); render('Different matter set. Every character waits in the composing tray.'); });
+  document.querySelector<HTMLButtonElement>('#reset')!.addEventListener('click', () => { state = initialState(AUTHORED_LINE); render('The authored sentence is restored.'); document.querySelector<HTMLButtonElement>('[data-piece]')?.focus(); });
+  document.querySelectorAll<HTMLButtonElement>('[data-piece]').forEach(bindPiece);
+  selectPiece(state.selectedId);
+</script>
