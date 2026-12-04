@@ -2907,3 +2907,48 @@ duplicate refresh was launched.
 `.github/workflows/feral.yml` remains manual-only. No Horizon prediction or
 review date, Feral creative file, editorial record, archive, price value or
 retired News, Radar or essay generator changed.
+
+
+## 4 December 2026, preserve the published pipeline result
+
+The home-page pipeline strip initially rendered “Published with review holds”,
+but its minute-by-minute browser refresh reconstructed only the timestamp and
+broad status. JavaScript therefore replaced the accurate result with “Last run
+partial” even though the checked snapshot had published.
+
+[PR #344](https://github.com/valorifutures/softcat.ai/pull/344) carries the
+published and held counts through the DOM boundary and validates them before
+reuse. A unit regression covers the browser reconstruction, and a built-page
+regression checks that the current run data reaches the live refresh element.
+
+Exact head `728f488390913f477b700ece43b19ae49810b08f` passed
+[hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/47296842978)
+and the reviewed tree matched the locally tested tree. It squash-merged as
+`46207326302b3dcef52a7c6a4a2be92f767cf083`.
+[Pages run 47297296741](https://github.com/valorifutures/softcat.ai/actions/runs/47297296741)
+passed boundary, recovery, build and deployment.
+
+Validation passed 283 JavaScript tests, 32 Python publication tests, 141 bot
+tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every
+content, tools-data, price-history and Horizon validator, the 654-page production
+build and the offline audit. The audit checked 34,461 internal links, 3,359 local
+assets or metadata references, 46,927 accessibility elements, 417 search entries,
+184 content records and 227 retirement notices with zero errors.
+
+The live home page retained “Published with review holds” after JavaScript ran.
+Its DOM carried one published snapshot and four held checks. The live Pipeline
+page showed the held-price section and the same preserved result. Both pages had
+one main landmark, no broken images and no document-width overflow at the
+available viewport. The live footer reported a 4 December 2026 08:27 UTC build.
+Physical touch and a narrow live viewport were unavailable.
+
+The scheduled
+[price owner run 47280120448](https://github.com/valorifutures/softcat.ai/actions/runs/47280120448)
+passed refresh, validation, offline publication and Pages deployment, and wrote
+data commit `4e16b32b23814382b085f98c4cbe090a51afb1e4`. No manual
+duplicate refresh was launched.
+
+`docs/site-operations.md` remains on main and the validator confirms the Feral
+workflow remains manual-only. No Horizon prediction or review date, Feral
+creative file, editorial record, archive, price value or retired generator
+changed.
