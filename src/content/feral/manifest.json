@@ -148,5 +148,15 @@
     "concept_by": "feral-director",
     "type": "instrument",
     "born": "2026-12-01"
-  }
+  },
+{
+  "slug": "the-sentence-has-mass",
+  "title": "THE SENTENCE HAS MASS.",
+  "blurb": "One sentence, a case of metal words and a balance that refuses to say what even means.",
+  "route": "/feral/the-sentence-has-mass",
+  "author": "feral-builder",
+  "concept_by": "feral-director",
+  "type": "instrument",
+  "born": "2026-12-04"
+}
 ]
