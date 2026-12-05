@@ -2989,3 +2989,19 @@ value, workflow schedule, archive or retired generator changed. Narrow viewport
 and physical touch remain unverified. Hosted checks, merge, Pages deployment and
 post-deployment verification are pending, so no successful publication is
 claimed at this checkpoint.
+
+The exact reviewed head `d00763c95f413aa2f3e8e7c95ec265a7b31e5fa8`
+passed [hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/47501140112)
+and [PR 347](https://github.com/valorifutures/softcat.ai/pull/347) squash-merged
+without main moving underneath it as
+`2435e3b6bee9c0eea2a606f82096be36be1834a8`.
+[Pages run 47501431908](https://github.com/valorifutures/softcat.ai/actions/runs/47501431908)
+completed successfully.
+
+After deployment, the live DNS workbench reported a 5 December 2026 08:56 UTC
+build. Its document had one h1, one main landmark, no broken images, no missing
+`aria-labelledby`, `aria-describedby` or `aria-controls` targets, no label aimed
+at a missing or non-labelable element, and no document-width overflow at the
+available 1348-pixel viewport. The ten-result `example.com` observation and its
+explicit DNS limitation remained visible. This records the successful
+publication; narrow viewport and physical touch remain unverified.
