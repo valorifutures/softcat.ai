@@ -12,13 +12,24 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 ORIGIN = "https://softcat.ai"
+ARIA_ID_REFERENCE_ATTRIBUTES = {
+    "aria-activedescendant",
+    "aria-controls",
+    "aria-describedby",
+    "aria-details",
+    "aria-errormessage",
+    "aria-flowto",
+    "aria-labelledby",
+    "aria-owns",
+}
 
 
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.ids, self.named_anchors, self.links, self.assets = [], [], [], []
-        self.labels_for, self.controls, self.missing_alt = set(), [], []
+        self.labels_for, self.labelable_ids, self.controls, self.missing_alt = set(), set(), [], []
+        self.id_references = []
         self.actions, self.open_actions = [], []
         self.aria_hidden_depth = 0
         self.tag_stack = []
@@ -40,6 +51,11 @@ class Page(HTMLParser):
             self.tag_stack.append((tag, starts_hidden))
         if "id" in data:
             self.ids.append(data["id"])
+            if tag in {"button", "meter", "output", "progress", "select", "textarea"} or (tag == "input" and data.get("type", "").lower() != "hidden"):
+                self.labelable_ids.add(data["id"])
+        for attribute in ARIA_ID_REFERENCE_ATTRIBUTES:
+            if data.get(attribute):
+                self.id_references.append((tag, attribute, tuple(data[attribute].split())))
         if tag == "html":
             self.html_lang = data.get("lang", "").strip()
         if tag == "title":
@@ -179,6 +195,13 @@ def audit_site(directory, records=(), retirements=(), verify_blob=None):
             errors.append(f"{relative}: nested links")
         if page.missing_alt:
             errors.append(f"{relative}: images need alt attributes {page.missing_alt}")
+        for label_target in sorted(page.labels_for):
+            if label_target not in page.labelable_ids:
+                errors.append(f"{relative}: label references missing or non-labelable control ID {label_target}")
+        for tag, attribute, references in page.id_references:
+            missing = [target for target in references if target not in page.ids]
+            if missing:
+                errors.append(f"{relative}: {tag} {attribute} references missing IDs {missing}")
         accessibility_checked += 4
         if not page.html_lang:
             errors.append(f"{relative}: document needs a language")
@@ -188,18 +211,14 @@ def audit_site(directory, records=(), retirements=(), verify_blob=None):
             errors.append(f"{relative}: document needs UTF-8 charset metadata")
         if not page.viewport:
             errors.append(f"{relative}: document needs mobile viewport metadata")
-        accessibility_checked += len(page.controls) + len(page.heading_levels) + page.images + len(page.positive_tabindex)
+        accessibility_checked += len(page.controls) + len(page.heading_levels) + page.images + len(page.positive_tabindex) + len(page.id_references) + len(page.labels_for)
         for control in page.controls:
             labelled_by = control["aria_labelledby"]
-            if labelled_by and not all(target in page.ids for target in labelled_by):
-                errors.append(f"{relative}: {control['tag']} references missing aria-labelledby IDs {list(labelled_by)}")
             if not (control["wrapped"] or control["aria_label"] or labelled_by or control["id"] in page.labels_for):
                 errors.append(f"{relative}: {control['tag']} needs an accessible label")
         accessibility_checked += len(page.actions)
         for action in page.actions:
             labelled_by = action["aria_labelledby"]
-            if labelled_by and not all(target in page.ids for target in labelled_by):
-                errors.append(f"{relative}: {action['tag']} references missing aria-labelledby IDs {list(labelled_by)}")
             if not ("".join(action["text"]).strip() or action["aria_label"] or labelled_by):
                 errors.append(f"{relative}: {action['tag']} needs an accessible name")
         for previous, current in zip(page.heading_levels, page.heading_levels[1:]):

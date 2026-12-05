@@ -2952,3 +2952,40 @@ duplicate refresh was launched.
 workflow remains manual-only. No Horizon prediction or review date, Feral
 creative file, editorial record, archive, price value or retired generator
 changed.
+
+## 5 December 2026, reject broken accessible relationships
+
+The offline publication audit checked accessible names, but a page could still
+publish a label aimed at a non-control or an ARIA relationship aimed at a
+missing element. A screen reader would then receive an incomplete description
+or control relationship even though the build passed.
+
+This maintenance candidate verifies label targets and all eight ARIA attributes
+whose values reference element IDs. Focused fixtures cover missing
+`aria-labelledby`, `aria-describedby` and `aria-controls` targets, plus labels
+that point at absent or non-labelable elements.
+
+Local validation passed 283 JavaScript tests, 32 Python publication tests, 141
+bot tests, 52 delegation tests, 25 authenticated-boundary tests and 46 recovery
+tests. The 655-page production build and offline audit passed. The audit checked
+34,468 internal links, 3,361 local assets or metadata references, 48,588
+accessibility elements and relationships, 418 search entries, 184 content
+records and 227 retirement notices with zero errors.
+
+Horizon, tools, recipes, glossary, the DNS workbench and Feral cycle 16 each had
+one h1, one main landmark where the shared layout applies, no broken images and
+no desktop document-width overflow. The live DNS workbench completed all ten
+Cloudflare and Google queries for `example.com` and retained the warning that
+DNS resolution does not prove site availability.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml`
+remains manual-only. The latest visible price owner run was the successful
+[4 December run 47280120448](https://github.com/valorifutures/softcat.ai/actions/runs/47280120448).
+No 5 December scheduled run was present in GitHub workflow history during this
+pass, and no manual duplicate was launched.
+
+No Horizon prediction or review date, Feral creative file, content record, price
+value, workflow schedule, archive or retired generator changed. Narrow viewport
+and physical touch remain unverified. Hosted checks, merge, Pages deployment and
+post-deployment verification are pending, so no successful publication is
+claimed at this checkpoint.
