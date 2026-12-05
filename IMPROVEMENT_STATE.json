@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-05T08:47:32Z",
-  "phase": "candidate-validated",
-  "active_branch": "maintenance/accessibility-idrefs",
+  "updated_at": "2026-12-05T08:59:03Z",
+  "phase": "published-and-pages-verified",
+  "active_branch": null,
   "last_verified_deployment": {
-    "sha": "46207326302b3dcef52a7c6a4a2be92f767cf083",
-    "at": "2026-12-04T08:27:36Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/47297296741"
+    "sha": "2435e3b6bee9c0eea2a606f82096be36be1834a8",
+    "at": "2026-12-05T08:56:00Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/47501431908"
   },
   "maintenance_receipt": {
     "date": "2026-12-04",
@@ -1331,6 +1331,16 @@
     ],
     "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest visible price owner run was the successful 4 December run 47280120448. No 5 December scheduled run was present in GitHub workflow history during this pass, and no manual duplicate was launched.",
     "scope": "No Horizon prediction or review date, Feral creative file, content record, price value, workflow schedule, archive or retired generator changed. Narrow viewport and physical touch remain unverified.",
-    "publication": "Hosted checks, merge, Pages deployment and post-deployment verification are pending."
+    "publication": "Exact-head hosted validation, normal squash merge, Pages deployment and live verification all succeeded. Narrow viewport and physical touch remain unverified.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/347",
+    "reviewed_head": "d00763c95f413aa2f3e8e7c95ec265a7b31e5fa8",
+    "merge_sha": "2435e3b6bee9c0eea2a606f82096be36be1834a8",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/47501140112",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/47501431908",
+    "postdeployment_checks": [
+      "The live DNS workbench reported a 5 December 2026 08:56 UTC build, one h1, one main landmark, no broken images and no document-width overflow at the available 1348-pixel viewport.",
+      "The live document had no missing aria-labelledby, aria-describedby or aria-controls targets and no label aimed at a missing or non-labelable element.",
+      "The ten-result example.com observation and explicit warning that DNS does not prove site availability remained visible."
+    ]
   }
 }
