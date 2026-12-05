@@ -61,11 +61,14 @@ class BuiltSiteTests(unittest.TestCase):
               <h1>Home</h1><h3>Skipped level</h3>
               <img src="/pixel.svg">
               <input id="unnamed"><button tabindex="2">Later</button>
-              <textarea aria-labelledby="missing-label"></textarea>
+              <textarea aria-labelledby="missing-label" aria-describedby="missing-help"></textarea>
+              <button aria-controls="missing-panel">Open panel</button>
+              <label for="missing-control">Missing control</label>
+              <label for="not-a-control">Wrong target</label><div id="not-a-control"></div>
             </main>
         ''')
         errors = self.errors()
-        for text in ["images need alt attributes", "input needs an accessible label", "missing aria-labelledby IDs", "heading levels skip", "positive tabindex"]:
+        for text in ["images need alt attributes", "input needs an accessible label", "aria-labelledby references missing IDs", "aria-describedby references missing IDs", "aria-controls references missing IDs", "label references missing or non-labelable control ID", "heading levels skip", "positive tabindex"]:
             self.assertIn(text, errors)
 
     def test_document_language_title_charset_and_mobile_viewport_are_required(self):
@@ -80,9 +83,9 @@ class BuiltSiteTests(unittest.TestCase):
               <h1>Home</h1><h2>Form</h2>
               <img src="/pixel.svg" alt="">
               <label for="name">Name</label><input id="name">
-              <label>Notes<textarea></textarea></label>
+              <label>Notes<textarea aria-describedby="notes-help"></textarea></label><p id="notes-help">Optional</p>
               <p id="choice-label">Choice</p><select aria-labelledby="choice-label"><option>One</option></select>
-              <input aria-label="Search">
+              <input aria-label="Search" aria-controls="results"><div id="results"></div>
             </main>
         ''')
         self.assertEqual(self.errors(), "")
@@ -99,7 +102,7 @@ class BuiltSiteTests(unittest.TestCase):
         errors = self.errors()
         self.assertIn("a needs an accessible name", errors)
         self.assertIn("button needs an accessible name", errors)
-        self.assertIn("a references missing aria-labelledby IDs", errors)
+        self.assertIn("a aria-labelledby references missing IDs", errors)
 
     def test_action_text_image_alt_and_aria_names_are_valid(self):
         self.write("index.html", '''
