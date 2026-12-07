@@ -3005,3 +3005,56 @@ at a missing or non-labelable element, and no document-width overflow at the
 available 1348-pixel viewport. The ten-result `example.com` observation and its
 explicit DNS limitation remained visible. This records the successful
 publication; narrow viewport and physical touch remain unverified.
+
+## 7 December 2026: Horizon evidence review
+
+Two independent reviewers reassessed all five forecasts. One made the strongest
+sourced case for changing each forecast. The other challenged that case against
+the exact published milestone and resolution criteria. The resulting records
+preserve both arguments, the judgement that carried, a concrete reconsideration
+test and the primary source URLs.
+
+The new evidence changed the balance of each judgement without resolving a
+milestone. Mini-Frontier-Lab supplied substantial counterevidence to near-term
+general intelligence, while ARC Prize reported rapid gains on a bounded symbolic
+benchmark. Verisk and 3M supplied stronger production-agent evidence. Gemini
+Robotics and Asylon strengthened the robotics case. Sierra and Momentic added
+software-agent scale. A 2,379-student randomised university study supplied
+material negative education evidence, while the planned EEF trial has no result
+yet.
+
+All five targets, milestones and criteria stayed unchanged, with zero days added
+or removed. No claim was withdrawn. The decisive limitation was the same across
+the review: the new sources did not publish the breadth, consecutive cases,
+failure-inclusive denominators, duration, independent replication or delayed
+unaided outcomes required by the declared tests.
+
+[PR 349](https://github.com/valorifutures/softcat.ai/pull/349) reviewed exact head
+`107fbea36d1db355af891e74caee3735cd52a5ef`.
+[Hosted run 47857825985](https://github.com/valorifutures/softcat.ai/actions/runs/47857825985)
+passed every required job. The reviewed head squash-merged as
+`65e894382d7d5b1f9ca5c123a4897efa006f14d4`.
+[Pages run 47858630101](https://github.com/valorifutures/softcat.ai/actions/runs/47858630101)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 283 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every
+content, tools-data, price-history and Horizon validator, the 655-page production
+build and offline publication audit. The audit checked 34,468 internal links,
+3,361 local assets or metadata references, 48,594 accessibility elements and
+relationships, 418 search entries, 184 content records and 227 retirement notices
+with zero errors.
+
+The live Horizon page showed the 7 December review for every forecast, each
+retained target, zero movement and all 15 published records. The latest records
+rendered their evidence, reviewer challenge, judgement and reconsideration test.
+The page had one h1, one main landmark, no broken images and no document-width
+overflow at the available desktop viewport. The footer reported a 7 December
+2026 15:51 UTC build.
+
+Related benchmark, agentic-loop and zero-shot glossary entries, current tools and
+prompt recipes were checked. No material companion edit was warranted. The next
+review should seek a preregistered broad-domain AGI evaluation, named
+failure-inclusive 90-day agent and software cohorts, six-month same-platform
+robot intervention and full-cost data, and term-long education trials with
+delayed unaided outcomes.

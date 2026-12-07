@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-05T08:59:03Z",
+  "updated_at": "2026-12-07T15:54:36Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "2435e3b6bee9c0eea2a606f82096be36be1834a8",
-    "at": "2026-12-05T08:56:00Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/47501431908"
+    "sha": "65e894382d7d5b1f9ca5c123a4897efa006f14d4",
+    "at": "2026-12-07T15:51:00Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/47858630101"
   },
   "maintenance_receipt": {
     "date": "2026-12-04",
@@ -28,24 +28,24 @@
     "scope": "No Horizon prediction or review date, Feral creative file, editorial record, archive or price value changed. Physical touch and a narrow live viewport were unavailable."
   },
   "horizon_review_receipt": {
-    "date": "2026-11-30",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/339",
-    "reviewed_head": "c46732851ec74512a49e970444775120f6081aec",
-    "merge_sha": "bec078a39428500d34eb6dbe3c6cb3cbfc39d955",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/46457274125",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/46457752297",
-    "outcome": "Two independent reviewers reassessed all five forecasts. The strongest change case and the exact-test challenge are preserved in every new record, with the carrying judgement, source URLs and a concrete reconsideration test. All targets, milestones and criteria stayed unchanged, with zero days added or removed; no claim was withdrawn.",
-    "validation": "All 248 JavaScript tests, 31 Python publication tests, 141 bot tests, 25 boundary tests, 46 isolated recovery tests, every content/data/Horizon validator, the 653-page production build and offline audit passed. The audit checked 34,454 internal links, 3,355 local assets and metadata references, and 46,896 accessibility elements with zero errors. Hosted boundary, recovery and build jobs passed, and the exact-head review found no issues.",
+    "date": "2026-12-07",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/349",
+    "reviewed_head": "107fbea36d1db355af891e74caee3735cd52a5ef",
+    "merge_sha": "65e894382d7d5b1f9ca5c123a4897efa006f14d4",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/47857825985",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/47858630101",
+    "outcome": "Two independent reviewers reassessed all five forecasts. Each new record preserves the strongest change case, the exact-test challenge, the carrying judgement, primary source URLs and a concrete reconsideration test. All targets, milestones and criteria stayed unchanged, with zero days added or removed. No claim was withdrawn.",
+    "validation": "All 283 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every content, tools-data, price-history and Horizon validator, the 655-page production build and offline audit passed. The audit checked 34,468 internal links, 3,361 local assets or metadata references, 48,594 accessibility elements and relationships, 418 search entries, 184 content records and 227 retirement notices with zero errors.",
     "live_checks": [
-      "Pages deployed the exact merge after all four jobs passed.",
-      "Horizon showed 30 November 2026 as the review date for all five forecasts, retained each target and reported zero days added or removed.",
-      "The live Agents at work history rendered both reviewer arguments, the denominator-based judgement, its reconsideration test and both source links."
+      "Pages deployed the exact merge after boundary, recovery, build and deployment passed. The live footer reported a 7 December 2026 15:51 UTC build.",
+      "All five forecasts showed the 7 December review, retained targets, zero movement and 15 published records.",
+      "The latest evidence and history rendered both reviewer arguments, the judgement and reconsideration test. The page had one h1, one main landmark, no broken images and no document-width overflow at the available desktop viewport."
     ],
-    "companion_review": "The related benchmark and agentic-loop glossary entries, current tools and prompt recipes were checked for a material gap. No unsupported companion edit was warranted in this evidence batch.",
+    "companion_review": "Related benchmark, agentic-loop and zero-shot glossary entries, current tools and prompt recipes were checked. No material companion edit was warranted.",
     "next": [
-      "Seek a preregistered broad-domain evaluation that removes the AGI harness ambiguity.",
-      "Prioritise named, consecutive-case, failure-inclusive agent and software cohorts over vendor run counts.",
-      "Look for same-platform robotics intervention and full-cost data, and term-long education results with delayed unaided assessment."
+      "Seek a preregistered ten-domain independent AGI evaluation that removes benchmark and harness ambiguity.",
+      "Prioritise named, consecutive-case, failure-inclusive 90-day agent and software cohorts.",
+      "Look for same-platform six-month robot intervention and full-cost data, plus term-long education trials with delayed unaided outcomes."
     ]
   },
   "feral_receipt": {
@@ -1341,6 +1341,27 @@
       "The live DNS workbench reported a 5 December 2026 08:56 UTC build, one h1, one main landmark, no broken images and no document-width overflow at the available 1348-pixel viewport.",
       "The live document had no missing aria-labelledby, aria-describedby or aria-controls targets and no label aimed at a missing or non-labelable element.",
       "The ten-result example.com observation and explicit warning that DNS does not prove site availability remained visible."
+    ]
+  },
+  "horizon_review_2026_12_07": {
+    "date": "2026-12-07",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/349",
+    "reviewed_head": "107fbea36d1db355af891e74caee3735cd52a5ef",
+    "merge_sha": "65e894382d7d5b1f9ca5c123a4897efa006f14d4",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/47857825985",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/47858630101",
+    "outcome": "Two independent reviewers reassessed all five forecasts. Each new record preserves the strongest change case, the exact-test challenge, the carrying judgement, primary source URLs and a concrete reconsideration test. All targets, milestones and criteria stayed unchanged, with zero days added or removed. No claim was withdrawn.",
+    "validation": "All 283 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every content, tools-data, price-history and Horizon validator, the 655-page production build and offline audit passed. The audit checked 34,468 internal links, 3,361 local assets or metadata references, 48,594 accessibility elements and relationships, 418 search entries, 184 content records and 227 retirement notices with zero errors.",
+    "live_checks": [
+      "Pages deployed the exact merge after boundary, recovery, build and deployment passed. The live footer reported a 7 December 2026 15:51 UTC build.",
+      "All five forecasts showed the 7 December review, retained targets, zero movement and 15 published records.",
+      "The latest evidence and history rendered both reviewer arguments, the judgement and reconsideration test. The page had one h1, one main landmark, no broken images and no document-width overflow at the available desktop viewport."
+    ],
+    "companion_review": "Related benchmark, agentic-loop and zero-shot glossary entries, current tools and prompt recipes were checked. No material companion edit was warranted.",
+    "next": [
+      "Seek a preregistered ten-domain independent AGI evaluation that removes benchmark and harness ambiguity.",
+      "Prioritise named, consecutive-case, failure-inclusive 90-day agent and software cohorts.",
+      "Look for same-platform six-month robot intervention and full-cost data, plus term-long education trials with delayed unaided outcomes."
     ]
   }
 }
