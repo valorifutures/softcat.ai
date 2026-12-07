@@ -2323,5 +2323,217 @@
         }
       }
     ]
+  },
+  {
+    "id": "predictions-2026-12-07",
+    "date": "2026-12-07",
+    "reason": "Two independent reviewers reassessed all five forecasts against current primary sources. One made the strongest sourced case for movement and the other challenged each case against the published resolution test. The new evidence changes the direction or strength of several arguments, but no source supplies a defensible number of days or meets a declared milestone. Every target, milestone and criterion stays unchanged, with zero days added or removed, and all fourteen earlier entries remain preserved.",
+    "records": [
+      {
+        "earlier": "Independent teams reproduce skilled-human performance across newly created domains without task-specific tuning or undisclosed human help.",
+        "evidence": [
+          {
+            "title": "Mini-Frontier-Lab: autonomous AI research benchmark",
+            "url": "https://mini-frontier-lab.ai/",
+            "date_label": "December 2026, assessed 7 December",
+            "finding": "The open benchmark reports that the best of eight frontier systems reached expert-set bars on 3.4% of trials across 29 long-horizon AI research tasks. In a separate five-stage training chain, five agents produced working chat models, but the resulting models solved none of 2,055 terminal-task attempts.",
+            "limit": "The tasks concern specialist AI research and use expert-built frontier bars, not median skilled-adult comparisons across our ten domains. The result has two runs per task, substantial run-to-run variation and no second independent evaluation team."
+          },
+          {
+            "title": "ARC Prize 2026 results and analysis",
+            "url": "https://arcprize.org/blog/arc-prize-2026-results-analysis",
+            "date_label": "4 December 2026, assessed 7 December",
+            "finding": "ARC Prize reports near-perfect frontier-model scores across ARC-AGI-1, ARC-AGI-2 and ARC-AGI-3, with four open teams exceeding 85% on the private ARC-AGI-2 evaluation. It describes rapid gains in test-time adaptation, symbolic modelling and tool use.",
+            "limit": "ARC Prize says no single ARC version is a definitive AGI test and identifies open-ended invention as a remaining gap. Its narrow tasks do not provide two preregistered evaluations of one frozen system across our ten domains and 1,000 fresh tasks."
+          }
+        ],
+        "id": "scenario-agi",
+        "later": "Public benchmark gains fail to transfer to fresh tasks, or broad competence continues to depend on specialist retraining and extensive human correction.",
+        "milestone": "A general-purpose AI will independently demonstrate skilled-human performance across a broad set of unfamiliar cognitive tasks.",
+        "rationale": "We retain end-2031. Mini-Frontier-Lab strengthens the later-direction case by exposing a large long-horizon research gap, while ARC Prize strengthens the earlier-direction case through rapid symbolic and unfamiliar-environment gains. Both are specialist benchmarks rather than our broad skilled-adult test. Neither supplies a sound conversion to calendar movement, so the target changes by zero days.",
+        "resolution": [
+          "Two evaluation teams independent of the model provider test the same frozen general-purpose system on independently created tasks. Each preregisters task-construction rules, scoring and human recruitment before testing, then publishes its protocol, human comparison, tools, time budgets and results.",
+          "Each evaluation covers language, mathematics, coding, factual synthesis, scientific reasoning, visual-spatial reasoning, planning, social reasoning, learning new rules and switching between tasks. Each domain contains at least 100 tasks created after the system was frozen. No task-specific retraining is allowed.",
+          "The system reaches or exceeds the median of relevant skilled adult participants in every domain under the same stated time allowance. This is our operational AGI threshold, not a claim that every definition of AGI has been satisfied."
+        ],
+        "target_date": "2031-12-31",
+        "title": "General intelligence",
+        "uncertainty": "Very uncertain timing. A generalisation breakthrough could bring this forward sharply, while persistent failures on unfamiliar tasks could put it beyond 2031. Our test is a declared working definition, not an industry standard.",
+        "decision": {
+          "case_for_change": "Move later: Mini-Frontier-Lab finds that the best of eight frontier systems reached expert-set bars on only 3.4% of 29 long-horizon AI research tasks, while the models produced by its five-stage training loop solved none of 2,055 terminal-task attempts.",
+          "challenge": "The benchmark tests specialist AI research rather than our ten domains, uses expert reference bars rather than skilled-adult medians and has substantial run variation. ARC Prize also reports rapid symbolic gains on unfamiliar tasks, so one narrow benchmark cannot be converted into years.",
+          "judgement": "The scope and calibration challenge carries. Retain 31 December 2031 with zero days moved and no milestone change.",
+          "reconsider": "Reconsider earlier when one independent preregistered evaluation approaches the full frozen-system threshold across all ten domains with a second replication underway. Reconsider later if successive systems remain below skilled-adult medians in several domains under stable protocols.",
+          "source_urls": [
+            "https://mini-frontier-lab.ai/",
+            "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+          ]
+        }
+      },
+      {
+        "earlier": "Customer-confirmed 90-day results show high autonomous completion across multiple systems and sectors, including failures and recovery costs.",
+        "evidence": [
+          {
+            "title": "Verisk: cross-system incident investigation",
+            "url": "https://newrelic.com/customers/verisk",
+            "date_label": "Current customer report, assessed 7 December 2026",
+            "finding": "Verisk reports a 12-week workflow across New Relic, PagerDuty, AWS DevOps Agent and sometimes Microsoft Teams. It investigated all baseline incidents, associated 45% more duplicate incidents with root causes, cut weekly alert volume about 59% from its historical peak and reduced mean time to resolution nearly 50% after exclusions.",
+            "limit": "This is one organisation and one measured workflow. Every incident also pages an engineer, managers review weekly reports, difficult incidents requiring manual engineering changes are excluded from the resolution comparison and no eligible-case or autonomous-completion denominator is published."
+          },
+          {
+            "title": "3M: enterprise AI expansion with AWS",
+            "url": "https://news.3m.com/2026-12-03-3M-expands-its-collaboration-with-AWS-to-scale-enterprise-AI",
+            "date_label": "3 December 2026, assessed 7 December",
+            "finding": "3M announced an AWS Quick rollout intended to reach 30,000 employees and says sales representatives already save hours per week using custom workflows that act on their behalf.",
+            "limit": "The employee count is a rollout plan. The release provides no two-workflow cohort, consecutive case count, no-human-step completion rate, fixed acceptance test, failure count or escalation denominator."
+          }
+        ],
+        "id": "scenario-agentic-work",
+        "later": "Manual rescue, fragile integrations or operating costs prevent teams expanding beyond isolated queues.",
+        "milestone": "AI agents will run repeatable business workflows across at least ten organisations, with people managing exceptions.",
+        "rationale": "We retain end-2028. Verisk adds credible 12-week cross-system production evidence and 3M adds scale, making an earlier date the strongest direction. The published test requires ten named organisations, two workflows each, 1,000 consecutive cases and failure-inclusive 80% no-human-step completion. These sources do not measure that result or support a number of days to move.",
+        "resolution": [
+          "Customer-confirmed or independently evaluated public reports name ten organisations across at least three sectors. Each runs two distinct production workflows spanning at least two business systems.",
+          "Each workflow reports at least 1,000 consecutive eligible cases over at least 90 days. At least 80% finish without a person executing workflow steps. Eligibility, acceptance tests and escalation rules are fixed before the reporting period.",
+          "People may authorise consequential decisions and handle exceptions. Reports include failures and escalations in the denominator. This predicts repeatable operation at ten organisations, not majority adoption or unattended businesses."
+        ],
+        "target_date": "2028-12-31",
+        "title": "Agents at work",
+        "uncertainty": "Timing remains uncertain. Vendor case studies rarely publish consecutive-case failure and intervention data, so the milestone could occur before enough public evidence exists to verify it.",
+        "decision": {
+          "case_for_change": "Move earlier: Verisk reports a 12-week cross-system incident workflow that investigated every baseline incident and materially reduced alert noise and resolution time, while 3M is expanding agentic workflows to 30,000 employees after reporting hours saved per sales representative.",
+          "challenge": "Verisk measures one workflow while engineers are paged concurrently and excludes hard manual-change incidents from its resolution comparison. 3M reports planned reach and time savings without fixed case cohorts, completion rates, failures or escalations.",
+          "judgement": "The replication and failure-inclusive denominator argument carries. Retain 31 December 2028 with zero days moved and no milestone change.",
+          "reconsider": "Reconsider earlier when named organisations across three sectors publish fixed 90-day, 1,000-case cohorts for two cross-system workflows with at least 80% no-human-step completion and all failures and escalations included. Reconsider later if mature deployments remain below 80% after rescues and hard cases are counted.",
+          "source_urls": [
+            "https://newrelic.com/customers/verisk",
+            "https://news.3m.com/2026-12-03-3M-expands-its-collaboration-with-AWS-to-scale-enterprise-AI"
+          ]
+        }
+      },
+      {
+        "earlier": "Customers publish six-month multi-task fleet results, lower intervention rates and repeat purchases supported by full operating costs.",
+        "evidence": [
+          {
+            "title": "Google DeepMind: Gemini Robotics 2.5",
+            "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+            "date_label": "10 November 2026, assessed 7 December",
+            "finding": "Google DeepMind reports one vision-language-action model evaluated across more than 200 tasks and multiple robot types. In a proof of concept on active Mercedes-Benz production lines, Apollo 2 performed automotive kitting with a reported 96% success rate.",
+            "limit": "The 200 tasks are development evaluations and the production result covers one task family at two sites for one customer. The report gives no six-month period, cycle count, intervention or teleoperation measure, new-task transfer at customer sites or full operating cost."
+          },
+          {
+            "title": "Agility and Asylon: aircraft inspection contract",
+            "url": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
+            "date_label": "3 December 2026, assessed 7 December",
+            "finding": "Agility and Asylon announced an 18-month US Air Force contract to integrate Digit into aircraft inspection work alongside aerial and ground robots, with one operator intended to supervise five or more robots.",
+            "limit": "This is a planned contract with stated aims, not a completed production result. It supplies no six-month multi-site task data, intervention rate, task-transfer result or customer-published cost per successful task."
+          }
+        ],
+        "id": "scenario-robotics",
+        "later": "Maintenance, low utilisation, teleoperation or poor transfer between tasks keeps the cost of successful work above the existing process.",
+        "milestone": "Adaptable robots will perform several useful jobs routinely across factories and warehouses, with demonstrated operating economics.",
+        "rationale": "We retain end-2031. Gemini Robotics 2.5 adds relevant task breadth and a 96% factory proof of concept, while the new aircraft-inspection contract broadens intended use. Neither report establishes sustained operation on one platform across ten sites and three customers, two tasks per site, 95% intervention-free cycles or customer economics. Plans and pilot success cannot calibrate calendar movement.",
+        "resolution": [
+          "One commercially available robot platform using a shared general-purpose control model runs for six months at ten production sites belonging to at least three unrelated customers. It performs at least three materially different task families overall and at least two at each site. Customers demonstrate a new task learned from instructions or examples without writing task-specific control code.",
+          "Customer-confirmed reporting shows at least 95% of task cycles completed without human intervention. The reporting period, task mix, failures and supervised or teleoperated time are disclosed.",
+          "Customer-published cost per successful task matches or beats the incumbent process, including maintenance and supervision. This is a commercial-site milestone, not a prediction of routine household humanoids."
+        ],
+        "target_date": "2031-12-31",
+        "title": "Robotics",
+        "uncertainty": "The date is uncertain because reliability, safety and manufacturing must improve together. Strong demonstrations or a product launch would not be enough to count this as achieved.",
+        "decision": {
+          "case_for_change": "Move earlier: Gemini Robotics 2.5 uses a shared control model across robot types, was evaluated on more than 200 tasks and reportedly achieved 96% success for automotive kitting on active production lines. A new contract also extends Digit towards aircraft inspections.",
+          "challenge": "The 96% result is a one-task proof of concept at two sites for one customer, not six months of disclosed cycles. The aircraft-inspection work is planned. Neither source reports ten sites, three unrelated customers, task transfer, teleoperation, maintenance or all-in cost.",
+          "judgement": "The duration, intervention and economics argument carries. Retain 31 December 2031 with zero days moved and no milestone change.",
+          "reconsider": "Reconsider earlier when the same platform and control model has customer-confirmed six-month results across unrelated customers and sites, with task transfer, failures, teleoperation, at least 95% intervention-free completion and all-in cost parity disclosed. Reconsider later if intervention or cost remains high or announced deployments slip.",
+          "source_urls": [
+            "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+            "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections"
+          ]
+        }
+      },
+      {
+        "earlier": "Organisations publish consecutive-ticket results with little manual rescue and reliable post-deployment checks.",
+        "evidence": [
+          {
+            "title": "Sierra: role-based access control overhaul with Codex",
+            "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex/",
+            "date_label": "4 December 2026, assessed 7 December",
+            "finding": "Sierra reports that one engineer used Codex orchestration to complete an organisation-wide access-control overhaul in two days, covering 80 permissions, more than 100 pull requests, 50,000 lines of code, browser verification, testing and rollout.",
+            "limit": "This is one large project at one organisation rather than 100 consecutive routine tickets. The engineer approved the plan and directed verification, and the report gives no human code-correction, failed-deployment, rollback, rescue or seven-day monitoring denominator."
+          },
+          {
+            "title": "Momentic: autonomous software testing at scale",
+            "url": "https://openai.com/business/customer-stories/momentic/",
+            "date_label": "2 December 2026, assessed 7 December",
+            "finding": "Momentic reports 1.2 million commits tested, more than 3.6 million customer tests and over 15,000 AI quality-assurance sessions across more than 2,400 organisations from September through November.",
+            "limit": "These are aggregate testing counts for unnamed customers. They do not show per-organisation eligible-ticket cohorts, implementation, approved deployment, seven-day monitoring, human code correction, failures, rollbacks or rescues."
+          }
+        ],
+        "id": "scenario-software-automation",
+        "later": "Review effort, rollback rates or legacy-system failures prevent agents reliably completing the whole delivery cycle.",
+        "milestone": "Coding agents will take most routine software tickets from specification to monitored production in at least ten organisations, with human approval.",
+        "rationale": "We retain end-2027 as an assertive forecast. Sierra shows unusually rapid implementation and Momentic shows autonomous verification at large scale. The reports do not measure complete ticket lifecycles across ten named organisations or include the failure and human-correction denominator. They increase confidence in components of the milestone but provide no defensible number of days to move.",
+        "resolution": [
+          "Ten named organisations each publish customer-confirmed or independently evaluated results for at least 100 consecutive eligible tickets over at least 90 days. Eligibility is fixed before assignment: routine fixes or small features estimated at no more than one engineer-day.",
+          "More than half reach implementation, tests, review responses, approved deployment and seven days of monitoring without people writing or correcting the code. Humans still set requirements, review and authorise release.",
+          "Failed deployments, rollbacks and manually rescued tickets remain in the denominator. Merged pull requests alone do not meet the milestone. This does not predict autonomous ownership of all engineering work."
+        ],
+        "target_date": "2027-12-31",
+        "title": "Software creation",
+        "uncertainty": "This is an assertive forecast. Repository preparation, review effort and access to credible post-deployment results could delay verification. The date is our judgement, not a provider's commitment.",
+        "decision": {
+          "case_for_change": "Move earlier: Sierra reports an organisation-wide access-control overhaul spanning more than 100 pull requests and 50,000 lines of code in two days, while Momentic reports autonomous testing at million-commit scale across thousands of organisations.",
+          "challenge": "Sierra is one directed project rather than a consecutive ticket cohort, and its pull requests are pieces of that project. Momentic measures testing rather than end-to-end software creation. Neither reports ten named organisations, human code correction, approved deployment, seven-day monitoring, failures, rollbacks or rescues.",
+          "judgement": "The complete-lifecycle denominator argument carries. Retain 31 December 2027 with zero days moved. The date remains explicitly assertive.",
+          "reconsider": "Reconsider earlier when several named organisations publish consecutive 90-day ticket cohorts with more than half reaching implementation through seven-day monitoring without human code correction and with failures, rollbacks and rescues included. Reconsider later if mature cohorts remain below half or ten-organisation verification becomes implausible before end-2027.",
+          "source_urls": [
+            "https://openai.com/business/customer-stories/sierra-internal-ai-codex/",
+            "https://openai.com/business/customer-stories/momentic/"
+          ]
+        }
+      },
+      {
+        "earlier": "Multi-site trials show replicated gains on delayed, unassisted tests across learner groups.",
+        "evidence": [
+          {
+            "title": "Course-integrated AI tutoring randomised trial",
+            "url": "https://doi.org/10.26300/y3f8-vh05",
+            "date_label": "2 October 2026, reassessed after 3 to 4 December NBER presentation",
+            "finding": "The working paper reports a randomised trial involving 2,379 undergraduates and 30 instructors. In the 1,353-student exact-course comparison, tutor access reduced final grades by 0.37 standard deviations and learning-platform participation by 0.90 standard deviations, with larger estimated losses for first-generation students.",
+            "limit": "This is one university and the analysis plan was registered after data collection. About 15% of treated students used the assistant, other AI remained available and final grades are not verified unaided outcomes eight weeks after the intervention."
+          },
+          {
+            "title": "Education Endowment Foundation: Gemini Guided Learning trial",
+            "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/does-using-gemini-guided-learning-a-guided-ai-tool-for-maths-homework-support-greater-knowledge-and-understanding-of-maths-than-usual-maths-homework-approaches",
+            "date_label": "Recruiting from November 2026, assessed 7 December",
+            "finding": "EEF and independent evaluator Verian plan a randomised trial across up to 51 English schools, comparing six weeks of guided AI maths homework with usual homework support. Delivery is scheduled for April to June 2027 and reporting for spring 2028.",
+            "limit": "This is a trial plan with no outcome data. It lasts six weeks and assesses pupils at the end, so it does not meet the academic-term or eight-week delayed unaided assessment requirements."
+          }
+        ],
+        "id": "scenario-education-disruption",
+        "later": "Gains disappear without AI, fail to transfer, or depend on levels of human support that do not scale.",
+        "milestone": "Generative AI tutoring will show repeatable learning gains that last after the AI is put away, across schools or colleges.",
+        "rationale": "We retain end-2029. The university trial is substantial later-direction evidence that weakly integrated tutor access can reduce engagement and outcomes. Its low use, one-institution design and lack of a delayed unaided assessment prevent applying its effect to our test. The EEF trial is stronger planned replication infrastructure but has no result and does not use our duration or delayed-assessment rule. No exact delay is defensible.",
+        "resolution": [
+          "Two independently evaluated, preregistered randomised trials of generative AI tutoring collectively cover at least 2,000 learners across at least 20 schools or colleges, with an intervention lasting at least one academic term. Each compares against a non-AI control with comparable teaching and learning time.",
+          "Both trials show statistically positive effects on unassisted assessments at least eight weeks after the intervention. Their combined standardised effect is at least 0.2, using an inverse-variance weighted mean of the reported primary outcomes.",
+          "Human teachers and safeguarding remain in place. The reports disclose attrition and assistance. This predicts demonstrated durable learning gains, not the replacement of teachers, schools or credentials."
+        ],
+        "target_date": "2029-12-31",
+        "title": "Education",
+        "uncertainty": "Benefits may depend heavily on tutor design, subject and student group. Immediate performance with assistance can improve without producing durable independent learning.",
+        "decision": {
+          "case_for_change": "Move later: a 2,379-student randomised university trial found that course-integrated AI-tutor access reduced final grades and participation in its exact-course comparison, with larger estimated losses among first-generation students.",
+          "challenge": "The negative estimate comes from one university, low tutor use and a subset analysis, with other AI available and no verified unaided assessment eight weeks later. It tests weakly integrated access rather than a well-used, purpose-built tutoring intervention under our durability rule.",
+          "judgement": "The implementation and durability challenge carries. Retain 31 December 2029 with zero days moved and no milestone change.",
+          "reconsider": "Reconsider earlier after a preregistered, term-long, multi-site trial shows a positive unaided outcome at least eight weeks later near or above 0.2, with an independent replication. Reconsider later if multiple well-used, well-scaffolded trials remain null or negative on delayed unaided outcomes.",
+          "source_urls": [
+            "https://doi.org/10.26300/y3f8-vh05",
+            "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/does-using-gemini-guided-learning-a-guided-ai-tool-for-maths-homework-support-greater-knowledge-and-understanding-of-maths-than-usual-maths-homework-approaches"
+          ]
+        }
+      }
+    ]
   }
 ]
