@@ -179,7 +179,7 @@ const openingCoast = coastPath(coastline(opening.seed, opening.island));
 
 <script>
   import {
-    coastline, coastPath, initialState, moveLocator, nudgeLocator, pinChart,
+    chartPointFromScreen, coastline, coastPath, initialState, moveLocator, nudgeLocator, pinChart,
     pointerMayStart, pointerOwns,
   } from '../../content/feral/unfound-island.mjs';
 
@@ -230,8 +230,12 @@ const openingCoast = coastPath(coastline(opening.seed, opening.island));
   }
 
   function pointFromEvent(event: PointerEvent) {
-    const rect = chart.getBoundingClientRect();
-    return { x: ((event.clientX - rect.left) / rect.width) * 100, y: ((event.clientY - rect.top) / rect.height) * 100 };
+    try {
+      const inverse = chart.getScreenCTM()?.inverse();
+      return chartPointFromScreen(event.clientX, event.clientY, inverse, state.locator);
+    } catch {
+      return chartPointFromScreen(event.clientX, event.clientY, null, state.locator);
+    }
   }
 
   function survey(x: number, y: number) {
@@ -247,7 +251,7 @@ const openingCoast = coastPath(coastline(opening.seed, opening.island));
   chart.addEventListener('pointerdown', (event) => {
     if (!pointerMayStart(activePointer?.id ?? null, event.pointerId, event.isPrimary, event.button)) return;
     activePointer = { id: event.pointerId, startX: event.clientX, startY: event.clientY, moved: false };
-    chart.setPointerCapture(event.pointerId); survey(pointFromEvent(event).x, pointFromEvent(event).y);
+    chart.setPointerCapture(event.pointerId); const point = pointFromEvent(event); survey(point.x, point.y);
   });
   chart.addEventListener('pointermove', (event) => {
     if (activePointer) {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  CHART_BOUNDS, MAX_TRACES, boundedPoint, coastline, coastPath, initialState,
+  CHART_BOUNDS, MAX_TRACES, boundedPoint, chartPointFromScreen, coastline, coastPath, initialState,
   moveLocator, nudgeLocator, pinChart, pointerMayStart, pointerOwns,
 } from './unfound-island.mjs';
 
@@ -66,11 +66,15 @@ test('accumulated traces and pins stay bounded', () => {
   assert.equal(state.pins.length, MAX_TRACES);
 });
 
-test('only one primary pointer owns an interaction', () => {
+test('pointer ownership and letterboxed screen conversion stay deterministic', () => {
   assert.equal(pointerMayStart(null, 7, true, 0), true);
   assert.equal(pointerMayStart(7, 8, true, 0), false);
   assert.equal(pointerMayStart(null, 7, false, 0), false);
   assert.equal(pointerMayStart(null, 7, true, 2), false);
   assert.equal(pointerOwns(7, 7), true);
   assert.equal(pointerOwns(7, 8), false);
+  const inverse = { a: .5, b: 0, c: 0, d: .25, e: -5, f: 2 };
+  assert.deepEqual(chartPointFromScreen(70, 120, inverse), { x: 30, y: 32 });
+  assert.deepEqual(chartPointFromScreen(Infinity, 120, inverse, { x: 21, y: 28 }), { x: 21, y: 28 });
+  assert.deepEqual(chartPointFromScreen(70, 120, null, { x: 21, y: 28 }), { x: 21, y: 28 });
 });

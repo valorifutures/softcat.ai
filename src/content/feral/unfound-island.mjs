@@ -18,6 +18,17 @@ export function boundedPoint(point, fallback = { x: 50, y: 50 }) {
   };
 }
 
+// Convert screen pixels through an SVG's inverse screen matrix. Keeping this
+// pure makes the letterboxed viewBox mapping testable without a browser.
+export function chartPointFromScreen(clientX, clientY, inverse, fallback = { x: 50, y: 50 }) {
+  const x = Number(clientX);
+  const y = Number(clientY);
+  const coefficients = ['a', 'b', 'c', 'd', 'e', 'f'].map((key) => Number(inverse?.[key]));
+  if (![x, y, ...coefficients].every(Number.isFinite)) return boundedPoint(fallback);
+  const [a, b, c, d, e, f] = coefficients;
+  return boundedPoint({ x: a * x + c * y + e, y: b * x + d * y + f }, fallback);
+}
+
 // A deterministic invented coast. It does not model or copy any real place.
 export function coastline(seed = 17, centre = { x: 63, y: 48 }, points = 14) {
   const safeCentre = boundedPoint(centre);
