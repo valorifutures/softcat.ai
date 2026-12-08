@@ -139,7 +139,7 @@
     "type": "interactive",
     "born": "2026-11-27"
   },
-{
+  {
     "slug": "one-inch-of-night",
     "title": "ONE INCH OF NIGHT",
     "blurb": "Six ordinary paper shapes, one hot lamp, and no name for what their shadows become.",
@@ -149,14 +149,24 @@
     "type": "instrument",
     "born": "2026-12-01"
   },
-{
-  "slug": "the-sentence-has-mass",
-  "title": "THE SENTENCE HAS MASS.",
-  "blurb": "One sentence, a case of metal words and a balance that refuses to say what even means.",
-  "route": "/feral/the-sentence-has-mass",
-  "author": "feral-builder",
-  "concept_by": "feral-director",
-  "type": "instrument",
-  "born": "2026-12-04"
-}
+  {
+    "slug": "the-sentence-has-mass",
+    "title": "THE SENTENCE HAS MASS.",
+    "blurb": "One sentence, a case of metal words and a balance that refuses to say what even means.",
+    "route": "/feral/the-sentence-has-mass",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "instrument",
+    "born": "2026-12-04"
+  },
+  {
+    "slug": "the-island-that-will-not-be-found",
+    "title": "THE ISLAND THAT WILL NOT BE FOUND.",
+    "blurb": "An official chart keeps every coastline its one small island has quietly abandoned.",
+    "route": "/feral/the-island-that-will-not-be-found",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "interactive atlas",
+    "born": "2026-12-08"
+  }
 ]
