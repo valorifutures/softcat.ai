@@ -145,7 +145,7 @@ export default function DomainCheck({ onReport }: Props) {
           <h3 id="domain-findings-heading">{snapshot.domain}</h3>
         </div>
         <div class="domain-findings-actions">
-          <a href={'https://' + snapshot.domain + '/'} target="_blank" rel="noopener noreferrer">Open website ↗</a>
+          {summary.addressesFound && <a href={'https://' + snapshot.domain + '/'} target="_blank" rel="noopener noreferrer">Open website ↗</a>}
           <button type="button" onClick={copy}>Copy DNS results ↗</button>
         </div>
       </div>
