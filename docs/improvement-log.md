@@ -3058,3 +3058,47 @@ review should seek a preregistered broad-domain AGI evaluation, named
 failure-inclusive 90-day agent and software cohorts, six-month same-platform
 robot intervention and full-cost data, and term-long education trials with
 delayed unaided outcomes.
+
+## 8 December 2026: remove a misleading DNS action
+
+The live DNS workbench offered **Open website** even when both public resolvers
+reported that the domain did not exist. That action contradicted the evidence
+and the security path's advice to use a trusted official address.
+
+The website action now appears only when an A or AAAA address is observed. Copying
+the DNS evidence remains available for not-found, failed and inconclusive
+results.
+
+[PR 351](https://github.com/valorifutures/softcat.ai/pull/351) reviewed exact
+head `5146e60e64ba83e7d73320235db346b31fb30804`. The independent review found no
+issue, and [hosted run 48020664973](https://github.com/valorifutures/softcat.ai/actions/runs/48020664973)
+passed boundary, recovery and build. The reviewed head squash-merged as
+`c7a87c7eaa3cae4d3de57716eccdb2f6dcfdb219`.
+[Pages run 48021163287](https://github.com/valorifutures/softcat.ai/actions/runs/48021163287)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 283 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and the
+pinned recovery receipt check. Every content, tools-data, price-history and
+Horizon validator, the 655-page production build and offline audit passed. The
+audit checked 34,468 internal links, 3,361 local assets or metadata references,
+48,594 accessibility elements and relationships, 418 search entries, 184
+content records and 227 retirement notices with zero errors.
+
+After deployment, a nonexistent example domain produced ten interpretable
+name-not-found replies. The live result retained **Copy DNS results** and exposed
+no **Open website** link. `example.com` produced the address-found result,
+retained one website link and retained the warning that DNS does not prove
+website or app availability. The page reported an 8 December 2026 08:38 UTC
+build, one h1, one main landmark, no broken images and no document-width
+overflow at the available 1,348-pixel viewport.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml`
+remains manual-only. The latest scheduled
+[price owner run 47878952128](https://github.com/valorifutures/softcat.ai/actions/runs/47878952128)
+passed refresh and Pages publication. No manual duplicate refresh or retired
+generator ran.
+
+No Horizon prediction or review date, Feral creative file, editorial record,
+archive, price value or workflow schedule changed. Physical touch and a narrow
+live viewport were unavailable.
