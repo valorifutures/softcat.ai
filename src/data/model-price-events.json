@@ -883,5 +883,20 @@
       "inputPrice": 0.25,
       "outputPrice": 2.43
     }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-12-08T17:03:25.750Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/48113523068",
+    "previous": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    },
+    "applied": {
+      "inputPrice": 0.8498,
+      "outputPrice": 2.6708
+    }
   }
 ]
