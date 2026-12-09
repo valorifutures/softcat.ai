@@ -898,5 +898,35 @@
       "inputPrice": 0.8498,
       "outputPrice": 2.6708
     }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2026-12-09T19:18:48.386Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/48384305042",
+    "previous": {
+      "inputPrice": 0.25,
+      "outputPrice": 2.43
+    },
+    "applied": {
+      "inputPrice": 0.249,
+      "outputPrice": 2.43
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-12-09T19:18:48.386Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/48384305042",
+    "previous": {
+      "inputPrice": 0.8498,
+      "outputPrice": 2.6708
+    },
+    "applied": {
+      "inputPrice": 0.9394,
+      "outputPrice": 2.9524
+    }
   }
 ]
