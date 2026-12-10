@@ -77,7 +77,7 @@ export default function ModelComparison() {
         <label>Provider<select value={provider} onChange={event => setProvider(event.currentTarget.value)}><option value="all">All providers</option>{providers.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
         <label>Weight sources<select value={weights} onChange={event => setWeights(event.currentTarget.value)}><option value="all">All models</option><option value="recorded">With a weight source</option><option value="missing">No weight source recorded</option></select></label>
       </div>
-      <p class="model-count" aria-live="polite">{rows.length} of {modelsData.length} models shown. {workload.ok ? `${estimatedCount} have an estimate for this workload.` : 'Enter a valid workload to calculate estimates.'}</p>
+      <p class="model-count" aria-live="polite">{rows.length} of {modelsData.length} models shown. {workload.ok ? `${estimatedCount} ${estimatedCount === 1 ? 'has' : 'have'} an estimate for this workload.` : 'Enter a valid workload to calculate estimates.'}</p>
       {rows.length ? <>
         <p class="model-scroll-hint">Scroll the table sideways on smaller screens. Select a column heading to sort.</p>
         <div class="model-table-scroll" role="region" aria-label="Model comparison table, scroll horizontally for all columns" tabIndex={0}>
