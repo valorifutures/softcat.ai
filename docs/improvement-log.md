@@ -3102,3 +3102,46 @@ generator ran.
 No Horizon prediction or review date, Feral creative file, editorial record,
 archive, price value or workflow schedule changed. Physical touch and a narrow
 live viewport were unavailable.
+
+
+## 10 December 2026: correct a one-model comparison status
+
+The live Model Comparison used a plural verb when a filter left exactly one
+priced model: **1 have an estimate for this workload**. The status now uses
+**has** for exactly one calculated estimate and keeps **have** for every other
+count.
+
+[PR 354](https://github.com/valorifutures/softcat.ai/pull/354) reviewed exact
+head `ef4e9a41d6f968b26a985b9e7615f6417d71406a`.
+[Hosted run 48509614130](https://github.com/valorifutures/softcat.ai/actions/runs/48509614130)
+passed boundary, recovery and build. The reviewed head squash-merged as
+`f64af48aaad7d27a7034db9998f3bd57f2389b36`.
+[Pages run 48510126908](https://github.com/valorifutures/softcat.ai/actions/runs/48510126908)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 283 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and the
+pinned recovery receipt check. Every content, tools-data, price-history and
+Horizon validator, the 656-page production build and offline audit passed. The
+audit checked 34,475 internal links, 3,363 local assets or metadata references,
+48,619 accessibility elements and relationships, 419 search entries, 184
+content records and 227 retirement notices with zero errors.
+
+After deployment, filtering Model Comparison to GLM 5.1 showed one row and the
+corrected status: **1 of 39 models shown. 1 has an estimate for this workload.**
+The saved rates remained $0.9394 input and $2.9524 output per million tokens,
+and the selected workload estimate remained $2.4156. The page reported a 10
+December 2026 09:02 UTC build, one h1, one main landmark, no broken images and
+no document-width overflow at the available 1,348-pixel viewport. The table
+region retained horizontal scrolling and its narrow-screen instruction.
+
+`docs/site-operations.md` remains on main and
+`.github/workflows/feral.yml` remains manual-only. The latest scheduled
+[price owner run 48384305042](https://github.com/valorifutures/softcat.ai/actions/runs/48384305042)
+passed after checking 475 catalogue items and 39 tracked models. It verified 25,
+kept ten not listed, held four changes for review and published two bounded
+changes. No manual duplicate refresh or retired generator ran.
+
+No Horizon prediction or review date, Feral creative file, content record,
+archive, price value or workflow schedule changed. Physical touch and a narrow
+live viewport were unavailable.
