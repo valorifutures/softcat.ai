@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-08T08:41:00Z",
+  "updated_at": "2026-12-10T09:05:19Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "c7a87c7eaa3cae4d3de57716eccdb2f6dcfdb219",
-    "at": "2026-12-08T08:38:59Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/48021163287"
+    "sha": "f64af48aaad7d27a7034db9998f3bd57f2389b36",
+    "at": "2026-12-10T09:03:06Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/48510126908"
   },
   "maintenance_receipt": {
-    "date": "2026-12-08",
-    "problem": "The live DNS workbench offered Open website even when both public resolvers reported that the domain did not exist, contradicting its own evidence and the security-triage advice to use a trusted official address.",
-    "change": "The website action now appears only when an A or AAAA address is actually observed. Copying the DNS evidence remains available for not-found, failed and inconclusive results.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/351",
-    "reviewed_head": "5146e60e64ba83e7d73320235db346b31fb30804",
-    "merge_sha": "c7a87c7eaa3cae4d3de57716eccdb2f6dcfdb219",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48020664973",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48021163287",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/47878952128",
-    "latest_data_commit": "518dc242726f9e70a2904877b860b17d8c67fa53",
-    "validation": "All 283 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and the pinned recovery receipt verification passed. Every content, tools-data, price-history and Horizon validator, the 655-page production build and offline audit passed. The audit checked 34,468 internal links, 3,361 local assets or metadata references, 48,594 accessibility elements and relationships, 418 search entries, 184 content records and 227 retirement notices with zero errors.",
+    "date": "2026-12-10",
+    "problem": "The live Model Comparison status used a plural verb when a filter left exactly one priced model, displaying “1 have an estimate for this workload.”",
+    "change": "The status now uses “has” when exactly one visible model has a calculable estimate and retains “have” for every other count.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/354",
+    "reviewed_head": "ef4e9a41d6f968b26a985b9e7615f6417d71406a",
+    "merge_sha": "f64af48aaad7d27a7034db9998f3bd57f2389b36",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48509614130",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48510126908",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/48384305042",
+    "latest_data_commit": "436464ee21f3cb3a1470dbd237f3383ddbd0d644",
+    "validation": "All 283 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and the pinned recovery receipt verification passed. Every content, tools-data, price-history and Horizon validator, the 656-page production build and offline audit passed. The audit checked 34,475 internal links, 3,363 local assets or metadata references, 48,619 accessibility elements and relationships, 419 search entries, 184 content records and 227 retirement notices with zero errors.",
     "live_checks": [
-      "Pages run 48021163287 passed boundary, recovery, build and deploy for merge c7a87c7eaa3cae4d3de57716eccdb2f6dcfdb219. The live footer reported an 8 December 2026 08:38 UTC build.",
-      "A nonexistent example domain produced ten interpretable name-not-found replies. The live result retained Copy DNS results and exposed no Open website link.",
-      "example.com produced the address-found result, retained one Open website link and retained the explicit warning that DNS does not prove website or app availability. The page had one h1, one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport."
+      "Pages run 48510126908 passed boundary, recovery, build and deploy for merge f64af48aaad7d27a7034db9998f3bd57f2389b36. The live footer reported a 10 December 2026 09:02 UTC build.",
+      "Filtering Model Comparison to GLM 5.1 showed one row and the corrected status “1 of 39 models shown. 1 has an estimate for this workload.” The saved rates were $0.9394 input and $2.9524 output per million tokens, and the selected workload estimate was $2.4156.",
+      "The page had one h1, one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport. Its comparison region retained horizontal scrolling and the narrow-screen instruction."
     ],
-    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest scheduled price owner run passed refresh and Pages publication, and no manual duplicate refresh or retired generator ran.",
-    "scope": "No Horizon prediction or review date, Feral creative file, editorial record, archive, price value or workflow schedule changed. Physical touch and a narrow live viewport were unavailable."
+    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest scheduled price owner run passed: 475 catalogue items checked, 39 tracked models, 25 verified, ten not listed, four held for review and two bounded changes published. No manual duplicate refresh or retired generator ran.",
+    "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, price value or workflow schedule changed. Physical touch and a narrow live viewport were unavailable."
   },
   "horizon_review_receipt": {
     "date": "2026-12-07",
@@ -1383,5 +1383,25 @@
     ],
     "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest scheduled price owner run passed refresh and Pages publication, and no manual duplicate refresh or retired generator ran.",
     "scope": "No Horizon prediction or review date, Feral creative file, editorial record, archive, price value or workflow schedule changed. Physical touch and a narrow live viewport were unavailable."
+  },
+  "maintenance_2026_12_10": {
+    "date": "2026-12-10",
+    "problem": "The live Model Comparison status used a plural verb when a filter left exactly one priced model, displaying “1 have an estimate for this workload.”",
+    "change": "The status now uses “has” when exactly one visible model has a calculable estimate and retains “have” for every other count.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/354",
+    "reviewed_head": "ef4e9a41d6f968b26a985b9e7615f6417d71406a",
+    "merge_sha": "f64af48aaad7d27a7034db9998f3bd57f2389b36",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48509614130",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48510126908",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/48384305042",
+    "latest_data_commit": "436464ee21f3cb3a1470dbd237f3383ddbd0d644",
+    "validation": "All 283 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and the pinned recovery receipt verification passed. Every content, tools-data, price-history and Horizon validator, the 656-page production build and offline audit passed. The audit checked 34,475 internal links, 3,363 local assets or metadata references, 48,619 accessibility elements and relationships, 419 search entries, 184 content records and 227 retirement notices with zero errors.",
+    "live_checks": [
+      "Pages run 48510126908 passed boundary, recovery, build and deploy for merge f64af48aaad7d27a7034db9998f3bd57f2389b36. The live footer reported a 10 December 2026 09:02 UTC build.",
+      "Filtering Model Comparison to GLM 5.1 showed one row and the corrected status “1 of 39 models shown. 1 has an estimate for this workload.” The saved rates were $0.9394 input and $2.9524 output per million tokens, and the selected workload estimate was $2.4156.",
+      "The page had one h1, one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport. Its comparison region retained horizontal scrolling and the narrow-screen instruction."
+    ],
+    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest scheduled price owner run passed: 475 catalogue items checked, 39 tracked models, 25 verified, ten not listed, four held for review and two bounded changes published. No manual duplicate refresh or retired generator ran.",
+    "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, price value or workflow schedule changed. Physical touch and a narrow live viewport were unavailable."
   }
 }
