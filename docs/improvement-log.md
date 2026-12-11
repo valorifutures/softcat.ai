@@ -3145,3 +3145,53 @@ changes. No manual duplicate refresh or retired generator ran.
 No Horizon prediction or review date, Feral creative file, content record,
 archive, price value or workflow schedule changed. Physical touch and a narrow
 live viewport were unavailable.
+
+## 11 December 2026: preserve partial price-publication receipts
+
+The 10 December price run reported one published change while holding four
+checks for review, but its applied Qwen3.6 35B A3B output change was missing
+from the append-only receipt list. The event builder had discarded every check
+whose overall status was `review-needed`, even when one bounded field had been
+applied and only another field was held.
+
+Receipt derivation now accepts finite applied differences from verified and
+partially held checks, while fully held values still produce no event. The
+exact 10 December output change from $0.875 to $0.90 was backfilled from the
+published snapshot and its successful workflow record. The held input quote
+remains unapplied and visible as $0.05 to $0.12 under review. No current price
+was edited by the maintenance change.
+
+[PR 356](https://github.com/valorifutures/softcat.ai/pull/356) reviewed exact
+head `214c902000033d7c132d3307853a14af0a42715c`.
+[Hosted run 48743464250](https://github.com/valorifutures/softcat.ai/actions/runs/48743464250)
+passed boundary, recovery and build. Main was re-read unchanged before the
+reviewed head squash-merged as `038e56f17f9e53fc289d7541781f70d4a5f97a7b`.
+[Pages run 48743980305](https://github.com/valorifutures/softcat.ai/actions/runs/48743980305)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 284 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both
+research receipt reruns. Every content, tools-data, price-history and Horizon
+validator, the 656-page production build and offline audit passed. The audit
+checked 34,475 internal links, 3,363 local assets or metadata references,
+48,619 accessibility elements and relationships, 419 search entries, 184
+content records and 227 retirement notices with zero errors. The first local
+boundary run encountered a connection reset in one mTLS test; the complete
+suite and receipt rerun then passed without changing source or evidence.
+
+The workflow-file push allowed the sole price owner to run normally; no manual
+duplicate was launched. [Price run 48743980359](https://github.com/valorifutures/softcat.ai/actions/runs/48743980359)
+checked 473 catalogue entries and 39 tracked models, verified 25, retained ten
+as not listed, held four for review and published one bounded GLM 5.1 change.
+Its exact candidate commit `45d9cea6b3889bb41e2387afeecc3447729fb0e8`
+reached main, appended a second receipt and deployed the checked artifact.
+
+The live Pipeline showed the recovered Qwen receipt with the applied output and
+held-input status, then the new GLM 5.1 receipt and the 11 December 08:21 UTC
+snapshot. The run history linked the price owner's exact workflow. The page had
+one h1 and one main landmark in the available desktop browser.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml`
+remains manual-only. No Horizon prediction or review date, Feral creative file,
+content record, archive, retired generator or workflow schedule changed.
+Physical touch and a narrow live viewport were unavailable.
