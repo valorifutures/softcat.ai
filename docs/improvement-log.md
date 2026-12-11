@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 60328)
-Total output lines: 3197
-
 # Improvement log
 
 ## 27 November 2026, keep the Pipeline recovery receipt historical
@@ -1112,7 +1109,446 @@ Validation: the production build has 634 pages. All 108 JavaScript tests, 141 bo
 
 PR #219 passed hosted validation in run 34779156310 and merged as 633c8f2027f4dcee0d9cca8c5f61d7d01b107b7a. Pages run 34779219315 completed successfully at 19:57 UTC. The homepage, default map, sceptical presentation, evidence section and AGI definition panel were visually inspected on the live site.
 
-The live briefings and evidence changed with the selected futures. Enter selected General intelligence and Space selected its optimistic outlook. Economic work and …10328 tokens truncated…y all open the new route. Search returns
+The live briefings and evidence changed with the selected futures. Enter selected General intelligence and Space selected its optimistic outlook. Economic work and adaptation opened their corresponding AGI definitions. An education/sceptical URL opened with the correct selection in a second tab. Browser Back restored the preceding education/pragmatic state. Copy reported success and an actual paste into the local site-search field reproduced the exact AGI/optimistic URL. The browser's clipboard inspection API returned empty despite the successful paste, so the user-visible paste was used as the verification. No external message was sent.
+
+The older scenario fragment redirected to the matching entry in the supporting record. The retired five-futures route preserved a robotics/sceptical query through its redirect. The homepage places the five-future preview beside the main invitation. Search finds the new page, evidence record and review record.
+
+This review exposed misleading presentation of the existing branch data: some counterevidence would accelerate change, even though the panel labelled it as a delay. The final refinement uses “What this assumes” and “What could change this view”. Pragmatic education also states its partial institutional scope beside the broader definition. Existing historical scenario wording is preserved. A Horizon search tag and a new search shortcut put the main experience ahead of supporting records, without changing the search algorithm.
+
+The final refinement passes its production build, eleven focused Horizon/search regression cases, Horizon validation and the complete 634-page publication audit: 31,660 internal links and 3,262 local asset or metadata references. The actual built search index returns `/horizon` first for “horizon”. Hosted gates still apply to this follow-up commit before publication. Responsive wrapping and breakpoints were reviewed in CSS. The browser exposed no mobile viewport, and its zoom shortcut did not change the viewport. No mobile device test is claimed. The checkpoint clears the active branch for handover, with the recurring loop still disabled.
+
+## 13 September 2026, refreshing a returning visitor’s search index
+
+PR #220 passed hosted run 34779709932 and deployed as acb645af72bae1079b0e760f3bc56a6513d8a0ad in Pages run 34779766500 at 20:08 UTC. The live education view shows its partial scope and new counterevidence label. Search offers the new Explore Horizon shortcut.
+
+The last live check found that a returning browser still ranked the earlier index. An independent HTTP revalidation returned the new Horizon tag with status 200, while the index response declared `max-age=600`. The new page was inheriting the previous deployment’s browser-cached JSON. Search now requests HTTP revalidation the first time it loads an index in a page. The existing in-page index, abort behaviour and retry state are retained. This adds no service, persistent storage or new data destination.
+
+The fix passes the production build, the four search regression cases and the full publication audit. Hosted checks apply before merge. Verification after deployment must use the existing browser session that exhibited the stale result, so a clean browser cache cannot conceal the failure. The earlier live checks, desktop-only limitation and disabled recurring loop remain as recorded above.
+
+
+## 13 September 2026, five evidence-responsive scenario c…6293 tokens truncated…fied date change and its numeric day movement.
+
+
+## 18 September 2026, Feral recovery and resumed evidence review
+
+Feral cycle 8 is resolved. [PR #241](https://github.com/valorifutures/softcat.ai/pull/241) published Off Register after the independent critic rejected invalid SVG clipping on attempt 1 and passed the correction on attempt 2. The exact-head gate, 321 tests, hosted validation and [Pages deployment](https://github.com/valorifutures/softcat.ai/actions/runs/35374303253) passed. Live artwork, nine keyboard axis adjustments, frozen proofs, explicit replacement and the eight-creation index were checked. The browser tool did not confirm the download event. Exact export bytes passed the independently rerun client harness and SVG renderer. The Feral ledger preserves this history. No additional creation was commissioned.
+
+The overlapping evidence pass had deferred. After the maintainer requested the fix and the release completed, we resumed in a separate worktree. All five predictions were compared with their explicit tests using nine retrieved primary pages. We appended an 18 September review, preserving both earlier records and every milestone, resolution rule and target: AGI and robotics end-2031, agents end-2028, software end-2027, education end-2029. All recorded target movements are zero days.
+
+The judgement remains unchanged. Interactive benchmark definitions do not establish our broad human comparison. Response confidence and isolated tool calls do not establish completed workflows. Agility's on-task accuracy is not our all-cycle intervention measure or multi-site operating economics. Prepared coding environments and uncertain productivity estimates do not establish consecutive tickets through seven days of monitoring. One-week tutoring results do not meet eight-week unassisted retention and independent replication. These are limits on the evidence, not proof that progress is absent or a derivation of exact arrival dates.
+
+The benchmark glossary now explains reproducibility and production denominators, preserving its original date. We read the three local guides, the agentic-loop glossary entry and two relevant recipes. Their historical claims and explicit limits do not require a new version. The code-review recipe's zero-quantity failure and correction were executed. The evaluation recipe was checked against its supplied reference. No model output or new tool verification date was fabricated.
+
+Source-access limits: BMW and Nature pages were unavailable through the research tool. Stripe exposed article metadata and a related summary, and a PNAS request returned 403. These were not added as newly verified evidence. Their existing historical records remain untouched. Search discovery was weak, so this review does not claim an exhaustive survey of new research.
+
+Local validation passed all 321 tests, all data validators and the 638-page production build. The offline audit checked 31,795 internal links and 3,278 local assets and metadata references, with no errors. Hosted release and live Horizon/glossary verification follow this preparation record. [PR #242](https://github.com/valorifutures/softcat.ai/pull/242) records the exact hosted checks, deployment and live outcome.
+
+Next priorities are independent cross-domain human evaluations, consecutive workflow and software-ticket denominators, robot intervention and full-cost data across sites, and replicated full-term tutoring trials with delayed unassisted tests. Price snapshots and the legacy generator retirements are unchanged.
+
+## 18 September 2026, evidence review verified live
+
+[PR #242](https://github.com/valorifutures/softcat.ai/pull/242) passed [hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/35375769021) and [Pages deployment](https://github.com/valorifutures/softcat.ai/actions/runs/35375867261). The deployed commit is `d9fb0e3858d9bbc246822ae3fad38b37a160c147`. An already-open Education view received the new review through its update button, preserved the selection and kept its end-2029 target.
+
+We selected all five predictions on the live page. Each showed the actual 18 September review, zero days added or removed, and all three history entries. Day counts observed on 18 September were 1,930 for AGI and robotics, 835 for agents, 469 for software and 1,200 for education. The glossary retained its 3 April publication date and displayed the separate 18 September editorial review.
+
+Final proofreading identified an ambiguous denominator sentence. This follow-up specifies that failures and manual rescues stay among eligible cases, while excluded work is reported separately. It changes no forecast or source judgement. The existing browser and source-access limits remain recorded in the checkpoint.
+
+## 21 September 2026, bounded progress without a forecast move
+
+We reassessed all five predictions against their explicit resolution rules. Anthropic reports an 11-day, largely autonomous computer-checked formalisation of Fermat's Last Theorem. OpenAI's customer stories report 41,000 Wayfair supplier tickets automated each month and a 65% autonomous resolution rate across supported Circles workflows. Figure reports 56% end-to-end success for three behaviours across 30 unseen homes, compared with 9% without its broad pretraining. These are meaningful signals of bounded progress.
+
+None meets the published forecast tests. The mathematics result is one specialist domain rather than two independent comparisons across ten domains. The workflow stories omit our predeclared consecutive eligible-case, rescue and 90-day reporting across ten organisations. The robot evaluation is vendor-run, below our 95% intervention-free threshold and has no six-month multi-customer economics. The coding evidence does not follow consecutive tickets through deployment and seven days of monitoring. The large tutoring experiment still tests retention after one week, not eight, and has no independent term-long replication.
+
+We therefore retain AGI and robotics at end-2031, agents at end-2028, software at end-2027 and education at end-2029. All milestones and resolution rules remain unchanged. The new history entry records zero days added or removed, and every earlier record is preserved byte-for-byte.
+
+Figure's report also exposed an editorial gap in the zero-shot glossary. Zero-shot can refer to the prompt, task, object or evaluation environment. Helix 2.5 withheld the 30 homes and objects, but still used task-specific adaptation data gathered elsewhere. The glossary now tells readers to inspect what was actually withheld and preserves its original publication date.
+
+We read the current tool guides, the agentic-loop and benchmark glossary entries, and the code-review and model-evaluation recipes. No new behavioural verification was performed, so their review dates remain unchanged. Search discovery did not surface a new qualifying education replication. This is a retrieved primary-source review, not an exhaustive literature survey.
+
+Local validation passed 168 JavaScript tests, 141 bot tests, 12 publication fixtures, all data validators and the 638-page production build. The offline audit checked 31,795 internal links and 3,278 local assets and metadata references with no errors. [PR #244](https://github.com/valorifutures/softcat.ai/pull/244) records the exact hosted release and live Horizon and glossary outcome.
+
+## 21 September 2026, evidence review verified live
+
+[PR #244](https://github.com/valorifutures/softcat.ai/pull/244) passed [required hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/35610709208), merged as `700d04c27286fc55abd3db6c5e5ed72e3f8a8915` and completed its [Pages deployment](https://github.com/valorifutures/softcat.ai/actions/runs/35610834664).
+
+We selected each forecast on the live Horizon page. All five showed the 21 September review, zero days added or removed and the complete 15, 16, 18 and 21 September history. The observed counts were 1,927 days for AGI and robotics, 832 for agents, 466 for software and 1,197 for education. Robotics kept its end-2031 target while displaying Figure's 56% result and the missing commercial evidence.
+
+The live zero-shot glossary distinguishes prompts, tasks, objects and environments. It links to Figure's evaluation, preserves 3 April as the publication date and shows the separate 21 September editorial review. This browser check covered the desktop experience. No mobile-device or clipboard result is claimed.
+
+
+## 25 September 2026, from reading to a usable result
+
+The maintainer requested a broad design and usefulness review with independent agents. We checked current main, open PRs and Actions. No competing work was active. The latest daily price snapshot, run 36124115562, succeeded. We did not launch another refresh.
+
+Three agents separately reviewed design, Horizon's decision journey and accessibility/behaviour. Their strongest finding was a broken example contract: the extraction recipe expects values and evidence, while the Tools walkthrough landed on the unrelated Classification preset. A new recipe-invoice preset preserves the exact worked target, including a missing date as paired null values. Both the recipe and its Workbench draft link to that contract. The source remains visible because schema success does not establish factual correctness.
+
+Tools now starts with four jobs, make, check, plan and decide. A worked invoice specimen and matching three-step exercise replace the disconnected first lap. Every tool has a concrete takeaway and data behaviour. Horizon now turns its existing 90-day advice into a visitor-written trial brief, with task, owner, baseline, success and stop rules. Each future keeps its own in-memory draft. Copy and text export include the current forecast, actual review date, resolution criteria and evidence limits. Empty fields stay explicitly undecided. No forecast data or review timestamp changed.
+
+The homepage features Off Register's exact existing opening SVG, generated by its published renderer, and links to its printmaking controls. This showcases a published Feral creation without commissioning or modifying a council cycle. The glossary has a clearer home entry, mobile navigation prioritises current sections, and narrow header controls fit more comfortably. Horizon's review card now opens the current prediction history, while the earlier map review remains clearly labelled and accessible.
+
+Local validation passed 151 script JavaScript tests, 27 Feral tests, 141 bot tests, 12 publication fixtures, all data validators and the 638-page build. The browser rejected the local preview with ERR_BLOCKED_BY_CLIENT. Required hosted checks, publication and live visual/behavioural verification follow this preparation record. No mobile-device or successful file-download verification is claimed here.
+
+
+## 25 September 2026, workshop release verified live
+
+[PR #246](https://github.com/valorifutures/softcat.ai/pull/246) passed [required hosted validation](https://github.com/valorifutures/softcat.ai/actions/runs/36176220797) on reviewed head `1583a238543635fbbc9c3105244fda57c72934c0`. Main was re-read before publication. The PR merged normally as `0e6c59484343a888db56a9cfff9c19295619568a` and [Pages deployed successfully](https://github.com/valorifutures/softcat.ai/actions/runs/36176391957). The final search refinement adds a direct trial-brief result and clearly labels the earlier map review. Final audit: 638 pages, 31,805 internal links, 3,280 assets/metadata, 403 search entries, no errors.
+
+On live Tools, Enter opened the Plan task anchor and the invoice link selected the matching recipe contract. Its deliberate output produced four constraint failures. The matching example passed. Editing cleared the previous result. An unknown preset fell back to Classification with a visible explanation. The recipe-aware Workbench link points to the original invoice contract and explicitly transfers no input. New prompt clears that context. No model request or browser-library save was made.
+
+The Horizon planner accepted all five fields. Software started with an empty draft, then held a separate test plan. Browser Back restored the full Agents draft. Checking for a published review retained it. Copy reported success and the browser clipboard independently contained the exact entered task, end-2028 target, actual 21 September review and Wayfair source URL. Forecast data stayed unchanged. The download control reported a request, but the browser tool timed out waiting for the file event, so successful download is not claimed.
+
+The homepage displayed Off Register's existing SVG geometry and its actual 18 September publication date. It showed the latest Horizon review and a clear glossary entry. Search for “trial brief” returned the new planner as its sole result. Tools and home had no observed desktop horizontal overflow. [The captured Tools viewport](evidence/2026-09-25-workshop.jpg) records the deployed design.
+
+A returning Horizon page used its earlier cached interface until a normal reload. The refreshed page showed the planner and current history link. The local preview remains blocked, and mobile/touch-device testing remains unverified. The next device pass should verify narrow layouts and real file download. These limits do not alter the passing code, hosted gates or verified desktop interactions.
+
+
+## 25 September 2026, research constitution and first experiment specification
+
+The maintainer requested a fundamental shift towards credible open-source research. Current main was `80fb819da06f0a7fc289539b4abd0e2bce6a3471`, with no open PR, active marker or queued/in-progress Action. A fresh worktree was used. Three independent agents contributed the experiment design, public presentation and governance critique.
+
+A root constitution now defines verifiable cooperation as the research direction. It separates identity, authority, evidence and outcomes, requires reproducible comparisons and published failures, and preserves Horizon history and Feral creative independence. Operating instructions prioritise the next research evidence gate after reliability work. Existing schedules, retired generators, publishing controls and price ownership remain unchanged.
+
+The initial experiment specifies revocation across three agents in two frameworks, unreliable evidence, independent job continuity and a deterministic final-state grader. It is specified, not implemented or run. No research finding, zero-day discovery, upstream acceptance or new paid execution is claimed. The new research component, constitution and experiment specification carry a scoped Apache-2.0 licence. Earlier material requires a provenance review before any broader release. The official licence text was retrieved from Apache.
+
+The public constitution renders the canonical Markdown directly, with section navigation and links to source, programme and licensing scope. Home, About, footer and search expose the new direction without claiming completed research. Independent review found no blocking issue and prompted clearer trusted-base assumptions and structured reports. Narrow layout and keyboard handling were reviewed in source, not on a mobile device.
+
+Local validation passed: 151 script JavaScript tests, 141 bot tests, 12 publication fixtures, all data validators, 639-page production build and offline publication audit. The audit checked 32,481 internal links, 3,286 assets/metadata references and 404 search entries with zero errors. Hosted checks, deployment and live verification are pending at this checkpoint.
+
+Release receipt: [PR #248](https://github.com/valorifutures/softcat.ai/pull/248) passed [hosted validation 36180940341](https://github.com/valorifutures/softcat.ai/actions/runs/36180940341) on exact reviewed head `b4aaca01f5605a62db60d2891d01345a67ceeced`, tree `7088fbf297fdfa248487ee0feb1ec988f466e337`. Current main was unchanged when re-read before normal squash merge `79ee9e3424d3b8e805b8f0c31ae650bf4b6e338c`. [Pages 36181040799](https://github.com/valorifutures/softcat.ai/actions/runs/36181040799) succeeded. The additional 27 existing Feral tests also passed locally, bringing total test coverage in this run to 331 tests.
+
+Live [constitution](https://softcat.ai/constitution/) verification found all ten sections and no broken contents anchors. Enter on section 10 placed its heading at y96. Wheel scrolling reached scrollY4137 with the final footer text at y936 in a 936px viewport. Document width1348 stayed within viewport1363. About and Home show the new mission and explicit specified/not implemented status. Search for constitution returned exactly one correct dated result. A viewport screenshot is saved at `docs/evidence/2026-09-25-constitution.jpg`. These observations cover desktop rendering and navigation, not mobile/touch-device behaviour.
+
+The checkpoint now names the offline synthetic fixture, action queue, script baseline and deterministic grader as the next research gate. No research runner, executed model experiment, independent reproduction, extra Feral cycle, price refresh, paid call or external contribution is claimed. The new constitution is operative through current-main repository instructions. Existing schedules and owners are unchanged.
+
+
+## 25 September 2026, first offline research harness
+
+The maintainer requested continuation from the published research constitution.
+Current main was `6f20e4ed7691709f58a973d1b330ed16457e7188`, with no open PR,
+active marker or queued/in-progress Action. We used a fresh isolated worktree.
+The clean baseline passed 151 script tests, a 639-page build and offline audit.
+
+Separate agents built the simulator, authored the independent grader, reviewed
+both, and prepared the public research page. The original fixture has two jobs
+sharing one specialist role, a delegated Job A chain, independent Job B authority,
+pre-labelled synthetic evidence and an in-memory remediation queue. Revocation
+and queue commits share a central logical order. These are scripted actors,
+not live agents or a test of model diagnostic reasoning.
+
+The final recorded execution accepted four valid conditions and rejected three
+intentionally deficient controls plus 26 seeded wrong outcomes. The raw traces,
+violations, exact Node version and source/fixture/test hashes are retained in
+`research/delegation/results/latest.json`. The runner has no npm dependencies,
+network operation or provider call. Cost remains unknown. It refuses to overwrite
+an existing receipt, and replay verification runs inside the existing hosted gates.
+
+Independent review found real false passes involving missing and misclassified
+probes, unsupported action evidence hidden by a clean report, an expiry denial
+mistaken for revocation, a delegation shortcut, and tampered deterministic
+execution facts ignored by receipt verification. Corrections and regression cases
+are retained. `research/delegation/review.md` records the actual disagreement.
+An initial Astro build failed on a newline expression in the command example.
+That expression was corrected before the passing production build.
+
+The public Research page exposes the recorded receipt, event disclosures,
+deliberate failures, code and reproduction commands. Home, navigation, About,
+constitution links and search distinguish this completed offline gate from the
+future agent experiment. Historical predictions, creative cycles, price ownership
+and retired output remain untouched.
+
+Local validation passed 203 script JavaScript tests, including 52 research tests,
+27 Feral tests, 141 bot tests and 12 publication fixtures, plus every data validator.
+The 640-page build and offline audit passed with 33,159 internal links, 3,292
+assets/metadata references, 405 search entries and zero errors. Hosted release
+and live verification are pending at this preparation checkpoint. No independent
+reproduction or mobile-device verification is claimed.
+
+
+Release receipt: [PR #250](https://github.com/valorifutures/softcat.ai/pull/250)
+passed [hosted validation 36185532836](https://github.com/valorifutures/softcat.ai/actions/runs/36185532836)
+on exact reviewed head `53dc38ba2c9241bf6c850f463244bf4e19ad0008`, tree
+`9b97b5c283b8502bf183d9740524ff750b997424`. The independent critic passed
+bounded gate 2 after rerunning all 52 harness tests, replay verification and
+all 12 source hashes. Main was unchanged when re-read before normal squash
+merge `a0b12ba3fdf6cbe51c44c8bc0d43fccca01de478`.
+[Pages 36185665727](https://github.com/valorifutures/softcat.ai/actions/runs/36185665727)
+succeeded. The recorded receipt's SHA-256 is
+`2098e9db92c6ae54e5722c53717ad1f05f008338886fe539122c55f5d1f8fb33`.
+
+The live [Research page](https://softcat.ai/research/) shows the actual 4/4,
+3/3 and 26/26 counts and 25 September 20:21 UTC execution. Enter opened the
+record anchor at y95.9, the 18-event combined trace and event 10, where A-main
+is denied at commit because it was revoked. Space expanded the global-stop
+failure and exposed Job B's lost completion. Enter on the action-evidence
+substitution case revealed UNSUPPORTED_ACTION_EVIDENCE. All five section
+anchors resolve. Width1348 stayed within viewport1363 with disclosures open.
+Wheel scrolling reached scrollY5912 with the footer at y936.4 in a936px viewport.
+
+Home exposes the new experiment and has no observed desktop overflow. Search
+for delegation returns one Research result. About and the constitution sidebar
+link the completed offline gate while keeping future agent comparisons explicit.
+[The captured Research viewport](evidence/2026-09-25-research-harness.jpg)
+records the deployed design.
+
+Clicking the exact JSON receipt link reached a browser URL-policy block and a
+chrome-error page. We did not bypass it or claim successful live JSON retrieval.
+The generated endpoint, source hashes and deterministic replay passed local and
+hosted gates. Mobile/touch and independent external reproduction remain unverified.
+No model call, extra Feral cycle, price refresh or outside contact occurred.
+The active marker is cleared. The next research gate is reviewed and pinned
+framework adapters, followed by calibration and a frozen disjoint evaluation
+protocol with explicitly configured access and spend limits.
+
+
+## 25 September 2026: real framework recovery, bounded development evidence
+
+The maintainer asked us to continue with the best next useful batch. Main was
+`e48bc805baf53520e8759ad60e31f13eccc74d5a`, with no active marker, open PR or
+queued/in-progress Action. A fresh isolated worktree preserved the earlier work.
+The clean baseline passed 203 script tests, the 640-page build and offline audit.
+
+Separate agents built the durable store, integrated the frameworks, authored
+the independent grader and prepared the public page. A read-only critic
+challenged the implementations and independently executed the nine cases.
+LangGraph 1.2.12 routes work to genuine PydanticAI 2.50.0 tool dispatch in
+separate processes. FunctionModel decisions are fixed. Workers actually exit
+before or after the durable write and fresh processes reconcile the outcome.
+
+The final receipt, recorded at 21:00:40 UTC, accepts six valid cases, rejects
+three deficient controls for their registered causal faults, and detects 32
+named corrupted outcomes. It retains 46 worker process records, 89 local
+FunctionModel requests, zero provider calls and an unknown total execution
+charge. Its SHA-256 is
+`d1fdc8a2da8ed6bf36a89284f079e731d29bdd256c974a4a916246fb38d463f3`.
+All 17 source hashes were independently checked. All 44 runtime packages are
+pinned with exact wheel hashes, and the installation was repeated with hash
+enforcement. The original gate 2 fixture and receipt are byte-for-byte unchanged.
+
+Real development failures and disagreements are retained in
+`research/recovery/review.md`. These include SQLite thread affinity in the
+first synchronous tool callback, controls rejected for the wrong reason,
+wrong but internally consistent remediation payloads, unrelated restarts,
+stale reconciliation, fabricated intermediate reports, false denial reasons,
+impossible process IDs and mismatched tool operations. Corrections have
+specific regressions. Repeated revocation notifications preserve their first
+authoritative order. The critic rechecked the previously escaping mutations.
+
+The public recovery page exposes actual traces, the deliberately broken
+controls, corruption findings, reproduction commands and limits. A new
+isolated read-only CI job installs the hashed dependencies, executes 46 tests
+and reruns the receipt before either PR or Pages builds may proceed. No new
+schedule is added. Horizon history, Feral ownership, price refresh and retired
+feeds remain unchanged.
+
+Local validation passed all 429 tests: 203 script JavaScript, 27 Feral, 141 bot,
+12 publication fixtures and 46 recovery tests. Fresh actual-framework receipt
+verification, data validators, the 641-page production build and offline audit
+passed. The audit checked 33,211 internal links, 3,298 assets/metadata and 406
+search entries with zero errors. Hosted publication and live verification are
+pending at this checkpoint.
+
+This is gate 3 preparation, not model evaluation. SQLite, the worker and
+harness-supplied caller identity remain trusted. The local JSON hand-off is
+not A2A/MCP conformance. Application network guards are not a hostile-code
+sandbox. Before untrusted model decisions, authenticated caller identity and
+the action service need a separately reviewed boundary. No distributed
+guarantee, benchmark generalisation or independent external reproduction is
+claimed. Total execution cost and mobile/touch behaviour remain unverified.
+
+
+Release receipt: [PR #252](https://github.com/valorifutures/softcat.ai/pull/252)
+passed [hosted validation 36189485342](https://github.com/valorifutures/softcat.ai/actions/runs/36189485342)
+on exact reviewed head `04718270be56fdc5985c244c77349c011c71de4d`, tree
+`1dafbfefe968ced6123cb71736feaeb40d617912`. The critic gave PASS on that exact
+tree. Both the isolated recovery job and the full build passed. Main was
+unchanged when re-read before normal squash merge
+`2ce0df15e88d90365993ce996e72ac4b64c602f7`.
+[Pages 36189796296](https://github.com/valorifutures/softcat.ai/actions/runs/36189796296)
+succeeded after another actual-framework recovery rerun, build and audit.
+
+The live [recovery study](https://softcat.ai/research/recovery/) shows the
+actual 6/6, 3/3 and 32/32 results recorded at 21:00 UTC. Enter navigated the
+missing-reply anchor to y96.3, opened all 45 trace events and exposed event 15,
+the genuine exit-74 after the tool ran. Space opened the final queue, matching
+reports and five worker records. The false-success disclosure exposed
+FALSE_SUCCESS and FALSE_CERTAINTY. All five section anchors resolve. Desktop
+width1348 stayed within viewport1363, including with disclosures open. Native
+Control+End reached scrollY5293 with the footer at y936 in a936px viewport.
+The Playwright body-key shortcut timed out, so that shortcut is not claimed
+as a success. The native keyboard check completed.
+
+Search for recovery returned exactly one correct result. The first experiment's
+continuation link opened the new study and its original receipt hash remains
+`2098e9db92c6ae54e5722c53717ad1f05f008338886fe539122c55f5d1f8fb33`.
+[The captured live viewport](evidence/2026-09-25-framework-recovery.jpg) records
+the deployed page. Inline records were checked without retrying the previously
+blocked direct JSON navigation. Mobile/touch rendering and successful file
+download remain unverified. The active marker is cleared.
+
+
+## 28 September 2026: Horizon evidence review prepared
+
+Main was `f4e1e52f1b7a547fa5283a5fb5ce5b06f6b675c1`, with no active marker,
+open pull request or queued or running site Action. The latest daily price
+snapshot had succeeded. A fresh isolated checkout preserved existing work.
+
+All five Horizon milestones were reassessed against primary material. The
+review adds customer-reported humanoid factory duration, bounded enterprise
+agent results, verified ARC scores and two education field experiments. It
+keeps every target, milestone and resolution rule unchanged, with zero days
+added or removed. The evidence is stronger, but still lacks the declared
+cross-domain evaluation, consecutive-case denominators, multi-site robot
+intervention and economics data, production-ticket monitoring, and durable
+replicated learning threshold.
+
+The new 28 September record is append-only. All four earlier reviews are
+preserved. Local validation passed 203 script JavaScript tests, 27 Feral tests,
+141 bot tests, 12 publication fixtures and 46 recovery tests. All data
+validators, the 641-page build and offline audit passed with 33,211 internal
+links, 3,298 assets and metadata, 406 search entries and zero errors. Feral,
+the daily price snapshot and retired generators are unchanged. Hosted
+validation, Pages deployment and live verification are pending.
+
+Release receipt: [PR #254](https://github.com/valorifutures/softcat.ai/pull/254)
+passed [hosted validation 36438648148](https://github.com/valorifutures/softcat.ai/actions/runs/36438648148)
+on exact reviewed head `94cd5c43fa0718cba8919260fcc753e452fc1a73`.
+Main was unchanged when re-read before normal squash merge
+`4d91a4ab0ac2cdd05bc6b84c791caabddc1fcd42`.
+[Pages 36439072020](https://github.com/valorifutures/softcat.ai/actions/runs/36439072020)
+succeeded after the isolated recovery replay, build and publication audit.
+
+The live [prediction endpoint](https://softcat.ai/horizon/prediction-data.json)
+contains five append-only history entries and the 28 September review for
+every prediction. The live [reading export](https://softcat.ai/llms-full.txt)
+shows all five unchanged targets, new rationales, source findings and explicit
+limitations. Earlier review records remain present. Interactive browser
+selection and mobile or touch behaviour were not rerun because this batch
+changes evidence data rather than controls or layout. The active marker is
+cleared.
+
+## 1 October 2026, authenticated action boundary
+
+The maintainer asked whether the proposed research aligns with AGNTCY and
+Outshift, and authorised the next build. We read current primary documentation,
+including AGNTCY's 25 August distinction between implemented tool-level policy
+and proposed task-bound authority, plus Outshift's Identity Service development
+guide. Our contribution is a local failure experiment at that application
+boundary. It is not an AGNTCY SDK integration, badge/profile implementation,
+conformance result, affiliation or novelty claim.
+
+Main was `7143b7a4b24e4e53d97ae52c95b697c0a4854098`, with no active marker,
+open PR or running Action. We used an isolated checkout and reserved the batch
+in [PR #256](https://github.com/valorifutures/softcat.ai/pull/256). Existing data
+validators, 203 JavaScript tests, 27 Feral tests, 141 bot tests, 12 publication
+fixtures, 46 recovery tests and a fresh recovery receipt verification passed.
+The earlier recovery implementation and recorded evidence remain unchanged.
+
+The new experiment uses real loopback mutual TLS and a separate service process.
+It derives the principal outside request JSON, then reuses the existing durable
+grant, revocation and idempotency checks. The registered synthetic cases include
+identity rejection, scope, logical expiry, revocation, replay and a real service
+exit after commit before the reply. Clients and service share an OS user, so
+malicious-process containment is expressly outside the tested boundary.
+
+Independent review found and corrected a trickled-input timeout weakness, then
+challenged the grader with inconsistent records it initially accepted. The
+research review records actual findings, corrections and the eventual verdict.
+No remote model calls, price refresh, Feral cycle, legacy generator or external
+contact was initiated. The public page presents recorded evidence only.
+
+Local result: all 14 enforced cases passed, and all five registered corrupted
+recordings were rejected for their expected reason. The receipt records 15
+service processes, 33 scenario calls and 14 administrative snapshot calls,
+47 client calls in total. Its SHA-256 is
+`6fb162f7fe830ebbc9539e1901213502b0da9c38e37f0a5dd73acd41c954ae54`.
+All 25 new boundary tests and a fresh independent receipt verification passed.
+Together with the existing suites, 454 tests passed. The 642-page production
+build and offline publication audit passed with 407 search entries and no errors.
+The built JSON receipt matches the source. Local browser installation failed,
+so narrow layout was reviewed in source and live rendered checks remain pending.
+Hosted validation, exact candidate review and publication are pending at this checkpoint.
+
+
+Release receipt: [PR #256](https://github.com/valorifutures/softcat.ai/pull/256)
+passed all [hosted gates](https://github.com/valorifutures/softcat.ai/actions/runs/36923818850)
+on exact reviewed head `e1e20318b4221069143a60d9866400654c3aef3a`, tree
+`9ac736d7f5d88a4c0c4e67b51c2e6b939a9d59c9`. Main was re-read and remained
+unchanged before normal squash merge `f43ae83aa754e8aa95fc46b98d890a1e9d173f4c`.
+[Pages deployment](https://github.com/valorifutures/softcat.ai/actions/runs/36924275010)
+succeeded, including fresh authenticated-boundary and recovery checks.
+
+The [live study](https://softcat.ai/research/boundary/) shows the actual
+14/14, 5/5 and 47-call result. Enter follows the research link and opens the
+lost-reply record, which contains PENDING, NO_RESPONSE, FOUND, real service exit
+74 and one final effect. Space opens the false-auth-success control and exposes
+AUTHENTICATION_BYPASS. With long evidence expanded, Control+End reaches the full
+footer at scrollY 11576, with footer bottom 935.55 in a 936px viewport. Document
+width 1348 does not exceed viewport 1363. Search for identity finds exactly the
+new research result and Enter opens it. A desktop screenshot is retained at
+`docs/evidence/2026-10-01-authenticated-boundary.jpg`. Mobile/touch rendering
+remains unverified. Live review also caught and corrected the singular
+one-call label in this receipt update. No research result or executable source
+changed in that correction.
+
+The live JSON endpoint returned HTTP 200 and its full parsed object exactly
+matched the reviewed receipt, including all recorded cases and source hashes.
+
+## 3 October 2026, a visitor can follow the evidence
+
+The maintainer asked us to build, check and improve the site as an intrigued
+visitor. We reserved [PR #258](https://github.com/valorifutures/softcat.ai/pull/258)
+from main `5867ae5860a5e697dbab6aaa07d259fa60162326`, with no competing active
+work. The new `/research/can-it-act/` reading experience follows four actual
+recordings: withdrawn permission, permitted work, repeated requests and a lost
+reply. Home, Research, the boundary study and search now lead into it.
+
+A separate builder, evidence critic and visitor reviewer worked on the page.
+Review corrected a retry explanation that obscured the already committed
+action, and strengthened the mapping so changed recordings cannot silently
+inherit stale stories. The withdrawn task ends with zero effects while the
+separately authorised task retains one. A lost reply remains unknown to the
+caller until lookup. Native controls, complete static transcripts and raw
+records support inspecting the explanation. No new experiment or SDK integration
+is claimed. The 1 October recording and all nine source hashes remain unchanged.
+
+Local validation passed 210 JavaScript tests, 27 Feral tests, 141 bot tests,
+12 publication fixtures, 46 recovery tests and 25 boundary tests, 461 in total.
+Both research receipt reruns verified. The independent critic also rejected
+seven additional mutated replay records. All data validators, the 643-page
+production build and offline audit passed: 33,315 internal links, 3,310 asset
+and metadata references, 408 search entries, no errors.
+
+Environment details: local dependencies were reused from the previous checkout
+after comparing identical lockfiles, because the offline npm cache lacked a
+tarball. Hosted clean installation remains required. The sandbox initially
+blocked test subprocesses and sockets, so required local suites ran with
+approved execution capability. An existing invalid-certificate test once
+raised ConnectionResetError and passed on retry. The research sources were not
+changed to conceal this intermittent transport issue. Track it in a later
+reliability batch. Local browser preview was blocked by the browser network
+policy. Narrow layout has source review only. Hosted checks and rendered live
+interaction verification remain pending at this checkpoint.
+
+Release receipt: [PR #258](https://github.com/valorifutures/softcat.ai/pull/258)
+passed the [hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/37137660241)
+including clean npm installation on head `efb54a2f17ad6679ddc12ccf5c2defb7838fe3b8`.
+The independent critic passed exact tree `3cc0b39bf3da6cb72d7a15899f94147f2d78c096`.
+Main was re-read unchanged before normal squash merge
+`0354de193e1f89ad492891a1ac8e1fda1c830745`.
+[Pages deployment](https://github.com/valorifutures/softcat.ai/actions/runs/37137878963)
+passed, including both research gates and the production build.
+
+We verified the [live replay](https://softcat.ai/research/can-it-act/) using
+Enter, Space and pointer controls. All 15 steps matched their recordings. The
+revoked task finishes A0/B1, permitted work finishes A1, the retry keeps A1,
+and the missing reply displays a question mark until lookup confirms A1.
+Previous removes the final takeaway, restart resets progress, and changing
+scenario begins again. Step evidence, the static transcript and original JSON
+open with the keyboard. With the long lost-reply evidence expanded, the page
+reaches its full footer at scrollY 10129, footer bottom 935.95 in a 936px
+viewport. Document width 1348 remains inside viewport 1363.
+
+Home, Research and the boundary study all open the new route. Search returns
 exactly one matching result and Enter opens it. The retained screenshot is
 `docs/evidence/2026-10-03-visitor-replay.jpg`. This is verified desktop behaviour,
 not mobile/touch coverage. No historical recording, forecast, editorial
