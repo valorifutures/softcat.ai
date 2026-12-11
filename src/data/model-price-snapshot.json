@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-10T21:14:05.119Z",
+  "checkedAt": "2026-12-11T08:21:02.331Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "7f6737cdca6f26e9dc88820b1ea629c9ed9b40c962c9de8d7d0588b0f8e584b6",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/48648935939",
+  "sourceSha256": "d767ee6ce3768578e3e2348eb5f35dc6f1497c5bd1c0a919c5895514c9cb4798",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980359",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 474,
-  "previousCatalogueModels": 475,
+  "catalogueModels": 473,
+  "previousCatalogueModels": 474,
   "catalogueFloor": 380,
   "trackedModels": 39,
   "matched": 29,
@@ -58,7 +58,7 @@
       "status": "review-needed",
       "previous": {
         "inputPrice": 0.05,
-        "outputPrice": 0.875
+        "outputPrice": 0.9
       },
       "quoted": {
         "inputPrice": 0.12,
@@ -672,12 +672,12 @@
         "outputPrice": 2.9524
       },
       "quoted": {
-        "inputPrice": 0.9394,
-        "outputPrice": 2.9524
+        "inputPrice": 1.4,
+        "outputPrice": 4.4
       },
       "applied": {
-        "inputPrice": 0.9394,
-        "outputPrice": 2.9524
+        "inputPrice": 1.4,
+        "outputPrice": 4.4
       },
       "issues": []
     },
