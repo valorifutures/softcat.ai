@@ -1,0 +1,462 @@
+---
+import {
+  PERFORMERS, STILL_PROGRESS, durationForPace, frameFor, initialParade, performerById,
+} from '../../content/feral/empty-window-parade.mjs';
+
+const openingState = initialParade();
+openingState.elapsed = STILL_PROGRESS[0] * durationForPace(openingState.pace);
+const openingFrame = frameFor(openingState);
+const openingPerformer = performerById(openingFrame.id);
+const openingStyle = [
+  `--x:${-28 + openingFrame.progress * 156}%`,
+  `--coat-angle:${openingFrame.gesture * 18}deg`,
+  `--wheel-spin:${openingFrame.gesture * -180}deg`,
+  `--knee-drop:${openingFrame.gesture * 18}px`,
+  `--knee-scale:${1 - openingFrame.gesture * .18}`,
+  `--foot-skew:${openingFrame.gesture * 18}deg`,
+  `--chair-shift:${openingFrame.gesture * -15}px`,
+  `--chair-angle:${openingFrame.gesture * -7}deg`,
+  `--flag-skew:${openingFrame.gesture * -12}deg`,
+].join(';');
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="A bright, soundless procession crosses one movable architectural window." />
+    <meta name="theme-color" content="#f4c83f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>A PARADE FOR AN EMPTY WINDOW | Feral</title>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Feral navigation">
+        <a href="/feral/">← Feral</a>
+        <span>Procession sheet 18 · soundless</span>
+      </nav>
+
+      <header>
+        <p class="serial">One wall / one opening / seven unnecessary gestures</p>
+        <h1>A PARADE FOR<br /><em>AN EMPTY WINDOW</em></h1>
+        <p class="proclamation">The room on this side is empty. So is the room on the other side. The parade proceeds between them.</p>
+      </header>
+
+      <section class="wall" id="wall" style={`--window-width:${openingState.windowWidth}%`} aria-labelledby="window-heading">
+        <div class="wall-number" aria-hidden="true">18</div>
+        <div class="window" id="window">
+          <h2 id="window-heading" class="sr-only">The empty window and its procession</h2>
+          <div class="sky" aria-hidden="true"></div>
+          <div class="street" aria-hidden="true"></div>
+
+          <button class="performer stilt-coat" data-performer="stilt-coat" type="button" aria-label="Hold the parade with Coat carried by stilts" style={openingStyle}>
+            <svg viewBox="0 0 180 190" role="img" aria-label="A yellow coat carried on two very long blue stilts">
+              <g class="whole">
+                <path class="coat" d="M49 38 75 21h31l25 17-17 32-10-10v58H75V60L64 70Z" />
+                <path class="lapel" d="m75 22 15 25 16-25M90 47v67" />
+                <path class="stilt" d="M80 115v64M101 115v64" />
+                <path class="shoe" d="M69 180h17M96 180h17" />
+                <g class="gesture"><path d="m61 57-23 29M119 57l23 29" /></g>
+              </g>
+            </svg>
+          </button>
+
+          <button class="performer ribbon-wheel" data-performer="ribbon-wheel" type="button" aria-label="Hold the parade with Wheel wearing ribbons" hidden>
+            <svg viewBox="0 0 180 190" role="img" aria-label="A coral wheel wearing four long green ribbons">
+              <g class="whole gesture">
+                <circle class="wheel" cx="90" cy="112" r="48" />
+                <circle cx="90" cy="112" r="8" />
+                <path class="spokes" d="M90 64v96M42 112h96M56 78l68 68M124 78l-68 68" />
+                <path class="ribbons" d="M55 74Q16 48 31 18M76 65Q55 27 73 8M107 65q12-39 39-46M128 78q38-23 37-50" />
+              </g>
+            </svg>
+          </button>
+
+          <button class="performer kneed-ladder" data-performer="kneed-ladder" type="button" aria-label="Hold the parade with Ladder with knees" hidden>
+            <svg viewBox="0 0 180 190" role="img" aria-label="A blue ladder walking on two angular orange knees">
+              <g class="whole">
+                <path class="ladder" d="M56 18v105M122 18v105M56 35h66M56 57h66M56 79h66M56 101h66" />
+                <g class="knees gesture"><path d="m68 122-16 25 26 33M109 122l18 23-24 35" /><circle cx="52" cy="147" r="6" /><circle cx="127" cy="145" r="6" /></g>
+              </g>
+            </svg>
+          </button>
+
+          <button class="performer silent-bell" data-performer="silent-bell" type="button" aria-label="Hold the parade with Bell that never rings" hidden>
+            <svg viewBox="0 0 180 190" role="img" aria-label="A purple bell swinging over a small silent clapper">
+              <g class="whole gesture">
+                <path class="bell" d="M90 27c-12 0-17 9-17 16-26 9-35 35-35 75l-16 19h136l-16-19c0-40-9-66-35-75 0-7-5-16-17-16Z" />
+                <path class="rim" d="M28 137h124" />
+                <circle class="clapper" cx="90" cy="154" r="9" />
+                <path class="legs" d="m65 143-13 37M115 143l14 37" />
+              </g>
+            </svg>
+          </button>
+
+          <button class="performer three-foot-cloud" data-performer="three-foot-cloud" type="button" aria-label="Hold the parade with Striped cloud on three feet" hidden>
+            <svg viewBox="0 0 180 190" role="img" aria-label="A pink striped cloud walking on three short green feet">
+              <defs><clipPath id="cloud-clip"><path d="M28 99c-18-23 0-47 23-43 4-29 43-39 60-15 27-11 49 9 43 34 23 8 21 43-5 48H43c-24-1-31-17-15-24Z" /></clipPath></defs>
+              <g class="whole">
+                <path class="cloud" d="M28 99c-18-23 0-47 23-43 4-29 43-39 60-15 27-11 49 9 43 34 23 8 21 43-5 48H43c-24-1-31-17-15-24Z" />
+                <g class="cloud-stripes" clip-path="url(#cloud-clip)"><path d="M8 50h166M8 68h166M8 86h166M8 104h166" /></g>
+                <g class="feet gesture"><path d="M54 122v44M90 122v44M126 122v44" /><path d="M43 166h22M79 166h22M115 166h22" /></g>
+              </g>
+            </svg>
+          </button>
+
+          <button class="performer backward-chair" data-performer="backward-chair" type="button" aria-label="Hold the parade with Chair walking backwards" hidden>
+            <svg viewBox="0 0 180 190" role="img" aria-label="A green chair carefully walking backwards">
+              <g class="whole gesture">
+                <path class="chair" d="M49 28v87h78V81H49M127 82l22-7M49 114l-17 65M126 114l20 65M78 114l-3 65M108 114l3 65" />
+                <path class="seat" d="M50 82h76v33H50Z" />
+                <path class="back-lines" d="M62 38v34M78 38v34M94 38v34M110 38v34" />
+              </g>
+            </svg>
+          </button>
+
+          <button class="performer empty-flag" data-performer="empty-flag" type="button" aria-label="Hold the parade with Red flag bearing no emblem" hidden>
+            <svg viewBox="0 0 180 190" role="img" aria-label="A plain red flag with no emblem carried on two small yellow feet">
+              <g class="whole">
+                <path class="pole" d="M54 16v164" />
+                <path class="flag gesture" d="M56 24c32-17 54 15 88-3v77c-35 18-57-15-88 3Z" />
+                <path class="flag-feet" d="m47 178-12 5M61 178l12 5" />
+              </g>
+            </svg>
+          </button>
+
+          <div class="sill" aria-hidden="true"></div>
+        </div>
+        <p class="gesture-line" id="gesture-line"><strong>{openingPerformer.name}</strong> {openingPerformer.gesture}.</p>
+        <p class="instruction">Select the figure in the window to hold it exactly where it is.</p>
+      </section>
+
+      <section class="desk" aria-labelledby="desk-heading">
+        <div class="desk-heading">
+          <p class="serial">Order of civic appearance</p>
+          <h2 id="desk-heading">The procession is open to revision.</h2>
+        </div>
+
+        <div class="transport" aria-label="Parade transport controls">
+          <button id="hold" type="button" aria-pressed="false">Hold parade</button>
+          <button id="still-next" type="button" hidden>Next still pose</button>
+          <button id="again" type="button">Begin again</button>
+        </div>
+
+        <div class="sliders">
+          <label for="pace">Parade pace <output id="pace-output" for="pace">measured</output></label>
+          <input id="pace" type="range" min="0.5" max="2" step="0.25" value="1" />
+          <label for="window-size">Window width <output id="window-output" for="window-size">66%</output></label>
+          <input id="window-size" type="range" min="38" max="88" step="1" value="66" />
+        </div>
+
+        <ol class="roster" id="roster">
+          {PERFORMERS.map((performer, index) => (
+            <li data-roster={performer.id}>
+              <span class="place" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <button class="name" type="button" data-next={performer.id} aria-label={`Bring ${performer.name} next`}>{performer.name}</button>
+              <span class="order-buttons">
+                <button type="button" data-move="earlier" data-id={performer.id} aria-label={`Move ${performer.name} earlier`}>↑</button>
+                <button type="button" data-move="later" data-id={performer.id} aria-label={`Move ${performer.name} later`}>↓</button>
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <p class="status" id="status" role="status" aria-live="polite">The parade has begun. {openingPerformer.name} is entering.</p>
+        <noscript><p class="noscript">The opening figure remains in the window. Enable scripts to reorder or continue the procession.</p></noscript>
+      </section>
+
+      <footer>
+        <p>No anthem. No audience. No destination.</p>
+        <p><a href="/feral/">Return to the Feral ledger</a></p>
+      </footer>
+    </main>
+
+    <script>
+      import {
+        advanceParade, bringNext, createAnimationLoop, durationForPace,
+        focusTargetBeforeAdvance, focusTargetForMotionMode, frameFor, initialParade,
+        nextStillPose, performerById, reorder, withPace, withWindowWidth,
+      } from '../../content/feral/empty-window-parade.mjs';
+
+      const wall = document.querySelector<HTMLElement>('#wall')!;
+      const figures = [...document.querySelectorAll<HTMLButtonElement>('[data-performer]')];
+      const roster = document.querySelector<HTMLOListElement>('#roster')!;
+      const gestureLine = document.querySelector<HTMLElement>('#gesture-line')!;
+      const status = document.querySelector<HTMLElement>('#status')!;
+      const holdButton = document.querySelector<HTMLButtonElement>('#hold')!;
+      const stillButton = document.querySelector<HTMLButtonElement>('#still-next')!;
+      const againButton = document.querySelector<HTMLButtonElement>('#again')!;
+      const paceInput = document.querySelector<HTMLInputElement>('#pace')!;
+      const paceOutput = document.querySelector<HTMLOutputElement>('#pace-output')!;
+      const windowInput = document.querySelector<HTMLInputElement>('#window-size')!;
+      const windowOutput = document.querySelector<HTMLOutputElement>('#window-output')!;
+      const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const paceNames = new Map([['0.5', 'ceremonial'], ['0.75', 'patient'], ['1', 'measured'], ['1.25', 'brisk'], ['1.5', 'urgent'], ['1.75', 'improper'], ['2', 'indecorous']]);
+      let state = initialParade();
+      state.elapsed = .18 * durationForPace(state.pace);
+      let reduced = reducedQuery.matches;
+      let lastTime: number | null = null;
+      let announcedId = '';
+
+      function activeFigure(id: string) {
+        return figures.find((figure) => figure.dataset.performer === id)!;
+      }
+
+      function renderRoster() {
+        state.order.forEach((id: string, index: number) => {
+          const item = roster.querySelector<HTMLElement>(`[data-roster="${id}"]`)!;
+          item.querySelector<HTMLElement>('.place')!.textContent = String(index + 1).padStart(2, '0');
+          roster.append(item);
+        });
+      }
+
+      function render(announce = '') {
+        const frame = frameFor(state);
+        const active = performerById(frame.id);
+        figures.forEach((figure) => {
+          const isActive = figure.dataset.performer === frame.id;
+          figure.hidden = !isActive;
+          if (isActive) {
+            figure.style.setProperty('--x', `${-28 + frame.progress * 156}%`);
+            figure.style.setProperty('--coat-angle', `${frame.gesture * 18}deg`);
+            figure.style.setProperty('--wheel-spin', `${frame.gesture * -180}deg`);
+            figure.style.setProperty('--knee-drop', `${frame.gesture * 18}px`);
+            figure.style.setProperty('--knee-scale', String(1 - frame.gesture * .18));
+            figure.style.setProperty('--foot-skew', `${frame.gesture * 18}deg`);
+            figure.style.setProperty('--chair-shift', `${frame.gesture * -15}px`);
+            figure.style.setProperty('--chair-angle', `${frame.gesture * -7}deg`);
+            figure.style.setProperty('--flag-skew', `${frame.gesture * -12}deg`);
+          }
+        });
+        if (announcedId !== frame.id) {
+          gestureLine.innerHTML = '';
+          const strong = document.createElement('strong'); strong.textContent = active.name;
+          gestureLine.append(strong, ` ${active.gesture}.`);
+          announcedId = frame.id;
+        }
+        wall.style.setProperty('--window-width', `${state.windowWidth}%`);
+        paceInput.value = String(state.pace);
+        paceOutput.value = paceNames.get(String(state.pace)) ?? `${state.pace}×`;
+        windowInput.value = String(state.windowWidth);
+        windowOutput.value = `${state.windowWidth}%`;
+        holdButton.setAttribute('aria-pressed', String(state.held));
+        holdButton.textContent = state.held ? 'Continue parade' : 'Hold parade';
+        if (announce) status.textContent = announce;
+      }
+
+      function announceEntry() {
+        const active = performerById(frameFor(state).id);
+        status.textContent = `${active.name} is entering. It ${active.gesture}.`;
+      }
+
+      function tick(now: number) {
+        if (!reduced && !state.held && !document.hidden) {
+          if (lastTime !== null) state.elapsed += Math.min(80, Math.max(0, now - lastTime));
+          const duration = durationForPace(state.pace);
+          if (state.elapsed >= duration) {
+            const exitingId = frameFor(state).id;
+            const focusedId = (document.activeElement as HTMLElement | null)?.dataset?.performer;
+            if (focusTargetBeforeAdvance(focusedId, exitingId) === 'hold') holdButton.focus();
+            state = advanceParade(state);
+            announceEntry();
+          }
+          render();
+        }
+        lastTime = now;
+      }
+
+      const animationLoop = createAnimationLoop({
+        requestFrame: window.requestAnimationFrame.bind(window),
+        cancelFrame: window.cancelAnimationFrame.bind(window),
+        onFrame: tick,
+      });
+
+      function setHold(held: boolean, source = 'Parade') {
+        state = { ...state, held };
+        lastTime = null;
+        render(`${source} ${held ? 'held in the window.' : 'continues.'}`);
+      }
+
+      function setMotionMode() {
+        reduced = reducedQuery.matches;
+        const focusedControl = document.activeElement === holdButton
+          ? 'hold'
+          : document.activeElement === stillButton ? 'still' : undefined;
+        const focusTarget = focusTargetForMotionMode(focusedControl, reduced);
+        if (focusTarget === 'still') {
+          stillButton.hidden = false;
+          stillButton.focus();
+          holdButton.hidden = true;
+        } else if (focusTarget === 'hold') {
+          holdButton.hidden = false;
+          holdButton.focus();
+          stillButton.hidden = true;
+        } else {
+          holdButton.hidden = reduced;
+          stillButton.hidden = !reduced;
+        }
+        if (reduced) {
+          state = { ...state, held: true, stillPose: 0, elapsed: .18 * durationForPace(state.pace) };
+          render('Reduced motion: the parade is shown as a sequence of still poses.');
+        } else {
+          state = { ...state, held: false };
+          lastTime = null;
+          render('The parade continues in motion.');
+        }
+      }
+
+      figures.forEach((figure) => figure.addEventListener('click', () => setHold(!state.held, performerById(figure.dataset.performer).name)));
+      holdButton.addEventListener('click', () => setHold(!state.held));
+      stillButton.addEventListener('click', () => {
+        state = nextStillPose(state);
+        const active = performerById(frameFor(state).id);
+        render(`Still pose: ${active.name}; ${active.gesture}.`);
+      });
+      againButton.addEventListener('click', () => {
+        state = initialParade();
+        state.elapsed = .18 * durationForPace(state.pace);
+        if (reduced) state = { ...state, held: true, stillPose: 0 };
+        lastTime = null;
+        renderRoster();
+        render('The authored parade has begun again.');
+      });
+      paceInput.addEventListener('input', () => {
+        const oldDuration = durationForPace(state.pace);
+        const progress = Math.min(1, state.elapsed / oldDuration);
+        state = withPace(state, paceInput.value);
+        state.elapsed = progress * durationForPace(state.pace);
+        render(`Parade pace: ${paceNames.get(String(state.pace)) ?? `${state.pace} times`}.`);
+      });
+      windowInput.addEventListener('input', () => {
+        state = withWindowWidth(state, windowInput.value);
+        render(`Window width: ${state.windowWidth} percent.`);
+      });
+      roster.addEventListener('click', (event) => {
+        const target = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
+        if (!target) return;
+        const nextId = target.dataset.next;
+        const move = target.dataset.move;
+        const id = target.dataset.id;
+        if (nextId) {
+          state = { ...state, order: bringNext(state.order, nextId), index: 0, elapsed: .18 * durationForPace(state.pace) };
+          renderRoster();
+          render(`${performerById(nextId).name} will appear next.`);
+        } else if (move && id) {
+          state = { ...state, order: reorder(state.order, id, move), index: 0, elapsed: .18 * durationForPace(state.pace) };
+          renderRoster();
+          render(`${performerById(id).name} moved ${move}.`);
+          target.focus();
+        }
+      });
+      document.addEventListener('visibilitychange', () => { lastTime = null; });
+      window.addEventListener('pagehide', () => { lastTime = null; animationLoop.stop(); });
+      window.addEventListener('pageshow', () => { lastTime = null; animationLoop.start(); });
+      reducedQuery.addEventListener('change', setMotionMode);
+
+      renderRoster();
+      render();
+      setMotionMode();
+      animationLoop.start();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { min-width: 320px; background: #10175d; }
+  body { margin: 0; color: #181846; background: #f4c83f; font-family: Georgia, 'Times New Roman', serif; }
+  button, input { font: inherit; }
+  a { color: inherit; text-underline-offset: .2em; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  main { min-height: 100vh; overflow: hidden; }
+  nav, header, .desk, footer { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+  nav { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 2px solid #181846; font: 800 .7rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+  nav a { text-decoration: none; }
+  header { display: grid; grid-template-columns: 1fr minmax(15rem, .36fr); gap: 1rem 3rem; align-items: end; padding: clamp(2.5rem, 7vw, 6.5rem) 0 clamp(2rem, 6vw, 5rem); }
+  .serial { margin: 0 0 .75rem; color: #d32f40; font: 800 .68rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; }
+  header .serial { grid-column: 1 / -1; }
+  h1 { margin: 0; font-size: clamp(2.65rem, 7.8vw, 7.2rem); line-height: .82; letter-spacing: -.055em; }
+  h1 em { color: #d32f40; font-weight: 400; }
+  .proclamation { max-width: 26ch; margin: 0; font-size: clamp(1.05rem, 2vw, 1.45rem); font-style: italic; line-height: 1.32; }
+  .wall { position: relative; min-height: clamp(34rem, 66vw, 52rem); display: grid; place-content: center; justify-items: center; overflow: hidden; border-block: 8px solid #10175d; background: #e83b51; background-image: linear-gradient(90deg, #0000 49.5%, #1818461f 50%, #0000 50.5%), linear-gradient(#ffffff0d 50%, #0000 50%); background-size: 180px 100%, 100% 42px; }
+  .wall-number { position: absolute; inset: .6rem 1.2rem auto auto; color: #f4c83f; font-size: clamp(6rem, 18vw, 16rem); line-height: .8; opacity: .2; }
+  .window { position: relative; width: min(var(--window-width), 980px); height: clamp(17rem, 36vw, 29rem); overflow: hidden; border: clamp(.8rem, 2vw, 1.5rem) solid #181846; background: #77d4d8; box-shadow: 0 0 0 8px #f4c83f, 0 18px 0 #18184666; transition: width .2s ease; }
+  .sky { position: absolute; inset: 0 0 33%; background: linear-gradient(#9ce9e3 0 62%, #f7e3be 62%); }
+  .street { position: absolute; inset: 67% 0 0; border-top: 3px solid #181846; background: #f7e3be; background-image: repeating-linear-gradient(90deg, #18184622 0 2px, #0000 2px 90px); }
+  .sill { position: absolute; inset: auto -2% 0; height: 6%; background: #181846; }
+  .performer { --x: -28%; --coat-angle: 0deg; --wheel-spin: 0deg; --knee-drop: 0px; --knee-scale: 1; --foot-skew: 0deg; --chair-shift: 0px; --chair-angle: 0deg; --flag-skew: 0deg; position: absolute; z-index: 2; left: var(--x); bottom: 4%; width: clamp(8.5rem, 20vw, 15rem); height: clamp(10rem, 26vw, 20rem); padding: 0; border: 0; background: transparent; color: #181846; cursor: pointer; transform: translateX(-50%); filter: drop-shadow(7px 9px 0 #18184626); touch-action: manipulation; }
+  .performer[hidden] { display: none; }
+  .performer svg { width: 100%; height: 100%; overflow: visible; }
+  .performer:focus-visible { outline: 5px solid #fff; outline-offset: 7px; border-radius: .5rem; }
+  .performer .whole, .performer .gesture { transform-box: fill-box; transform-origin: center; }
+  .performer .gesture { transition: transform .08s linear; }
+  .coat, .cloud { fill: #f4c83f; stroke: #181846; stroke-width: 5; }
+  .lapel, .stilt, .shoe, .stilt-coat .gesture, .spokes, .ribbons, .ladder, .knees, .legs, .cloud-stripes, .feet, .chair, .back-lines, .pole, .flag-feet { fill: none; stroke: #181846; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .stilt-coat .gesture { transform: rotate(var(--coat-angle)); }
+  .wheel { fill: #ff6c58; stroke: #181846; stroke-width: 6; }
+  .ribbon-wheel .gesture { transform: rotate(var(--wheel-spin)); }
+  .ribbons { stroke: #35a66f; stroke-width: 8; }
+  .kneed-ladder .ladder { stroke: #1769aa; stroke-width: 9; }
+  .kneed-ladder .knees { stroke: #f07f2f; transform: translateY(var(--knee-drop)) scaleY(var(--knee-scale)); transform-origin: top; }
+  .bell { fill: #8962bd; stroke: #181846; stroke-width: 6; }
+  .rim { stroke: #181846; stroke-width: 7; }
+  .clapper { fill: #f4c83f; stroke: #181846; stroke-width: 5; }
+  .silent-bell .gesture { transform: rotate(var(--coat-angle)); }
+  .cloud-stripes { stroke: #e83b51; stroke-width: 8; }
+  .feet { stroke: #35a66f; transform: skewX(var(--foot-skew)); }
+  .backward-chair .gesture { transform: translateX(var(--chair-shift)) rotate(var(--chair-angle)); }
+  .chair { stroke: #25895d; stroke-width: 8; }
+  .seat { fill: #25895d; stroke: #181846; stroke-width: 5; }
+  .flag { fill: #d62f43; stroke: #181846; stroke-width: 6; transform: skewY(var(--flag-skew)); transform-origin: left; }
+  .gesture-line { z-index: 1; margin: 2rem 1rem .2rem; color: #fff8db; font-size: clamp(1.05rem, 2vw, 1.35rem); text-align: center; }
+  .gesture-line strong { color: #f4c83f; }
+  .instruction { z-index: 1; margin: 0 1rem; color: #fff8dbbf; font: 700 .68rem/1.4 ui-monospace, monospace; text-align: center; text-transform: uppercase; letter-spacing: .08em; }
+  .desk { padding: clamp(3rem, 7vw, 6rem) 0; }
+  .desk-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; align-items: end; margin-bottom: 2rem; }
+  .desk-heading .serial { grid-column: 1 / -1; }
+  h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 3.5rem); line-height: .95; }
+  .transport { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+  button { min-height: 44px; }
+  .transport button, .roster button { border: 2px solid #181846; border-radius: 0; background: #fff4cc; color: #181846; cursor: pointer; box-shadow: 3px 3px 0 #181846; font: 800 .72rem/1.15 ui-monospace, monospace; letter-spacing: .04em; }
+  .transport button { padding: .75rem 1rem; text-transform: uppercase; }
+  .transport button:hover, .roster button:hover { background: #fff; }
+  .transport button:active, .roster button:active { translate: 3px 3px; box-shadow: none; }
+  .transport button:focus-visible, .roster button:focus-visible, input:focus-visible { outline: 4px solid #d32f40; outline-offset: 3px; }
+  #hold, #still-next { background: #181846; color: #fff4cc; }
+  .sliders { display: grid; grid-template-columns: max-content minmax(12rem, 1fr); gap: .8rem 1rem; align-items: center; padding: 1.25rem; border: 2px solid #181846; background: #edb93b; }
+  .sliders label { display: flex; justify-content: space-between; gap: 1rem; min-width: 14rem; font: 800 .75rem/1.2 ui-monospace, monospace; text-transform: uppercase; }
+  output { color: #d32f40; }
+  input[type='range'] { width: 100%; accent-color: #d32f40; }
+  .roster { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 2px solid #181846; }
+  .roster li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: .7rem; align-items: center; padding: .7rem 0; border-bottom: 2px solid #181846; }
+  .place { color: #d32f40; font: 900 1.25rem/1 ui-monospace, monospace; }
+  .roster .name { min-width: 0; padding: .65rem .8rem; text-align: left; }
+  .order-buttons { display: flex; gap: .4rem; }
+  .order-buttons button { width: 2.8rem; padding: .55rem; font-size: 1.1rem; }
+  .status { min-height: 3rem; margin: 1.2rem 0 0; padding: 1rem; border: 2px solid #181846; color: #fff4cc; background: #181846; font: 700 .75rem/1.45 ui-monospace, monospace; }
+  .noscript { padding: 1rem; border: 2px solid #d32f40; }
+  footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 2.5rem; border-top: 2px solid #181846; font: 700 .75rem/1.4 ui-monospace, monospace; }
+  footer p { margin: 0; }
+  @media (max-width: 760px) {
+    nav { align-items: start; flex-direction: column; }
+    header { grid-template-columns: 1fr; }
+    .wall { min-height: 33rem; }
+    .window { width: min(var(--window-width), calc(100% - 1rem)); height: 17rem; }
+    .desk-heading { grid-template-columns: 1fr; }
+    .sliders { grid-template-columns: 1fr; }
+    .sliders label { min-width: 0; }
+  }
+  @media (max-width: 480px) {
+    nav, header, .desk, footer { width: min(100% - 1rem, 1180px); }
+    h1 { font-size: clamp(2.45rem, 14vw, 4.2rem); }
+    .roster li { grid-template-columns: 2.2rem minmax(0, 1fr); }
+    .order-buttons { grid-column: 2; }
+    footer { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .performer .gesture { transition: none; }
+  }
+</style>
