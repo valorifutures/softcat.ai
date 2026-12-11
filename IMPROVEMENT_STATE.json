@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-10T09:05:19Z",
+  "updated_at": "2026-12-11T08:23:36Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "f64af48aaad7d27a7034db9998f3bd57f2389b36",
-    "at": "2026-12-10T09:03:06Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/48510126908"
+    "sha": "45d9cea6b3889bb41e2387afeecc3447729fb0e8",
+    "at": "2026-12-11T08:23:36Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980359"
   },
   "maintenance_receipt": {
-    "date": "2026-12-10",
-    "problem": "The live Model Comparison status used a plural verb when a filter left exactly one priced model, displaying “1 have an estimate for this workload.”",
-    "change": "The status now uses “has” when exactly one visible model has a calculable estimate and retains “have” for every other count.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/354",
-    "reviewed_head": "ef4e9a41d6f968b26a985b9e7615f6417d71406a",
-    "merge_sha": "f64af48aaad7d27a7034db9998f3bd57f2389b36",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48509614130",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48510126908",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/48384305042",
-    "latest_data_commit": "436464ee21f3cb3a1470dbd237f3383ddbd0d644",
-    "validation": "All 283 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and the pinned recovery receipt verification passed. Every content, tools-data, price-history and Horizon validator, the 656-page production build and offline audit passed. The audit checked 34,475 internal links, 3,363 local assets or metadata references, 48,619 accessibility elements and relationships, 419 search entries, 184 content records and 227 retirement notices with zero errors.",
+    "date": "2026-12-11",
+    "problem": "The 10 December price run published a bounded Qwen3.6 35B A3B output-price change while holding its input quote, but the overall review-needed status suppressed the applied change from the append-only receipt history.",
+    "change": "Receipt derivation now records finite applied differences from verified and partially held checks while excluding fully held values. The exact 10 December output change was backfilled from the published snapshot and workflow receipt.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/356",
+    "reviewed_head": "214c902000033d7c132d3307853a14af0a42715c",
+    "merge_sha": "038e56f17f9e53fc289d7541781f70d4a5f97a7b",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48743464250",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980305",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980359",
+    "latest_data_commit": "45d9cea6b3889bb41e2387afeecc3447729fb0e8",
+    "validation": "All 284 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both research receipt reruns passed. Every content, tools-data, price-history and Horizon validator, the 656-page production build and offline audit passed. The audit checked 34,475 internal links, 3,363 local assets or metadata references, 48,619 accessibility elements and relationships, 419 search entries, 184 content records and 227 retirement notices with zero errors. One local mTLS test first hit a transient connection reset; the complete boundary suite and receipt rerun then passed without source or evidence changes.",
     "live_checks": [
-      "Pages run 48510126908 passed boundary, recovery, build and deploy for merge f64af48aaad7d27a7034db9998f3bd57f2389b36. The live footer reported a 10 December 2026 09:02 UTC build.",
-      "Filtering Model Comparison to GLM 5.1 showed one row and the corrected status “1 of 39 models shown. 1 has an estimate for this workload.” The saved rates were $0.9394 input and $2.9524 output per million tokens, and the selected workload estimate was $2.4156.",
-      "The page had one h1, one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport. Its comparison region retained horizontal scrolling and the narrow-screen instruction."
+      "Pages run 48743980305 passed boundary, recovery, build and deploy for merge 038e56f17f9e53fc289d7541781f70d4a5f97a7b.",
+      "Pipeline showed the recovered 10 December Qwen3.6 35B A3B receipt: output $0.875 to $0.90 was applied, while the input quote $0.05 to $0.12 remained held for review.",
+      "The sole price owner then passed run 48743980359, published one GLM 5.1 change, appended its receipt and deployed commit 45d9cea6b3889bb41e2387afeecc3447729fb0e8. The live footer and snapshot reported 11 December 2026 08:21 UTC."
     ],
-    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest scheduled price owner run passed: 475 catalogue items checked, 39 tracked models, 25 verified, ten not listed, four held for review and two bounded changes published. No manual duplicate refresh or retired generator ran.",
-    "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, price value or workflow schedule changed. Physical touch and a narrow live viewport were unavailable."
+    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The workflow-file push let the sole price owner run normally: 473 catalogue entries, 39 tracked models, 25 verified, ten not listed, four held for review and one bounded change published. No manual duplicate refresh or retired generator ran.",
+    "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, current price value or workflow schedule was changed by the maintenance batch. The price owner independently published its checked data. Physical touch and a narrow live viewport were unavailable."
   },
   "horizon_review_receipt": {
     "date": "2026-12-07",
@@ -164,7 +164,7 @@
     "Do not fabricate current research or change review dates without reassessing evidence.",
     "The September review retains seven legacy active forecasts with explicit tests and withdraws eight. Their original April claims are preserved separately from our five new predictions."
   ],
-  "session": "The link-and-button accessible-name gate was reviewed, merged and verified on Pages. Current published pages pass the expanded offline audit.",
+  "session": "The partial price-publication receipt repair passed review, merged and was verified live. The sole price owner then appended and deployed its next checked receipt.",
   "verification_limits": [
     "Local browser preview is blocked. Feral was visually and behaviourally checked after successful deployment. Mobile viewport and touch-device coverage remain unverified.",
     "The live Feral download button produced no site error, but the browser tool did not confirm a download event. The independent emitted-client harness verifies exact frozen export bytes.",
@@ -1403,5 +1403,25 @@
     ],
     "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest scheduled price owner run passed: 475 catalogue items checked, 39 tracked models, 25 verified, ten not listed, four held for review and two bounded changes published. No manual duplicate refresh or retired generator ran.",
     "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, price value or workflow schedule changed. Physical touch and a narrow live viewport were unavailable."
+  },
+  "maintenance_2026_12_11": {
+    "date": "2026-12-11",
+    "problem": "The 10 December price run published a bounded Qwen3.6 35B A3B output-price change while holding its input quote, but the overall review-needed status suppressed the applied change from the append-only receipt history.",
+    "change": "Receipt derivation now records finite applied differences from verified and partially held checks while excluding fully held values. The exact 10 December output change was backfilled from the published snapshot and workflow receipt.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/356",
+    "reviewed_head": "214c902000033d7c132d3307853a14af0a42715c",
+    "merge_sha": "038e56f17f9e53fc289d7541781f70d4a5f97a7b",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48743464250",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980305",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980359",
+    "latest_data_commit": "45d9cea6b3889bb41e2387afeecc3447729fb0e8",
+    "validation": "All 284 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both research receipt reruns passed. Every content, tools-data, price-history and Horizon validator, the 656-page production build and offline audit passed. The audit checked 34,475 internal links, 3,363 local assets or metadata references, 48,619 accessibility elements and relationships, 419 search entries, 184 content records and 227 retirement notices with zero errors. One local mTLS test first hit a transient connection reset; the complete boundary suite and receipt rerun then passed without source or evidence changes.",
+    "live_checks": [
+      "Pages run 48743980305 passed boundary, recovery, build and deploy for merge 038e56f17f9e53fc289d7541781f70d4a5f97a7b.",
+      "Pipeline showed the recovered 10 December Qwen3.6 35B A3B receipt: output $0.875 to $0.90 was applied, while the input quote $0.05 to $0.12 remained held for review.",
+      "The sole price owner then passed run 48743980359, published one GLM 5.1 change, appended its receipt and deployed commit 45d9cea6b3889bb41e2387afeecc3447729fb0e8. The live footer and snapshot reported 11 December 2026 08:21 UTC."
+    ],
+    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The workflow-file push let the sole price owner run normally: 473 catalogue entries, 39 tracked models, 25 verified, ten not listed, four held for review and one bounded change published. No manual duplicate refresh or retired generator ran.",
+    "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, current price value or workflow schedule was changed by the maintenance batch. The price owner independently published its checked data. Physical touch and a narrow live viewport were unavailable."
   }
 }
