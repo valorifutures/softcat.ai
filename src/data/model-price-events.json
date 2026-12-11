@@ -958,5 +958,50 @@
       "inputPrice": 1.4,
       "outputPrice": 4.4
     }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-35b-a3b",
+    "checkedAt": "2026-12-11T22:17:57.175Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/48887587423",
+    "previous": {
+      "inputPrice": 0.05,
+      "outputPrice": 0.9
+    },
+    "applied": {
+      "inputPrice": 0.05,
+      "outputPrice": 0.848
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "moonshotai/kimi-k2.6",
+    "checkedAt": "2026-12-11T22:17:57.175Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/48887587423",
+    "previous": {
+      "inputPrice": 0.95,
+      "outputPrice": 4
+    },
+    "applied": {
+      "inputPrice": 0.65,
+      "outputPrice": 3.41
+    }
+  },
+  {
+    "type": "changed",
+    "modelId": "z-ai/glm-5.1",
+    "checkedAt": "2026-12-11T22:17:57.175Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/48887587423",
+    "previous": {
+      "inputPrice": 1.4,
+      "outputPrice": 4.4
+    },
+    "applied": {
+      "inputPrice": 0.9394,
+      "outputPrice": 2.9524
+    }
   }
 ]
