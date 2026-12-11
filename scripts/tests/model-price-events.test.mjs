@@ -20,16 +20,18 @@ test('validates a chronological price-event history against the model catalogue'
   assert.ok(validatePriceEvents([changed, changed], { now: Date.parse('2026-02-01') }).some(error => error.includes('duplicate')));
 });
 
-test('derives only verified applied changes and first complete prices', () => {
+test('derives verified and bounded partial changes while excluding held values', () => {
   const events = priceEventsFromChecks([
     { id: 'maker/changed', status: 'verified', previous: { inputPrice: 1, outputPrice: 2 }, applied: { inputPrice: 1, outputPrice: 3 } },
     { id: 'maker/new', status: 'verified', previous: { inputPrice: null, outputPrice: null }, applied: { inputPrice: 0.4, outputPrice: 1.2 } },
     { id: 'maker/same', status: 'verified', previous: { inputPrice: 1, outputPrice: 2 }, applied: { inputPrice: 1, outputPrice: 2 } },
+    { id: 'maker/partial', status: 'review-needed', previous: { inputPrice: 1, outputPrice: 2 }, applied: { inputPrice: 1, outputPrice: 2.1 } },
     { id: 'maker/held', status: 'review-needed', previous: { inputPrice: 1, outputPrice: 2 }, applied: { inputPrice: 1, outputPrice: 2 } },
   ], '2026-01-03T00:00:00Z', workflow);
   assert.deepEqual(events.map(event => [event.modelId, event.type]), [
-    ['maker/changed', 'changed'], ['maker/new', 'newly-available'],
+    ['maker/changed', 'changed'], ['maker/new', 'newly-available'], ['maker/partial', 'changed'],
   ]);
+  assert.deepEqual(events.at(-1).applied, { inputPrice: 1, outputPrice: 2.1 });
 });
 
 test('appends new receipts while preserving history and making retries idempotent', () => {

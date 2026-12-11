@@ -56,7 +56,8 @@ export function priceEventHistoryErrors(baseEvents, candidateEvents) {
 export function priceEventsFromChecks(checks, checkedAt, workflowUrl) {
   if (!Array.isArray(checks)) return [];
   const events = checks.flatMap(check => {
-    if (check?.status !== 'verified' || typeof check.id !== 'string' || !check.id.trim() || !finitePrices(check.applied)) return [];
+    const canPublish = check?.status === 'verified' || check?.status === 'review-needed';
+    if (!canPublish || typeof check.id !== 'string' || !check.id.trim() || !finitePrices(check.applied)) return [];
     const type = nullPrices(check.previous) ? 'newly-available'
       : finitePrices(check.previous) && PRICE_FIELDS.some(field => check.previous[field] !== check.applied[field]) ? 'changed' : null;
     if (!type) return [];
