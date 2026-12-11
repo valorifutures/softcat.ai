@@ -168,5 +168,15 @@
     "concept_by": "feral-director",
     "type": "interactive atlas",
     "born": "2026-12-08"
+  },
+  {
+    "slug": "a-parade-for-an-empty-window",
+    "title": "A PARADE FOR AN EMPTY WINDOW",
+    "blurb": "Seven unnecessary gestures cross one movable opening between two empty rooms.",
+    "route": "/feral/a-parade-for-an-empty-window",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "procession instrument",
+    "born": "2026-12-11"
   }
 ]
