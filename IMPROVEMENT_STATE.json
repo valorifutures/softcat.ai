@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-11T08:23:36Z",
+  "updated_at": "2026-12-12T09:04:29Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "45d9cea6b3889bb41e2387afeecc3447729fb0e8",
-    "at": "2026-12-11T08:23:36Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980359"
+    "sha": "fc63c2a59fd4b7d41ebdf4c0fbd8c222410c083f",
+    "at": "2026-12-12T09:04:29Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/48955219369"
   },
   "maintenance_receipt": {
-    "date": "2026-12-11",
-    "problem": "The 10 December price run published a bounded Qwen3.6 35B A3B output-price change while holding its input quote, but the overall review-needed status suppressed the applied change from the append-only receipt history.",
-    "change": "Receipt derivation now records finite applied differences from verified and partially held checks while excluding fully held values. The exact 10 December output change was backfilled from the published snapshot and workflow receipt.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/356",
-    "reviewed_head": "214c902000033d7c132d3307853a14af0a42715c",
-    "merge_sha": "038e56f17f9e53fc289d7541781f70d4a5f97a7b",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48743464250",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980305",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/48743980359",
-    "latest_data_commit": "45d9cea6b3889bb41e2387afeecc3447729fb0e8",
-    "validation": "All 284 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both research receipt reruns passed. Every content, tools-data, price-history and Horizon validator, the 656-page production build and offline audit passed. The audit checked 34,475 internal links, 3,363 local assets or metadata references, 48,619 accessibility elements and relationships, 419 search entries, 184 content records and 227 retirement notices with zero errors. One local mTLS test first hit a transient connection reset; the complete boundary suite and receipt rerun then passed without source or evidence changes.",
+    "date": "2026-12-12",
+    "problem": "Seven supporting forecasts on the Horizon evidence record had reached 91 days since their 12 September reassessment, but the public page still presented their confidence labels without the validator's review-due warning.",
+    "change": "The public record now derives freshness from the same 90-day warning and 180-day failure boundaries as validation, shows one prominent due notice and marks each overdue supporting forecast. No forecast claim, confidence, target, source or review date changed.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/359",
+    "reviewed_head": "7f5d2909b3933e4e0e72c093835c10441593ca99",
+    "merge_sha": "fc63c2a59fd4b7d41ebdf4c0fbd8c222410c083f",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48954883646",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48955219369",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/48887587423",
+    "latest_data_commit": "89b4499c3007254c227c5e1f967aa75737da9491",
+    "validation": "All 287 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests and 46 isolated recovery tests passed, with both research receipt reruns. Every content, tools-data, price-history and Horizon validator, the 657-page production build and offline audit passed. The audit checked 34,482 internal links, 3,366 local assets or metadata references, 48,672 accessibility elements and relationships, 420 search entries, 184 content records and 227 retirement notices with zero errors. The Horizon validator correctly retained seven 91-day review warnings and zero errors.",
     "live_checks": [
-      "Pages run 48743980305 passed boundary, recovery, build and deploy for merge 038e56f17f9e53fc289d7541781f70d4a5f97a7b.",
-      "Pipeline showed the recovered 10 December Qwen3.6 35B A3B receipt: output $0.875 to $0.90 was applied, while the input quote $0.05 to $0.12 remained held for review.",
-      "The sole price owner then passed run 48743980359, published one GLM 5.1 change, appended its receipt and deployed commit 45d9cea6b3889bb41e2387afeecc3447729fb0e8. The live footer and snapshot reported 11 December 2026 08:21 UTC."
+      "Pages run 48955219369 passed boundary, recovery, build and deploy for merge fc63c2a59fd4b7d41ebdf4c0fbd8c222410c083f.",
+      "The live Horizon evidence record showed one prominent notice that all seven supporting forecasts were last assessed on 12 September 2026, and every supporting forecast card carried review-due status.",
+      "The live record and the separate five-prediction Horizon page each had one h1, one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport. The live build reported 12 December 2026 09:01 UTC. Browser console output contained no page-origin error; one Chrome extension metadata error was unrelated to the site."
     ],
-    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The workflow-file push let the sole price owner run normally: 473 catalogue entries, 39 tracked models, 25 verified, ten not listed, four held for review and one bounded change published. No manual duplicate refresh or retired generator ran.",
-    "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, current price value or workflow schedule was changed by the maintenance batch. The price owner independently published its checked data. Physical touch and a narrow live viewport were unavailable."
+    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest sole-owner price run checked 466 catalogue records and 39 tracked models, verified 24, retained 11 as not listed, held four for review and completed a partial publication. No manual duplicate refresh, Feral creation or retired generator ran.",
+    "scope": "No current Horizon prediction, supporting forecast claim, confidence label, target, evidence source, review date, Feral creative file, content record, archive, current price value or workflow schedule changed. Physical touch and a narrow live viewport remain unavailable."
   },
   "horizon_review_receipt": {
     "date": "2026-12-07",
@@ -150,6 +150,7 @@
     "PR #301 merged and deployed. The offline publication gate now checks accessible names for links and buttons; 44,145 accessibility elements passed and seven live route families remained healthy."
   ],
   "next": [
+    "Reassess the seven supporting Horizon forecasts against their explicit tests before the 11 March 2027 180-day failure boundary. Retain their 12 September dates and confidence labels until that evidence review actually occurs.",
     "Run a narrow-viewport and physical-touch pass when that capability is available, covering mobile navigation, overlay search, responsive layouts, DNS provider CORS, clipboard and downloads.",
     "Review the nine model IDs missing from the price catalogue against current provider and retirement evidence. Preserve the incomplete-catalogue guard and keep the GitHub price workflow as the sole price publisher.",
     "Open /lab/outage-check/ in an actual visitor browser. Test Cloudflare and Google DNS CORS, example.com and a nonexistent name, network blocking, keyboard, narrow screens and real copy/download behaviour. Report missing verification rather than calling a DNS result site uptime.",
@@ -1423,5 +1424,25 @@
     ],
     "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The workflow-file push let the sole price owner run normally: 473 catalogue entries, 39 tracked models, 25 verified, ten not listed, four held for review and one bounded change published. No manual duplicate refresh or retired generator ran.",
     "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, current price value or workflow schedule was changed by the maintenance batch. The price owner independently published its checked data. Physical touch and a narrow live viewport were unavailable."
+  },
+  "maintenance_2026_12_12": {
+    "date": "2026-12-12",
+    "problem": "Seven supporting forecasts on the Horizon evidence record had reached 91 days since their 12 September reassessment, but the public page still presented their confidence labels without the validator's review-due warning.",
+    "change": "The public record now derives freshness from the same 90-day warning and 180-day failure boundaries as validation, shows one prominent due notice and marks each overdue supporting forecast. No forecast claim, confidence, target, source or review date changed.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/359",
+    "reviewed_head": "7f5d2909b3933e4e0e72c093835c10441593ca99",
+    "merge_sha": "fc63c2a59fd4b7d41ebdf4c0fbd8c222410c083f",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/48954883646",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/48955219369",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/48887587423",
+    "latest_data_commit": "89b4499c3007254c227c5e1f967aa75737da9491",
+    "validation": "All 287 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests and 46 isolated recovery tests passed, with both research receipt reruns. Every content, tools-data, price-history and Horizon validator, the 657-page production build and offline audit passed. The audit checked 34,482 internal links, 3,366 local assets or metadata references, 48,672 accessibility elements and relationships, 420 search entries, 184 content records and 227 retirement notices with zero errors. The Horizon validator correctly retained seven 91-day review warnings and zero errors.",
+    "live_checks": [
+      "Pages run 48955219369 passed boundary, recovery, build and deploy for merge fc63c2a59fd4b7d41ebdf4c0fbd8c222410c083f.",
+      "The live Horizon evidence record showed one prominent notice that all seven supporting forecasts were last assessed on 12 September 2026, and every supporting forecast card carried review-due status.",
+      "The live record and the separate five-prediction Horizon page each had one h1, one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport. The live build reported 12 December 2026 09:01 UTC. Browser console output contained no page-origin error; one Chrome extension metadata error was unrelated to the site."
+    ],
+    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest sole-owner price run checked 466 catalogue records and 39 tracked models, verified 24, retained 11 as not listed, held four for review and completed a partial publication. No manual duplicate refresh, Feral creation or retired generator ran.",
+    "scope": "No current Horizon prediction, supporting forecast claim, confidence label, target, evidence source, review date, Feral creative file, content record, archive, current price value or workflow schedule changed. Physical touch and a narrow live viewport remain unavailable."
   }
 }
