@@ -3195,3 +3195,48 @@ one h1 and one main landmark in the available desktop browser.
 remains manual-only. No Horizon prediction or review date, Feral creative file,
 content record, archive, retired generator or workflow schedule changed.
 Physical touch and a narrow live viewport were unavailable.
+
+
+## 12 December 2026: expose overdue supporting forecasts
+
+Seven supporting forecasts on the Horizon evidence record had reached 91 days
+since their 12 September reassessment. The validator warned about that age, but
+the public page still showed the confidence labels without the same warning.
+
+The record now uses one shared freshness rule for public display and validation:
+a warning after 90 days and a build failure after 180 days. It shows one
+prominent review-due notice, links explicitly to the separate five current
+predictions and marks each of the seven supporting forecast cards. No claim,
+confidence label, target, evidence source or review date changed.
+
+[PR 359](https://github.com/valorifutures/softcat.ai/pull/359) reviewed exact
+head `7f5d2909b3933e4e0e72c093835c10441593ca99`.
+[Hosted run 48954883646](https://github.com/valorifutures/softcat.ai/actions/runs/48954883646)
+passed boundary, recovery and build. Main was re-read unchanged before the
+reviewed head squash-merged as
+`fc63c2a59fd4b7d41ebdf4c0fbd8c222410c083f`.
+[Pages run 48955219369](https://github.com/valorifutures/softcat.ai/actions/runs/48955219369)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 287 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both
+research receipt reruns. Every content, tools-data, price-history and Horizon
+validator, the 657-page production build and offline audit passed. The audit
+checked 34,482 internal links, 3,366 local assets or metadata references, 48,672
+accessibility elements and relationships, 420 search entries, 184 content
+records and 227 retirement notices with zero errors. Horizon validation retained
+seven intentional 91-day review warnings and zero errors.
+
+The live evidence record showed one prominent notice that all seven supporting
+forecasts were last assessed on 12 September 2026, and every supporting
+forecast card carried review-due status. The record and separate five-prediction
+page each had one h1, one main landmark, no broken images and no document-width
+overflow at the available 1,348-pixel viewport. The live build reported 12
+December 2026 09:01 UTC. No site-origin console error appeared.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml`
+remains manual-only. The latest sole-owner
+[price run 48887587423](https://github.com/valorifutures/softcat.ai/actions/runs/48887587423)
+completed its bounded partial publication; no duplicate refresh was launched.
+No Feral cycle or retired generator ran. Physical touch and a narrow live
+viewport remain unavailable.
