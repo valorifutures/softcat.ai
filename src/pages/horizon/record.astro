@@ -6,6 +6,7 @@ import shiftsData from '../../data/horizon/shifts.json';
 import radarIndex from '../../data/radar/index.json';
 import { RADAR_VISIBLE_DAYS } from '../../utils/radar';
 import { resolveEvidence } from '../../lib/horizon-evidence';
+import { reviewFreshness } from '../../lib/horizon-review-freshness.mjs';
 
 // Load all five horizon lane collections.
 const pastEntries = await getCollection('horizonPast');
@@ -14,6 +15,11 @@ const nextEntries = await getCollection('horizonNext');
 const retiredEntries = await getCollection('horizonRetired');
 const archivedEntries = await getCollection('horizonNowArchive');
 const reviewDates = nextEntries.map((entry) => entry.data.confidence_last_reviewed).sort();
+const nextReviewStates = new Map(nextEntries.map(entry => [
+  entry.data.id,
+  reviewFreshness(entry.data.confidence_last_reviewed),
+]));
+const dueNextReviews = nextEntries.filter(entry => nextReviewStates.get(entry.data.id)?.state !== 'current');
 const debateEntries = await getCollection('horizonDebates');
 const scenarioEntries = await getCollection('horizonScenarios');
 
@@ -212,7 +218,7 @@ function stanceAccent(stance: 'optimistic' | 'pragmatic' | 'sceptical'): 'green'
     </header>
 
     <aside class="mb-8 rounded-lg border border-neon-amber/30 bg-neon-amber/5 p-5 text-sm text-text-muted leading-relaxed">
-      <p><strong class="text-text-primary">Read this as a dated map.</strong> The latest Now observation is dated {sortedNow[0]?.data.date ?? 'unknown'}. Active forecasts were reassessed from {reviewDates[0] ?? 'unknown'} to {reviewDates.at(-1) ?? 'unknown'}. These labels describe our judgement, not measured probabilities.</p>
+      <p><strong class="text-text-primary">Read this as a dated map.</strong> The latest Now observation is dated {sortedNow[0]?.data.date ?? 'unknown'}. Supporting forecasts were last reassessed from {reviewDates[0] ?? 'unknown'} to {reviewDates.at(-1) ?? 'unknown'}. These labels describe our judgement, not measured probabilities.</p>
       <p class="mt-2">We withdrew eight untestable forecasts and moved earlier bot summaries out of the current lane. <a href="/horizon/review" class="text-neon-cyan underline">Read the original claims and review</a>. A new page build does not renew a forecast.</p>
     </aside>
 
@@ -268,6 +274,13 @@ function stanceAccent(stance: 'optimistic' | 'pragmatic' | 'sceptical'): 'green'
         >
       </div>
     </div>
+
+    {dueNextReviews.length > 0 && (
+      <aside class="mb-6 rounded-lg border border-neon-amber/40 bg-neon-amber/5 p-5 text-sm text-text-muted leading-relaxed" aria-label="Supporting forecast review status">
+        <p><strong class="text-neon-amber">Review due.</strong> {dueNextReviews.length === 1 ? 'This supporting forecast was' : `These ${dueNextReviews.length} supporting forecasts were`} last assessed on {formatDate(reviewDates[0])}. Their confidence labels are dated judgements, so do not read them as current evidence reviews.</p>
+        <p class="mt-2"><a href="/horizon" class="text-neon-cyan underline">Our five current predictions</a> use a separate, append-only review record.</p>
+      </aside>
+    )}
 
     <p class="font-mono text-xs text-text-muted/60 text-center">
       {sortedPast.length} past turning points · {sortedNow.length} now signals · {nextEntries.length} next forecasts · <a href="/horizon/review" class="underline">review record ↗</a>
@@ -468,6 +481,8 @@ function stanceAccent(stance: 'optimistic' | 'pragmatic' | 'sceptical'): 'green'
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {sortedNext.map((entry, i) => {
           const accent = confidenceAccent(entry.data.confidence);
+          const reviewState = nextReviewStates.get(entry.data.id);
+          const reviewDue = reviewState?.state !== 'current';
           return (
             <article
               data-horizon-card
@@ -487,7 +502,7 @@ function stanceAccent(stance: 'optimistic' | 'pragmatic' | 'sceptical'): 'green'
                   class="shrink-0 inline-flex items-center gap-1.5 font-mono text-[10px] px-2 py-1 rounded uppercase tracking-wider bg-surface-light text-text-muted"
                 >
                   <span class={`tag-dot tag-dot-${accent}`} aria-hidden="true"></span>
-                  {entry.data.confidence}
+                  {entry.data.confidence}{reviewDue ? ' · review due' : ''}
                 </span>
               </div>
 
@@ -518,7 +533,7 @@ function stanceAccent(stance: 'optimistic' | 'pragmatic' | 'sceptical'): 'green'
               </details>
               <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-text-muted pt-3 border-t border-surface-light/50">
                 <span class="uppercase tracking-wider">forecast, unresolved</span>
-                <span>reviewed <time datetime={entry.data.confidence_last_reviewed}>{formatDate(entry.data.confidence_last_reviewed)}</time></span>
+                <span>last assessed <time datetime={entry.data.confidence_last_reviewed}>{formatDate(entry.data.confidence_last_reviewed)}</time>{reviewDue ? ' · review due' : ''}</span>
               </div>
             </article>
           );

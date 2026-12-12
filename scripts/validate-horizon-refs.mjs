@@ -24,6 +24,11 @@ import { retiredThoughtReferenceError } from '../src/lib/editorial-retirements.m
 import { FUTURES, STANCES } from '../src/lib/horizon-explorer.mjs';
 import { validateClockPayload } from '../src/lib/horizon-clocks.mjs';
 import { validatePredictionPayload, validReviewReading } from '../src/lib/horizon-predictions.mjs';
+import {
+  REVIEW_FAIL_DAYS,
+  REVIEW_WARN_DAYS,
+  reviewFreshness,
+} from '../src/lib/horizon-review-freshness.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -32,11 +37,9 @@ const RADAR_DIR = join(ROOT, 'src/data/radar');
 const THOUGHTS_DIR = join(ROOT, 'src/content/thoughts');
 const NEWS_DIR = join(ROOT, 'src/content/news-and-updates');
 
-const WARN_DAYS = 90;
 // TODOS #1: stale forecasts on a forecasting page are a credibility hit. v1
 // shipped warn-only at 90d while editorial cadence calibrated; this escalates
 // to a build failure at 180d. A fresh date requires an actual evidence review.
-const FAIL_DAYS = 180;
 
 const errors = [];
 const warnings = [];
@@ -319,17 +322,17 @@ for (const entry of next) {
   if (!entry.target_date || !entry.review_note || !entry.resolution_criteria || !entry.evidence?.some(ev => ev.type === 'external' || ev.type === 'paper')) {
     errors.push(`next.json: "${entry.id}" needs a target date, review note, resolution criteria and a direct source`);
   }
-  const d = new Date(reviewed + 'T00:00:00Z');
-  const ageDays = Math.floor((today - d) / 86_400_000);
-  if (!Number.isFinite(ageDays) || ageDays < 0 || d.toISOString().slice(0, 10) !== reviewed) {
+  const freshness = reviewFreshness(reviewed, today);
+  const ageDays = freshness.ageDays;
+  if (freshness.state === 'invalid') {
     errors.push(`next.json: "${entry.id}" has an invalid or future review date`);
-  } else if (ageDays > FAIL_DAYS) {
+  } else if (freshness.state === 'expired') {
     errors.push(
-      `next.json: "${entry.id}" confidence_last_reviewed is ${ageDays} days old (> ${FAIL_DAYS}d fail threshold) — reassess the evidence or withdraw the forecast`,
+      `next.json: "${entry.id}" confidence_last_reviewed is ${ageDays} days old (> ${REVIEW_FAIL_DAYS}d fail threshold) — reassess the evidence or withdraw the forecast`,
     );
-  } else if (ageDays > WARN_DAYS) {
+  } else if (freshness.state === 'due') {
     warnings.push(
-      `next.json: "${entry.id}" confidence_last_reviewed is ${ageDays} days old (> ${WARN_DAYS}d warn threshold)`,
+      `next.json: "${entry.id}" confidence_last_reviewed is ${ageDays} days old (> ${REVIEW_WARN_DAYS}d warn threshold)`,
     );
   }
 }
