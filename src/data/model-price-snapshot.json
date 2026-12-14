@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-13T20:14:39.857Z",
+  "checkedAt": "2026-12-14T23:12:31.542Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "dbc2808d5f205311d25c9c61a52ed6757ec9c677a62e9fdc2b1ee941c41a3780",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/49158279611",
+  "sourceSha256": "3f54b451fdcbecb29222b695c835d9269b581a7a64e4f20873bca6e9c0e07b1d",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/49416854977",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 466,
+  "catalogueModels": 469,
   "previousCatalogueModels": 466,
   "catalogueFloor": 373,
   "trackedModels": 39,
@@ -17,7 +17,7 @@
   "notListed": 11,
   "reviewNeeded": 4,
   "unverified": 0,
-  "priceChanges": 0,
+  "priceChanges": 3,
   "checks": [
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -44,12 +44,12 @@
         "outputPrice": 2.43
       },
       "quoted": {
-        "inputPrice": 0.249,
-        "outputPrice": 2.43
+        "inputPrice": 0.32,
+        "outputPrice": 3.2
       },
       "applied": {
-        "inputPrice": 0.249,
-        "outputPrice": 2.43
+        "inputPrice": 0.32,
+        "outputPrice": 3.2
       },
       "issues": []
     },
@@ -61,19 +61,19 @@
         "outputPrice": 0.878
       },
       "quoted": {
-        "inputPrice": 0.117,
-        "outputPrice": 0.878
+        "inputPrice": 0.12,
+        "outputPrice": 0.9
       },
       "applied": {
         "inputPrice": 0.05,
-        "outputPrice": 0.878
+        "outputPrice": 0.9
       },
       "issues": [
         {
           "field": "inputPrice",
           "reason": "delta-over-50-percent",
           "previous": 0.05,
-          "quoted": 0.117
+          "quoted": 0.12
         }
       ]
     },
@@ -672,12 +672,12 @@
         "outputPrice": 2.9524
       },
       "quoted": {
-        "inputPrice": 0.9394,
-        "outputPrice": 2.9524
+        "inputPrice": 1.4,
+        "outputPrice": 4.4
       },
       "applied": {
-        "inputPrice": 0.9394,
-        "outputPrice": 2.9524
+        "inputPrice": 1.4,
+        "outputPrice": 4.4
       },
       "issues": []
     },
