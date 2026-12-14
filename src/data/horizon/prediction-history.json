@@ -2535,5 +2535,217 @@
         }
       }
     ]
+  },
+  {
+    "id": "predictions-2026-12-14",
+    "date": "2026-12-14",
+    "reason": "Two independent reviewers reassessed all five forecasts against current primary sources. One made the strongest sourced case for movement, including a specific one-year education acceleration, and the other challenged every case against the published resolution test. New evidence strengthens the earlier-direction case for all five, most materially for education and production agents, but no source supplies every declared duration, independence, cohort or denominator requirement needed to calibrate a date change. Every target, milestone and criterion stays unchanged, with zero days added or removed, and all fifteen earlier entries remain preserved.",
+    "records": [
+      {
+        "earlier": "Independent teams reproduce skilled-human performance across newly created domains without task-specific tuning or undisclosed human help.",
+        "evidence": [
+          {
+            "title": "OpenAI: GPT-6.3 Astra capability report",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+            "date_label": "11 December 2026, assessed 14 December",
+            "finding": "OpenAI reports one model scoring 71.7% on a professional-work index, 67.3% on Terminal-Bench 4.1, 78.9% on a science-research benchmark and 89.6% on code migration. The result strengthens the case that breadth and long-horizon execution are improving together.",
+            "limit": "These are provider-reported benchmark results, not two independent preregistered evaluations of one frozen system. They do not cover our ten declared domains with 100 post-freeze tasks each or skilled-adult medians under matched conditions."
+          },
+          {
+            "title": "METR: fourth-quarter capability update",
+            "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+            "date_label": "20 November 2026, reassessed 14 December",
+            "finding": "METR reports that current frontier models often match or outperform skilled humans on its coding and optimisation tasks, and estimates a roughly 3.6-month doubling time for task horizons on its combined suite.",
+            "limit": "The task distribution is specialised and strongest where feedback is clear. METR also finds weaker judgement where feedback is slow and says its broader capability trend shows no obvious acceleration. It is not our two-team, ten-domain evaluation."
+          }
+        ],
+        "id": "scenario-agi",
+        "later": "Public benchmark gains fail to transfer to fresh tasks, or broad competence continues to depend on specialist retraining and extensive human correction.",
+        "milestone": "A general-purpose AI will independently demonstrate skilled-human performance across a broad set of unfamiliar cognitive tasks.",
+        "rationale": "We retain end-2031. GPT-6.3 Astra broadens the positive capability signal and METR measures rapid progress on verifiable long-horizon work. Both sources also expose the calibration problem: provider benchmarks and specialised coding or optimisation tasks do not establish broad skilled-human performance under our frozen-system test. The evidence supports an earlier-direction argument but no principled number of days.",
+        "resolution": [
+          "Two evaluation teams independent of the model provider test the same frozen general-purpose system on independently created tasks. Each preregisters task-construction rules, scoring and human recruitment before testing, then publishes its protocol, human comparison, tools, time budgets and results.",
+          "Each evaluation covers language, mathematics, coding, factual synthesis, scientific reasoning, visual-spatial reasoning, planning, social reasoning, learning new rules and switching between tasks. Each domain contains at least 100 tasks created after the system was frozen. No task-specific retraining is allowed.",
+          "The system reaches or exceeds the median of relevant skilled adult participants in every domain under the same stated time allowance. This is our operational AGI threshold, not a claim that every definition of AGI has been satisfied."
+        ],
+        "target_date": "2031-12-31",
+        "title": "General intelligence",
+        "uncertainty": "Very uncertain timing. A generalisation breakthrough could bring this forward sharply, while persistent failures on unfamiliar tasks could put it beyond 2031. Our test is a declared working definition, not an industry standard.",
+        "decision": {
+          "case_for_change": "Move earlier: GPT-6.3 Astra reports frontier results across professional work, agentic coding, science and code migration, while METR finds current models often match skilled humans on its coding and optimisation tasks and estimates task horizons doubling about every 3.6 months.",
+          "challenge": "The sources cover selected provider benchmarks and specialised, feedback-rich tasks. They do not provide two independent preregistered evaluations of one frozen system across ten domains, 1,000 post-freeze tasks and matched skilled-adult medians. METR also reports weaker judgement when feedback is slow.",
+          "judgement": "The breadth, independence and calibration challenge carries. Retain 31 December 2031 with zero days moved and no milestone change.",
+          "reconsider": "Reconsider earlier when one independent preregistered evaluation approaches the full frozen-system threshold across all ten domains with skilled-adult baselines and a second independent replication underway. Reconsider later if successive systems remain below those baselines in several domains under stable protocols.",
+          "source_urls": [
+            "https://openai.com/index/introducing-gpt-6-3-astra/",
+            "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+          ]
+        }
+      },
+      {
+        "earlier": "Customer-confirmed 90-day results show high autonomous completion across multiple systems and sectors, including failures and recovery costs.",
+        "evidence": [
+          {
+            "title": "AWS: Coupa production-agent deployment",
+            "url": "https://aws.amazon.com/solutions/case-studies/coupa-bedrock/",
+            "date_label": "Current customer report, assessed 14 December 2026",
+            "finding": "Coupa reports 234 agents across more than 150 active production workflows, processing over 15,600 automated tasks each week. Its support workflow resolves about 75% of queries autonomously and agents act across pull requests, tickets and databases.",
+            "limit": "This is one organisation. The 75% figure is below our 80% rule, and the aggregate task count does not disclose two fixed 90-day, 1,000-case cohorts, eligibility, acceptance tests, failures or escalations for each workflow."
+          },
+          {
+            "title": "Google Cloud: Gemini agent production customers",
+            "url": "https://cloud.google.com/blog/topics/partners/introducing-partner-plugins",
+            "date_label": "9 December 2026, assessed 14 December",
+            "finding": "Google names AirAsia Next, BBVA, Capgemini, Deloitte and Pyl.Tech as production users of multi-step Gemini agent workflows across existing tools with human oversight. It also announces more than 20 partner plugins and 300 connectors.",
+            "limit": "The report names five organisations but publishes no pair of qualifying workflows per organisation, fixed eligibility, 90-day duration, consecutive case count, no-human-step completion rate, failures or escalation denominator."
+          }
+        ],
+        "id": "scenario-agentic-work",
+        "later": "Manual rescue, fragile integrations or operating costs prevent teams expanding beyond isolated queues.",
+        "milestone": "AI agents will run repeatable business workflows across at least ten organisations, with people managing exceptions.",
+        "rationale": "We retain end-2028. Coupa materially strengthens the production case with a large operating deployment, and Google adds five named cross-system users. The published quantities still do not match our unit of evidence. One aggregate deployment and five undenominated customer examples cannot establish ten organisations with two fixed, failure-inclusive cohorts each, and Coupa's reported autonomous support rate is below our threshold.",
+        "resolution": [
+          "Customer-confirmed or independently evaluated public reports name ten organisations across at least three sectors. Each runs two distinct production workflows spanning at least two business systems.",
+          "Each workflow reports at least 1,000 consecutive eligible cases over at least 90 days. At least 80% finish without a person executing workflow steps. Eligibility, acceptance tests and escalation rules are fixed before the reporting period.",
+          "People may authorise consequential decisions and handle exceptions. Reports include failures and escalations in the denominator. This predicts repeatable operation at ten organisations, not majority adoption or unattended businesses."
+        ],
+        "target_date": "2028-12-31",
+        "title": "Agents at work",
+        "uncertainty": "Timing remains uncertain. Vendor case studies rarely publish consecutive-case failure and intervention data, so the milestone could occur before enough public evidence exists to verify it.",
+        "decision": {
+          "case_for_change": "Move earlier: Coupa reports 234 production agents, more than 150 workflows and 15,600 automated tasks a week, while Google names five organisations already running multi-step agent workflows across existing tools.",
+          "challenge": "Coupa is one organisation, reports 75% autonomous support resolution and aggregates unlike workflows. Google supplies named users without case cohorts. Neither source publishes two 90-day, 1,000-case workflows per organisation with fixed eligibility, at least 80% no-human-step completion, and failures and escalations included.",
+          "judgement": "The replication and failure-inclusive cohort argument carries. Retain 31 December 2028 with zero days moved and no milestone change.",
+          "reconsider": "Reconsider earlier when named organisations across three sectors publish two cross-system workflows each with fixed 90-day, 1,000-case cohorts, at least 80% no-human-step completion and all failures and escalations included. Reconsider later if mature deployments remain below 80% after rescues and hard cases are counted.",
+          "source_urls": [
+            "https://aws.amazon.com/solutions/case-studies/coupa-bedrock/",
+            "https://cloud.google.com/blog/topics/partners/introducing-partner-plugins"
+          ]
+        }
+      },
+      {
+        "earlier": "Customers publish six-month multi-task fleet results, lower intervention rates and repeat purchases supported by full operating costs.",
+        "evidence": [
+          {
+            "title": "Agility Robotics: commercial momentum report",
+            "url": "https://www.agilityrobotics.com/content/agility-robotics-highlights-commercial-momentum-and-growing-enterprise-demand-for-digit-humanoid-robot",
+            "date_label": "26 October 2026, reassessed 14 December",
+            "finding": "Agility reports more than 65,000 hours of real-world operation, work at GXO since 2024 and deployment commitments at nine customer facilities. It says two further GXO sites are expected to begin deployments in early 2027.",
+            "limit": "The nine-site figure combines deployments with commitments, and the operating hours are aggregate. The report does not show one platform and shared control model completing two task families at every site for six months, or disclose interventions, teleoperation and full task cost."
+          },
+          {
+            "title": "Agility Robotics: Digit 5 product status",
+            "url": "https://www.agilityrobotics.com/solutions/digit-5",
+            "date_label": "Current product page, assessed 14 December 2026",
+            "finding": "Agility describes Digit 5 as adaptable to end-to-end workflows and trained on 65,000 hours of real-world operational data.",
+            "limit": "The same page says Digit 5 is still in development, its specifications are preliminary and some safety features remain under development. It provides no six-month multi-customer operating result, customer-demonstrated task transfer, intervention-free rate or customer-published economics."
+          }
+        ],
+        "id": "scenario-robotics",
+        "later": "Maintenance, low utilisation, teleoperation or poor transfer between tasks keeps the cost of successful work above the existing process.",
+        "milestone": "Adaptable robots will perform several useful jobs routinely across factories and warehouses, with demonstrated operating economics.",
+        "rationale": "We retain end-2031. Agility's operating hours and customer commitments strengthen the case that commercial humanoid deployments are expanding. They do not establish the same commercially available platform and shared model operating for six months across ten sites, and Digit 5 remains in development. The missing task-transfer, intervention, teleoperation and full-cost data prevent a calibrated move.",
+        "resolution": [
+          "One commercially available robot platform using a shared general-purpose control model runs for six months at ten production sites belonging to at least three unrelated customers. It performs at least three materially different task families overall and at least two at each site. Customers demonstrate a new task learned from instructions or examples without writing task-specific control code.",
+          "Customer-confirmed reporting shows at least 95% of task cycles completed without human intervention. The reporting period, task mix, failures and supervised or teleoperated time are disclosed.",
+          "Customer-published cost per successful task matches or beats the incumbent process, including maintenance and supervision. This is a commercial-site milestone, not a prediction of routine household humanoids."
+        ],
+        "target_date": "2031-12-31",
+        "title": "Robotics",
+        "uncertainty": "The date is uncertain because reliability, safety and manufacturing must improve together. Strong demonstrations or a product launch would not be enough to count this as achieved.",
+        "decision": {
+          "case_for_change": "Move earlier: Agility reports more than 65,000 real-world operating hours, work at GXO since 2024 and deployment commitments across nine customer facilities, close to the ten-site threshold.",
+          "challenge": "The figures combine operations and future commitments, and Digit 5 remains in development. Neither source establishes one commercially available platform and shared model running for six months at ten sites, two task families per site, instruction-based task learning, 95% intervention-free cycles, disclosed teleoperation or full-cost parity.",
+          "judgement": "The same-platform, duration, intervention and economics argument carries. Retain 31 December 2031 with zero days moved and no milestone change.",
+          "reconsider": "Reconsider earlier when customer-confirmed six-month results cover one platform and control model across ten sites and three unrelated customers, with task transfer, task mix, interventions, teleoperation, failures and all-in task cost disclosed. Reconsider later if commitments slip or mature deployments remain intervention-heavy or uneconomic.",
+          "source_urls": [
+            "https://www.agilityrobotics.com/content/agility-robotics-highlights-commercial-momentum-and-growing-enterprise-demand-for-digit-humanoid-robot",
+            "https://www.agilityrobotics.com/solutions/digit-5"
+          ]
+        }
+      },
+      {
+        "earlier": "Organisations publish consecutive-ticket results with little manual rescue and reliable post-deployment checks.",
+        "evidence": [
+          {
+            "title": "Perplexity: software lifecycle use of Codex",
+            "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex/",
+            "date_label": "8 December 2026, assessed 14 December",
+            "finding": "Perplexity says its engineering team uses Codex across code, tests, review and security analysis, and is handing more of the end-to-end software lifecycle to coding agents running on remote development instances.",
+            "limit": "The report provides no consecutive-ticket count, 90-day cohort, human code-correction rate, approved deployment count, seven-day monitoring result, failure, rollback or rescue denominator."
+          },
+          {
+            "title": "Mozilla: agentic Firefox security workflow",
+            "url": "https://openai.com/business/customer-stories/mozilla-firefox-security/",
+            "date_label": "11 December 2026, assessed 14 December",
+            "finding": "Mozilla reports that an agentic workflow found 146 Firefox bugs in about three weeks, including 17 high-severity issues, and produced reproducible tests and suggested patches.",
+            "limit": "Browser engineers assess findings, develop final patches or make necessary changes, then submit fixes for another human review. This is a three-week security workflow, not 100 routine tickets through approved deployment and seven-day monitoring without human code correction."
+          }
+        ],
+        "id": "scenario-software-automation",
+        "later": "Review effort, rollback rates or legacy-system failures prevent agents reliably completing the whole delivery cycle.",
+        "milestone": "Coding agents will take most routine software tickets from specification to monitored production in at least ten organisations, with human approval.",
+        "rationale": "We retain end-2027. Perplexity broadens the reported lifecycle scope and Mozilla supplies a substantial verified production-security result. Mozilla also documents the decisive boundary: engineers still develop or correct final patches. Neither source publishes a 90-day consecutive-ticket cohort through deployment and monitoring with failures, rollbacks and rescues included. The date remains explicitly assertive, but moving it now would be uncalibrated.",
+        "resolution": [
+          "Ten named organisations each publish customer-confirmed or independently evaluated results for at least 100 consecutive eligible tickets over at least 90 days. Eligibility is fixed before assignment: routine fixes or small features estimated at no more than one engineer-day.",
+          "More than half reach implementation, tests, review responses, approved deployment and seven days of monitoring without people writing or correcting the code. Humans still set requirements, review and authorise release.",
+          "Failed deployments, rollbacks and manually rescued tickets remain in the denominator. Merged pull requests alone do not meet the milestone. This does not predict autonomous ownership of all engineering work."
+        ],
+        "target_date": "2027-12-31",
+        "title": "Software creation",
+        "uncertainty": "This is an assertive forecast. Repository preparation, review effort and access to credible post-deployment results could delay verification. The date is our judgement, not a provider's commitment.",
+        "decision": {
+          "case_for_change": "Move earlier: Perplexity reports coding-agent use across code, tests, review and security, while Mozilla reports 146 verified Firefox bugs found in three weeks by an agentic workflow with reproducible tests and suggested patches.",
+          "challenge": "Mozilla explicitly keeps final patch development or correction and review with engineers. Perplexity supplies no cohort. Neither source reports ten named organisations, 100 consecutive eligible tickets over 90 days, no-human-code completion, approved deployment, seven-day monitoring, failures, rollbacks or rescues.",
+          "judgement": "The complete-lifecycle and human-correction denominator argument carries. Retain 31 December 2027 with zero days moved and no milestone change.",
+          "reconsider": "Reconsider earlier when several named organisations publish consecutive 90-day cohorts of at least 100 eligible tickets, with more than half reaching approved deployment and seven-day monitoring without human-written corrections and with failures, rollbacks and rescues included. Reconsider later if mature cohorts remain below half or ten-organisation verification becomes implausible before end-2027.",
+          "source_urls": [
+            "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex/",
+            "https://openai.com/business/customer-stories/mozilla-firefox-security/"
+          ]
+        }
+      },
+      {
+        "earlier": "Multi-site trials show replicated gains on delayed, unassisted tests across learner groups.",
+        "evidence": [
+          {
+            "title": "Li and colleagues: instructor-designed AI trial across 19 universities",
+            "url": "https://arxiv.org/html/2611.19099v1",
+            "date_label": "14 November 2026, assessed 14 December",
+            "finding": "A preregistered randomised study across 7,200 students, 55 STEM classes and 19 universities over three semesters reports a 0.32-standard-deviation student-level effect and 0.26 class-level effect on proctored, AI-proof assessments.",
+            "limit": "This is one coordinated trial at 19 institutions, not two independent trials across at least 20 sites. It pools 33 heterogeneous AI interventions, only some of them tutors or coaches, and reports no unaided assessment at least eight weeks after the AI was removed."
+          },
+          {
+            "title": "Course-integrated AI tutoring randomised trial",
+            "url": "https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-on-student-performance-and-engagement-a-randomized-university-trial",
+            "date_label": "October 2026, reassessed 14 December",
+            "finding": "The single-university trial of 2,379 undergraduates reports lower final grades and lower platform participation with tutor access in its exact-course comparison.",
+            "limit": "Use was low, other AI remained available and the analysis does not provide an eight-week unaided post-intervention assessment. It is counterevidence from one setting, not an independent qualifying replication of the 19-university study."
+          }
+        ],
+        "id": "scenario-education-disruption",
+        "later": "Gains disappear without AI, fail to transfer, or depend on levels of human support that do not scale.",
+        "milestone": "Generative AI tutoring will show repeatable learning gains that last after the AI is put away, across schools or colleges.",
+        "rationale": "We retain end-2029. The 19-university study materially strengthens the earlier-direction case: it is preregistered, term-long, large and uses proctored assessments, with a reported effect above 0.2. It is still one coordinated evaluation, covers 19 institutions, pools many kinds of AI intervention and has no eight-week post-intervention assessment. The negative single-university result keeps implementation risk visible. A one-year acceleration was argued, but the missing durability and independent replication make that amount arbitrary.",
+        "resolution": [
+          "Two independently evaluated, preregistered randomised trials of generative AI tutoring collectively cover at least 2,000 learners across at least 20 schools or colleges, with an intervention lasting at least one academic term. Each compares against a non-AI control with comparable teaching and learning time.",
+          "Both trials show statistically positive effects on unassisted assessments at least eight weeks after the intervention. Their combined standardised effect is at least 0.2, using an inverse-variance weighted mean of the reported primary outcomes.",
+          "Human teachers and safeguarding remain in place. The reports disclose attrition and assistance. This predicts demonstrated durable learning gains, not the replacement of teachers, schools or credentials."
+        ],
+        "target_date": "2029-12-31",
+        "title": "Education",
+        "uncertainty": "Benefits may depend heavily on tutor design, subject and student group. Immediate performance with assistance can improve without producing durable independent learning.",
+        "decision": {
+          "case_for_change": "Move earlier by one year to 31 December 2028: the new preregistered study covers 7,200 students across 19 universities and full terms, and reports a 0.32-standard-deviation student effect on proctored, AI-proof assessments. It already meets several scale, duration and effect components of the milestone.",
+          "challenge": "It is one coordinated trial, one institution short of the site floor, and its pooled effect spans 33 heterogeneous interventions rather than tutoring alone. The exams were unaided but occurred during or at the end of treatment, not at least eight weeks after removal. There is no second independent trial or qualifying inverse-variance combined effect.",
+          "judgement": "The durability, intervention-scope and independent-replication challenge carries. Retain 31 December 2029 with zero days moved and no milestone change; exactly one year would not follow from the evidence.",
+          "reconsider": "Reconsider earlier when a second independent preregistered term-long trial brings the combined evidence to at least 2,000 learners and 20 institutions, reports a positive unaided outcome at least eight weeks after intervention, and yields an inverse-variance combined effect of at least 0.2 with attrition and assistance disclosed. Reconsider later if several well-used qualifying trials remain null or negative.",
+          "source_urls": [
+            "https://arxiv.org/html/2611.19099v1",
+            "https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-on-student-performance-and-engagement-a-randomized-university-trial"
+          ]
+        }
+      }
+    ]
   }
 ]
