@@ -3240,3 +3240,61 @@ remains manual-only. The latest sole-owner
 completed its bounded partial publication; no duplicate refresh was launched.
 No Feral cycle or retired generator ran. Physical touch and a narrow live
 viewport remain unavailable.
+
+## 14 December 2026: retain all five Horizon forecasts after independent challenge
+
+Two independent reviewers reassessed every current Horizon prediction against
+its published milestone and resolution test. One made the strongest sourced
+case for movement; the other challenged that case against the exact cohort,
+duration, independence and denominator requirements. The appended record keeps
+both arguments, the carrying judgement, a concrete reversal test and primary
+source URLs. All five targets remain unchanged, with zero days added or
+removed, and all fifteen earlier reviews remain preserved.
+
+The closest disagreement was Education. A preregistered 7,200-student study
+across 19 universities reports positive effects on proctored assessments and
+supports the case for an earlier date. The challenge carried because this is
+one coordinated evaluation, not two independent trials; it covers 19 rather
+than 20 institutions; it pools 33 heterogeneous interventions; and it does not
+report an unaided outcome at least eight weeks after the AI was removed. The
+separate 2,379-student university trial remains counterevidence. A move from
+end-2029 to end-2028 therefore had no calibrated basis. Provider and customer
+reports strengthened the directional cases for general capability, production
+agents, robots and software creation, but none supplied the full declared
+breadth, consecutive-case, duration, economics or monitoring evidence.
+
+[PR 361](https://github.com/valorifutures/softcat.ai/pull/361) reviewed exact
+head `447067311e2049a2162d7d6fbbdd82347563016c`.
+[Hosted run 49327413061](https://github.com/valorifutures/softcat.ai/actions/runs/49327413061)
+passed boundary, recovery and build, and the exact-head review found no issues.
+Main was re-read unchanged before the reviewed head squash-merged as
+`2518c0802b77a42b2690d28f3dca6cc532632de2`.
+[Pages run 49328277132](https://github.com/valorifutures/softcat.ai/actions/runs/49328277132)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 286 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and the
+research receipt reruns. Every content, tools-data, price-history and Horizon
+validator, the 657-page production build and offline audit passed. The audit
+checked 34,482 internal links, 3,366 local assets or metadata references,
+48,678 accessibility elements and relationships, 420 search entries, 184
+content records and 227 retirement notices with zero errors. The seven 93-day
+warnings concern separate supporting forecasts and remain visible; this review
+did not misdate or silently refresh them.
+
+The live page showed 14 December 2026 for all five forecasts, the original
+targets, zero movement and 16 published records. The expanded Education record
+showed both reviewer arguments, the exact resolution test, the carrying
+judgement, reconsideration conditions, counterevidence and source links. The
+page reported a 14 December 2026 15:59 UTC build, one h1, one main landmark, no
+broken images and no document-width overflow at the available 1,348-pixel
+viewport.
+
+Related benchmark, agentic-loop and test-time-training glossary entries,
+reader guides, current tools and model-evaluation, code-review and
+test-generation prompts were checked. No material companion edit was
+warranted. Feral, the daily price owner and retired generators were left to
+their separate owners. Next review priorities are an independent ten-domain
+AGI evaluation; named, failure-inclusive 90-day agent and software cohorts;
+same-platform six-month robot intervention and full-cost results; and a second
+independent term-long education trial with an eight-week post-removal outcome.
