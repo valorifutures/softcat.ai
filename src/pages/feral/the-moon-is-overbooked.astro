@@ -1,0 +1,270 @@
+---
+import { ADDRESSES, initialStreet } from '../../content/feral/moon-dispatch.mjs';
+
+const opening = initialStreet();
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Six invented addresses share one dispatchable paper moon." />
+    <meta name="theme-color" content="#111c3b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>THE MOON IS OVERBOOKED | Feral</title>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Feral navigation">
+        <a href="/feral/">← Feral</a>
+        <span>Night service 19 · no timetable</span>
+      </nav>
+
+      <header>
+        <p class="file">ONE MOON / SIX INVENTED ADDRESSES</p>
+        <h1>THE MOON<br /><em>IS OVERBOOKED</em></h1>
+        <p class="notice">The street has one moon. Dispatch it carefully. Every address has filed a quiet claim.</p>
+      </header>
+
+      <section class="street-frame" aria-labelledby="street-heading">
+        <div class="street-scroll" tabindex="0" role="region" aria-label="Six-address paper street; scroll sideways on a narrow screen">
+          <div class="street" id="street" style={`--moon-stop:0;--moon-light:${opening.brightness}`}>
+            <h2 id="street-heading" class="sr-only">The moon service and six neighbouring addresses</h2>
+            <div class="stars" aria-hidden="true">· &nbsp; ✦ &nbsp; · &nbsp; · &nbsp; ✦ &nbsp; · &nbsp; · &nbsp; ✦ &nbsp; ·</div>
+            <div class="rail" aria-hidden="true">
+              <div class="stamp-layer" id="stamp-layer"></div>
+              <div class="moon phase-full" id="moon"><span></span></div>
+            </div>
+            <div class="houses">
+              {ADDRESSES.map((address, index) => (
+                <article class={`house house-${index + 1}`} data-address={address.id} data-lit={index === 0 ? 'true' : 'false'}>
+                  <div class="beam" aria-hidden="true"></div>
+                  <div class="roof" aria-hidden="true"></div>
+                  {index === 0 && <div class="laundry event" aria-hidden="true"><i></i><i></i><i></i></div>}
+                  {index === 1 && <div class="aerial event" aria-hidden="true"><i></i></div>}
+                  {index === 2 && <div class="plant event" aria-hidden="true"><i></i><i></i><i></i></div>}
+                  {index === 3 && <div class="chair event" aria-hidden="true"><i></i></div>}
+                  {index === 4 && <div class="chimney event" aria-hidden="true"><i></i></div>}
+                  {index === 5 && <div class="gate event" aria-hidden="true"><i></i><i></i><i></i></div>}
+                  <div class="window" aria-hidden="true"></div>
+                  <p>{address.name}</p>
+                </article>
+              ))}
+            </div>
+            <div class="pavement" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p class="event-line" id="event-line"><strong>{ADDRESSES[0].name}</strong> — {ADDRESSES[0].event}</p>
+        <p class="ephemeral">Pale departure stamps remain only until this page closes. Nothing is stored or sent.</p>
+      </section>
+
+      <section class="dispatch" aria-labelledby="dispatch-heading">
+        <div class="dispatch-title">
+          <p>MOON ALLOCATION DESK</p>
+          <h2 id="dispatch-heading">Send the only moon.</h2>
+        </div>
+        <div class="address-buttons" role="group" aria-label="Dispatch moon directly to an address">
+          {ADDRESSES.map((address, index) => (
+            <button type="button" data-dispatch={address.id} aria-pressed={index === 0 ? 'true' : 'false'}>
+              <span>{String(index + 1).padStart(2, '0')}</span>{address.name}
+            </button>
+          ))}
+        </div>
+
+        <div class="service-controls">
+          <button type="button" id="next-address">Next address <span aria-hidden="true">→</span></button>
+          <fieldset>
+            <legend>Paper phase</legend>
+            <label><input type="radio" name="phase" value="crescent" />Crescent</label>
+            <label><input type="radio" name="phase" value="half" />Half</label>
+            <label><input type="radio" name="phase" value="full" checked />Full</label>
+          </fieldset>
+          <label class="brightness" for="brightness">Service brightness <output id="brightness-output" for="brightness">72%</output>
+            <input id="brightness" type="range" min="35" max="100" value="72" />
+          </label>
+          <button type="button" id="reset-street">Return to opening night</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">The moon is attending {ADDRESSES[0].name}.</p>
+      </section>
+
+      <footer>
+        <p>There is no queue, fair allocation, emergency tier or completion state. The service has no explanation.</p>
+        <p><a href="/feral/">Back to the room where the other things live.</a></p>
+      </footer>
+    </main>
+
+    <script>
+      import {
+        ADDRESSES, addressById, dispatchMoon, initialStreet, nextAddress,
+        stampPosition, withBrightness, withPhase,
+      } from '../../content/feral/moon-dispatch.mjs';
+
+      let state = initialStreet();
+      const street = document.querySelector<HTMLElement>('#street')!;
+      const moon = document.querySelector<HTMLElement>('#moon')!;
+      const stamps = document.querySelector<HTMLElement>('#stamp-layer')!;
+      const eventLine = document.querySelector<HTMLElement>('#event-line')!;
+      const status = document.querySelector<HTMLElement>('#status')!;
+      const brightness = document.querySelector<HTMLInputElement>('#brightness')!;
+      const brightnessOutput = document.querySelector<HTMLOutputElement>('#brightness-output')!;
+      const dispatchButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-dispatch]')];
+      const houses = [...document.querySelectorAll<HTMLElement>('[data-address]')];
+      const phaseInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="phase"]')];
+
+      function render(message = '') {
+        const active = addressById(state.active);
+        const activeIndex = ADDRESSES.findIndex(({ id }) => id === active.id);
+        street.style.setProperty('--moon-stop', String(activeIndex));
+        street.style.setProperty('--moon-light', String(state.brightness));
+        moon.className = `moon phase-${state.phase}`;
+        houses.forEach((house) => { house.dataset.lit = String(house.dataset.address === active.id); });
+        dispatchButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.dispatch === active.id)));
+        phaseInputs.forEach((input) => { input.checked = input.value === state.phase; });
+        brightness.value = String(Math.round(state.brightness * 100));
+        brightnessOutput.value = `${Math.round(state.brightness * 100)}%`;
+        eventLine.replaceChildren();
+        const strong = document.createElement('strong');
+        strong.textContent = active.name;
+        eventLine.append(strong, ` — ${active.event}`);
+        stamps.replaceChildren(...state.stamps.map((stamp) => {
+          const position = stampPosition(stamp);
+          const mark = document.createElement('i');
+          mark.style.setProperty('--stamp-left', `${position.left}%`);
+          mark.style.setProperty('--stamp-layer', String(position.layer));
+          return mark;
+        }));
+        if (message) status.textContent = message;
+      }
+
+      function send(destination: string) {
+        const before = state.active;
+        state = dispatchMoon(state, destination);
+        const active = addressById(state.active);
+        render(before === state.active ? `The moon remains at ${active.name}.` : `The moon has been dispatched to ${active.name}. ${active.event}`);
+      }
+
+      dispatchButtons.forEach((button) => button.addEventListener('click', () => send(button.dataset.dispatch ?? '')));
+      document.querySelector('#next-address')?.addEventListener('click', () => {
+        state = nextAddress(state);
+        const active = addressById(state.active);
+        render(`The moon has moved to ${active.name}. ${active.event}`);
+      });
+      phaseInputs.forEach((input) => input.addEventListener('change', () => {
+        state = withPhase(state, input.value);
+        render(`The paper moon is now ${state.phase}.`);
+      }));
+      brightness.addEventListener('input', () => {
+        state = withBrightness(state, Number(brightness.value) / 100);
+        render(`Service brightness is ${Math.round(state.brightness * 100)} per cent.`);
+      });
+      document.querySelector('#reset-street')?.addEventListener('click', () => {
+        state = initialStreet();
+        render(`Opening night restored. The moon is attending ${addressById(state.active).name}.`);
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: dark; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0b1127; }
+  * { box-sizing: border-box; }
+  html { background: #0b1127; }
+  body { margin: 0; color: #f0e8ce; background: radial-gradient(circle at 50% -10%, #233568 0, #111b3b 33rem, #0b1127 72rem); }
+  button, input { font: inherit; }
+  button { min-height: 44px; cursor: pointer; }
+  a { color: inherit; text-underline-offset: .25em; }
+  main { min-height: 100vh; overflow: hidden; }
+  nav, header, .dispatch, footer { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+  nav { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; border-bottom: 1px solid #d9d3b62e; color: #bbb797; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+  header { padding: clamp(3rem, 7vw, 6.5rem) 0 3rem; }
+  .file { color: #efd971; font-size: .7rem; letter-spacing: .16em; }
+  h1 { margin: .8rem 0 1.3rem; color: #f6edcc; font: 700 clamp(2.8rem, 8vw, 7rem)/.84 Georgia, serif; letter-spacing: -.065em; }
+  h1 em { color: #d3c65f; font-weight: 400; }
+  .notice { max-width: 58ch; color: #c7c4b4; font: clamp(.95rem, 1.7vw, 1.16rem)/1.8 Georgia, serif; }
+  .street-frame { border-block: 1px solid #d9d3b62e; padding-block: 1.5rem 1.8rem; background: #060b1b99; }
+  .street-scroll { overflow-x: auto; padding-bottom: .8rem; scrollbar-color: #c7b952 #121b38; }
+  .street-scroll:focus-visible { outline: 2px solid #f3db66; outline-offset: -4px; }
+  .street { position: relative; width: max(100%, 1020px); min-height: 500px; padding-top: 25px; overflow: hidden; background: linear-gradient(#0a1535 0 62%, #101938 62% 100%); }
+  .stars { height: 42px; overflow: hidden; color: #d4d4c2; text-align: center; font-size: 1.6rem; letter-spacing: 2.5rem; opacity: .45; white-space: nowrap; }
+  .rail { position: relative; height: 130px; margin-inline: 3%; }
+  .moon { position: absolute; z-index: 4; top: 8px; left: calc((var(--moon-stop) + .5) * 16.666666%); width: 78px; aspect-ratio: 1; transform: translateX(-50%); border: 2px solid #fff4b4; border-radius: 50%; background: #fff2a8; opacity: var(--moon-light); box-shadow: 0 0 22px 7px #fff1a86b, 0 0 80px 30px #cbd2ff26; transition: left 1.05s cubic-bezier(.3,.1,.2,1), opacity .25s, box-shadow .25s; }
+  .moon span { position: absolute; inset: 16px 12px 20px 22px; border: 1px solid #9c956e55; border-radius: 50%; }
+  .moon::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: #0b1533; transition: transform .45s; }
+  .moon.phase-full::after { transform: translateX(110%); }
+  .moon.phase-half::after { transform: translateX(50%); }
+  .moon.phase-crescent::after { transform: translateX(20%); }
+  .stamp-layer { position: absolute; inset: 0; }
+  .stamp-layer i { --size: calc(24px + var(--stamp-layer) * 9px); position: absolute; left: var(--stamp-left); top: calc(48px - var(--stamp-layer) * 9px); width: var(--size); height: calc(var(--size) * .45); transform: translateX(-50%); border: 1px solid #ede19d73; border-radius: 50%; opacity: .34; }
+  .houses { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; gap: 12px; padding-inline: 3%; }
+  .house { position: relative; height: 245px; border: 2px solid #0a0d19; background: #283355; box-shadow: inset 0 -22px #17203d; transition: background .5s, box-shadow .5s; }
+  .house:nth-child(even) { height: 220px; background: #333457; }
+  .house[data-lit='true'] { background: #615c62; box-shadow: inset 0 -22px #302d3b, 0 0 45px #ffe88c38; }
+  .roof { position: absolute; left: -5px; right: -5px; top: -26px; height: 30px; border: 2px solid #080b17; background: #19213e; clip-path: polygon(0 100%, 16% 0, 84% 0, 100% 100%); }
+  .beam { position: absolute; z-index: -1; left: 50%; bottom: 90%; width: 145%; height: 255px; transform: translateX(-50%); background: linear-gradient(#fff1a829, #fff1a805 72%, transparent); clip-path: polygon(43% 0, 57% 0, 90% 100%, 10% 100%); opacity: 0; transition: opacity .45s; }
+  .house[data-lit='true'] .beam { opacity: calc(.25 + var(--moon-light)); }
+  .window { position: absolute; left: 50%; bottom: 72px; width: 42px; height: 56px; transform: translateX(-50%); border: 5px solid #10162c; background: #111932; transition: background .35s, box-shadow .35s; }
+  .house[data-lit='true'] .window { background: #f1d77f; box-shadow: 0 0 16px #f5db84aa; }
+  .house > p { position: absolute; inset: auto 5px 14px; margin: 0; color: #b9bfd2; text-align: center; font-size: .61rem; line-height: 1.35; }
+  .house[data-lit='true'] > p { color: #fff1b3; }
+  .event { position: absolute; z-index: 3; opacity: .22; transition: transform .55s, opacity .35s; }
+  .house[data-lit='true'] .event { opacity: 1; }
+  .laundry { top: 45px; left: 15px; width: 90px; border-top: 1px solid #d9d3b6; }
+  .laundry i { display: inline-block; width: 17px; height: 24px; margin: -1px 5px 0; background: #df7865; transform-origin: 50% 0; }
+  .laundry i:nth-child(2) { background: #e4cf72; }
+  .laundry i:nth-child(3) { background: #7ab5b3; }
+  .house[data-lit='true'] .laundry i { transform: rotate(-18deg) translateY(-8px); }
+  .aerial { top: -64px; left: 52%; width: 3px; height: 44px; background: #c9c5b0; transform-origin: 50% 100%; }
+  .aerial i::before, .aerial i::after { content: ''; position: absolute; left: -22px; width: 47px; border-top: 2px solid #c9c5b0; }
+  .aerial i::before { top: 10px; } .aerial i::after { top: 24px; }
+  .house[data-lit='true'] .aerial { transform: rotate(22deg); }
+  .plant { left: 26px; bottom: 110px; width: 55px; height: 45px; border-bottom: 15px solid #a77c59; }
+  .plant i { position: absolute; left: 23px; bottom: 9px; width: 18px; height: 32px; border-radius: 80% 10% 80% 10%; background: #6aa177; transform-origin: 50% 100%; }
+  .plant i:nth-child(2) { transform: rotate(-26deg); } .plant i:nth-child(3) { transform: rotate(28deg); }
+  .house[data-lit='true'] .plant i:nth-child(2) { transform: rotate(-62deg); } .house[data-lit='true'] .plant i:nth-child(3) { transform: rotate(64deg); }
+  .chair { left: 50%; bottom: 58px; width: 44px; height: 56px; transform: translateX(-50%); border: 5px solid #15172a; border-bottom: 0; }
+  .chair::before { content: ''; position: absolute; left: -5px; right: -5px; top: 27px; border-top: 5px solid #15172a; }
+  .chair::after { content: ''; position: absolute; left: 7px; top: 6px; width: 44px; height: 56px; border: 4px solid #e9d987; opacity: 0; transform: translateX(0); transition: transform .55s, opacity .35s; }
+  .house[data-lit='true'] .chair::after { opacity: .45; transform: translateX(25px); }
+  .chimney { right: 20px; top: -52px; width: 27px; height: 48px; background: #161d37; }
+  .chimney i { position: absolute; left: -3px; top: -6px; width: 30px; height: 30px; border: 2px solid #d9d1ae; opacity: 0; transition: transform .6s, opacity .25s; }
+  .house[data-lit='true'] .chimney i { opacity: .7; transform: translate(15px,-48px); }
+  .gate { right: 8px; bottom: 0; width: 65px; height: 76px; border: 4px solid #17192a; transform-origin: 100% 100%; }
+  .gate i { display: block; margin-top: 12px; border-top: 4px solid #17192a; }
+  .house[data-lit='true'] .gate { transform: perspective(160px) rotateY(-34deg); }
+  .pavement { height: 45px; border-top: 2px solid #6d6c70; background: repeating-linear-gradient(90deg,#333747 0 160px,#50505b 161px 163px); }
+  .event-line, .ephemeral { width: min(1020px, calc(100% - 2rem)); margin: 1rem auto 0; }
+  .event-line { color: #f2e4a1; font: 1rem/1.6 Georgia, serif; }
+  .event-line strong { color: #fff7d2; }
+  .ephemeral { color: #8f96ac; font-size: .66rem; line-height: 1.6; }
+  .dispatch { padding-block: clamp(3rem, 6vw, 5rem); }
+  .dispatch-title p { color: #efd971; font-size: .65rem; letter-spacing: .15em; }
+  h2 { margin: .5rem 0 1.5rem; font: 400 clamp(1.8rem, 4vw, 3.2rem)/1.1 Georgia, serif; }
+  .address-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .address-buttons button, .service-controls > button { border: 1px solid #5c6380; border-radius: 0; padding: .8rem; color: #d7d8dc; background: #121b37; text-align: left; }
+  .address-buttons button span { display: block; margin-bottom: .35rem; color: #8f96ac; font-size: .58rem; }
+  .address-buttons button[aria-pressed='true'] { border-color: #f2dc71; color: #171a2c; background: #f2dc71; }
+  button:hover { border-color: #fff1a8; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #fff3a8; outline-offset: 3px; }
+  .service-controls { display: grid; grid-template-columns: 1fr 1.8fr 1.8fr 1fr; gap: .8rem; align-items: stretch; margin-top: 1rem; }
+  fieldset, .brightness { min-width: 0; margin: 0; border: 1px solid #505773; padding: .65rem .8rem; color: #b8bdd0; font-size: .68rem; }
+  fieldset { display: flex; flex-wrap: wrap; gap: .8rem; }
+  fieldset legend { padding-inline: .25rem; }
+  fieldset label { display: flex; align-items: center; gap: .3rem; }
+  .brightness { display: grid; grid-template-columns: 1fr auto; gap: .4rem .8rem; }
+  .brightness input { grid-column: 1 / -1; width: 100%; accent-color: #efd971; }
+  .status { min-height: 1.6em; margin-top: 1rem; color: #f0dc82; font: .86rem/1.6 Georgia, serif; }
+  footer { padding-block: 2.5rem 4rem; border-top: 1px solid #d9d3b62e; color: #8f96ac; font-size: .72rem; line-height: 1.7; }
+  footer p { max-width: 72ch; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  @media (max-width: 760px) {
+    .address-buttons { grid-template-columns: repeat(2, 1fr); }
+    .service-controls { grid-template-columns: 1fr; }
+    nav { align-items: flex-start; }
+    nav span { text-align: right; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
