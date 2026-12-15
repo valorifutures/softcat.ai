@@ -178,5 +178,15 @@
     "concept_by": "feral-director",
     "type": "procession instrument",
     "born": "2026-12-11"
+  },
+  {
+    "slug": "the-moon-is-overbooked",
+    "title": "THE MOON IS OVERBOOKED",
+    "blurb": "Six invented addresses file quiet claims on one dispatchable paper moon.",
+    "route": "/feral/the-moon-is-overbooked",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "civic night instrument",
+    "born": "2026-12-15"
   }
 ]
