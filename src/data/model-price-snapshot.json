@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-16T01:28:13.918Z",
+  "checkedAt": "2026-12-16T16:15:28.340Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "1a4adaece44a2c183ea19f98cdddad6d93f7bd26583c2ba8f08793eadaa3fb1d",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/49692972032",
+  "sourceSha256": "10e56352528ffc66c15ef06f0efdaccc2a815ddc33b4b6c24cc32a2434079256",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/49843476282",
   "maxAutoDelta": 0.5,
   "catalogueModels": 473,
-  "previousCatalogueModels": 469,
-  "catalogueFloor": 376,
+  "previousCatalogueModels": 473,
+  "catalogueFloor": 379,
   "trackedModels": 39,
   "matched": 28,
   "expectedListedModels": 28,
@@ -61,19 +61,19 @@
         "outputPrice": 0.9
       },
       "quoted": {
-        "inputPrice": 0.12,
-        "outputPrice": 0.9
+        "inputPrice": 0.117,
+        "outputPrice": 0.878
       },
       "applied": {
         "inputPrice": 0.05,
-        "outputPrice": 0.9
+        "outputPrice": 0.878
       },
       "issues": [
         {
           "field": "inputPrice",
           "reason": "delta-over-50-percent",
           "previous": 0.05,
-          "quoted": 0.12
+          "quoted": 0.117
         }
       ]
     },
@@ -668,8 +668,8 @@
       "id": "z-ai/glm-5.1",
       "status": "verified",
       "previous": {
-        "inputPrice": 1.4,
-        "outputPrice": 4.4
+        "inputPrice": 0.9394,
+        "outputPrice": 2.9524
       },
       "quoted": {
         "inputPrice": 0.9394,
