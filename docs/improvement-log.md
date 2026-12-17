@@ -3298,3 +3298,51 @@ their separate owners. Next review priorities are an independent ten-domain
 AGI evaluation; named, failure-inclusive 90-day agent and software cohorts;
 same-platform six-month robot intervention and full-cost results; and a second
 independent term-long education trial with an eight-week post-removal outcome.
+
+## 17 December 2026: show only price fields actually held
+
+The live Pipeline page showed both input and output arrows for a partially held
+Qwen3.6 35B A3B quote even though only the input field remained held; the
+output quote had already been applied. Its receipt introduction also implied
+that every recorded field-level update was already available to calculators.
+
+Held-price rendering now compares quoted values with the values actually
+applied, displays only fields that remain held and states that calculators
+require a complete verified current price. Incomplete check records remain
+fail-closed.
+
+[PR 364](https://github.com/valorifutures/softcat.ai/pull/364) reviewed exact
+head `574f2edc25b648c2df7d79477f798406015b6c3e`.
+[Hosted run 50010966151](https://github.com/valorifutures/softcat.ai/actions/runs/50010966151)
+passed boundary, recovery and build. Main was re-read unchanged before the
+reviewed head squash-merged as
+`e62fd24ba203fc87a08814d9f7c4e187bd825c19`.
+[Pages run 50011525631](https://github.com/valorifutures/softcat.ai/actions/runs/50011525631)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 286 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both
+research receipt reruns. Every content, tools-data, price-history and Horizon
+validator, the 658-page production build and offline audit passed. The audit
+checked 34,488 internal links, 3,368 local assets or metadata references,
+48,706 accessibility elements and relationships, 421 search entries, 184
+content records and 227 retirement notices with zero errors.
+
+The live Qwen3.6 35B A3B held-price card showed only the input quote, $0.05 to
+$0.117. It no longer presented the already-applied output quote as held. The
+page stated the complete-price calculator rule, reported a 17 December 2026
+08:37 UTC build, had one h1 and one main landmark, no broken images and no
+document-width overflow at the available 1,348-pixel viewport. No site-origin
+console error appeared.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml`
+remains manual-only. The latest available sole-owner
+[price run 49843476282](https://github.com/valorifutures/softcat.ai/actions/runs/49843476282)
+passed both jobs and deployed its checked partial snapshot on 16 December. No
+17 December scheduled run was present when checked at 08:19 UTC; GitHub
+documents that scheduled workflows may be delayed or dropped. No duplicate
+refresh, Feral creation or retired generator ran. No Horizon prediction or
+review date, Feral creative file, content record, archive, current price value
+or workflow schedule changed. Physical touch and a narrow live viewport remain
+unavailable.
+
