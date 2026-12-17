@@ -76,14 +76,20 @@ test('the browser refresh preserves a partial publication and its review holds',
   assert.equal(runRecordFromDataset({ itemsPublished: '-1', itemsRejected: '4.2' }).items_published, undefined);
 });
 
-test('held price details expose only complete review-needed comparisons', () => {
-  const held = { id: 'example/held', status: 'review-needed', previous: { inputPrice: 1, outputPrice: 2 }, quoted: { inputPrice: 2, outputPrice: 4 } };
+test('held price details expose only fields whose quotes were not applied', () => {
+  const held = { id: 'example/held', status: 'review-needed', previous: { inputPrice: 1, outputPrice: 2 }, quoted: { inputPrice: 2, outputPrice: 4 }, applied: { inputPrice: 1, outputPrice: 2 } };
+  const partial = { ...held, id: 'example/partial', applied: { inputPrice: 1, outputPrice: 4 } };
   assert.deepEqual(heldPriceChecks({ checks: [
     held,
+    partial,
     { ...held, id: 'example/verified', status: 'verified' },
     { ...held, id: '', status: 'review-needed' },
     { ...held, id: 'example/incomplete', quoted: { inputPrice: null, outputPrice: 4 } },
-  ] }), [held]);
+    { ...held, id: 'example/applied', applied: held.quoted },
+  ] }), [
+    { ...held, heldFields: ['inputPrice', 'outputPrice'] },
+    { ...partial, heldFields: ['inputPrice'] },
+  ]);
   assert.deepEqual(heldPriceChecks(null), []);
 });
 

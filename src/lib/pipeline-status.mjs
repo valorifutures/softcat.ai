@@ -85,10 +85,15 @@ export function priceRunDetail(run) {
 
 export function heldPriceChecks(snapshot) {
   if (!Array.isArray(snapshot?.checks)) return [];
-  return snapshot.checks.filter((check) => check?.status === 'review-needed' &&
-    typeof check.id === 'string' && check.id.trim() &&
-    ['inputPrice', 'outputPrice'].every((field) =>
-      Number.isFinite(check.previous?.[field]) && Number.isFinite(check.quoted?.[field])));
+  return snapshot.checks.flatMap((check) => {
+    if (check?.status !== 'review-needed' || typeof check.id !== 'string' || !check.id.trim()) return [];
+    if (!['inputPrice', 'outputPrice'].every((field) =>
+      Number.isFinite(check.previous?.[field]) && Number.isFinite(check.quoted?.[field]) &&
+      Number.isFinite(check.applied?.[field]))) return [];
+    const heldFields = ['inputPrice', 'outputPrice'].filter((field) =>
+      check.applied[field] !== check.quoted[field]);
+    return heldFields.length ? [{ ...check, heldFields }] : [];
+  });
 }
 
 export function appliedPriceChanges(snapshot) {
