@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-16T16:15:28.340Z",
+  "checkedAt": "2026-12-17T11:52:16.122Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "10e56352528ffc66c15ef06f0efdaccc2a815ddc33b4b6c24cc32a2434079256",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/49843476282",
+  "sourceSha256": "a8d7844b9c7737f59eae91a42667c492584c18a7286d1ec1be2746b2c3a64537",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/50046341237",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 473,
+  "catalogueModels": 472,
   "previousCatalogueModels": 473,
   "catalogueFloor": 379,
   "trackedModels": 39,
@@ -17,7 +17,7 @@
   "notListed": 11,
   "reviewNeeded": 4,
   "unverified": 0,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "checks": [
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -58,22 +58,22 @@
       "status": "review-needed",
       "previous": {
         "inputPrice": 0.05,
-        "outputPrice": 0.9
+        "outputPrice": 0.878
       },
       "quoted": {
-        "inputPrice": 0.117,
-        "outputPrice": 0.878
+        "inputPrice": 0.12,
+        "outputPrice": 0.9
       },
       "applied": {
         "inputPrice": 0.05,
-        "outputPrice": 0.878
+        "outputPrice": 0.9
       },
       "issues": [
         {
           "field": "inputPrice",
           "reason": "delta-over-50-percent",
           "previous": 0.05,
-          "quoted": 0.117
+          "quoted": 0.12
         }
       ]
     },
@@ -672,12 +672,12 @@
         "outputPrice": 2.9524
       },
       "quoted": {
-        "inputPrice": 0.9394,
-        "outputPrice": 2.9524
+        "inputPrice": 1.4,
+        "outputPrice": 4.4
       },
       "applied": {
-        "inputPrice": 0.9394,
-        "outputPrice": 2.9524
+        "inputPrice": 1.4,
+        "outputPrice": 4.4
       },
       "issues": []
     },
