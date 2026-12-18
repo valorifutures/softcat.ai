@@ -188,5 +188,15 @@
     "concept_by": "feral-director",
     "type": "civic night instrument",
     "born": "2026-12-15"
+  },
+  {
+    "slug": "the-moths-are-not-trying-to-spell-anything",
+    "title": "THE MOTHS ARE NOT TRYING TO SPELL ANYTHING.",
+    "blurb": "Eighteen paper moths cross one movable light and decline to make a message.",
+    "route": "/feral/the-moths-are-not-trying-to-spell-anything",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "kinetic night drawing",
+    "born": "2026-12-18"
   }
 ]

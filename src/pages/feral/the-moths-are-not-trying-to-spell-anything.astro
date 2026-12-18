@@ -1,0 +1,340 @@
+---
+import { MOTHS, initialNight, mothPose } from '../../content/feral/moth-night.mjs';
+
+const opening = initialNight();
+const openingPoses = MOTHS.map((moth) => ({ moth, pose: mothPose(opening, moth.id) }));
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Eighteen paper moths orbit one movable lamp without spelling a thing." />
+    <meta name="theme-color" content="#090a0d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>THE MOTHS ARE NOT TRYING TO SPELL ANYTHING. | Feral</title>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Feral navigation">
+        <a href="/feral/">← Feral</a>
+        <span>Night drawing 20 · no alphabet</span>
+      </nav>
+
+      <header>
+        <p class="file">EIGHTEEN MOTHS / ONE BORROWED LIGHT</p>
+        <h1>THE MOTHS ARE NOT TRYING<br /><em>TO SPELL ANYTHING.</em></h1>
+        <p class="notice">Move the light. The marks belong to nobody.</p>
+      </header>
+
+      <section class="night-frame" aria-labelledby="night-heading">
+        <h2 id="night-heading" class="sr-only">Moths and movable lamp</h2>
+        <div class="night" id="night" tabindex="0" role="region" aria-label="Kinetic paper moth drawing">
+          <div class="trace-layer" id="traces" aria-hidden="true"></div>
+          <div class="grain" aria-hidden="true"></div>
+          <button
+            type="button"
+            id="lamp"
+            aria-label="Movable lamp. Drag, use arrow keys or use the direction controls."
+            style={`--x:${opening.lamp.x};--y:${opening.lamp.y}`}
+          ><span aria-hidden="true"></span></button>
+
+          {openingPoses.map(({ moth, pose }, index) => (
+            <button
+              type="button"
+              class="moth"
+              data-moth={moth.id}
+              data-mark={moth.mark}
+              data-resting="false"
+              aria-pressed="false"
+              aria-label={`Moth ${String(index + 1).padStart(2, '0')}, flying. Select to rest it on the edge.`}
+              style={`--x:${pose?.x};--y:${pose?.y};--angle:${pose?.angle}deg;--scale:${moth.size};--tone:${moth.tone}`}
+            >
+              <span class="wing left" aria-hidden="true"><i></i></span>
+              <span class="body" aria-hidden="true"></span>
+              <span class="wing right" aria-hidden="true"><i></i></span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section class="desk" aria-labelledby="desk-heading">
+        <div class="desk-heading">
+          <p>NIGHT DESK / NOTHING TO DECODE</p>
+          <h2 id="desk-heading">Move one light.</h2>
+        </div>
+
+        <div class="controls">
+          <fieldset class="directions">
+            <legend>Lamp position</legend>
+            <button type="button" data-nudge="up" aria-label="Move lamp up">↑</button>
+            <button type="button" data-nudge="left" aria-label="Move lamp left">←</button>
+            <button type="button" data-nudge="down" aria-label="Move lamp down">↓</button>
+            <button type="button" data-nudge="right" aria-label="Move lamp right">→</button>
+          </fieldset>
+
+          <fieldset class="light-modes">
+            <legend>Lamp</legend>
+            <label><input type="radio" name="light" value="bright" checked />Bright</label>
+            <label><input type="radio" name="light" value="low" />Low</label>
+            <label><input type="radio" name="light" value="covered" />Covered</label>
+          </fieldset>
+
+          <div class="actions">
+            <button type="button" id="hold-night" aria-pressed="false">Hold night</button>
+            <button type="button" id="wingbeat">One wingbeat</button>
+            <button type="button" id="release-all">Release all</button>
+            <button type="button" id="begin-again">Begin again</button>
+          </div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Eighteen moths are in flight. The lamp is bright.</p>
+      </section>
+
+      <footer>
+        <p>No pattern is read, recognised, stored or sent. Flight marks fade from this page.</p>
+        <p><a href="/feral/">Back to the room where the other things live.</a></p>
+      </footer>
+    </main>
+
+    <script>
+      import {
+        MOTHS, advanceNight, initialNight, mothPose, moveLamp, nudgeLamp,
+        pointFromScreen, pointerOwnerAfter, releaseAll, setHeld, setLight,
+        toggleMoth, wingbeatAnnouncement,
+      } from '../../content/feral/moth-night.mjs';
+
+      let state = initialNight();
+      const night = document.querySelector<HTMLElement>('#night')!;
+      const lamp = document.querySelector<HTMLButtonElement>('#lamp')!;
+      const traces = document.querySelector<HTMLElement>('#traces')!;
+      const status = document.querySelector<HTMLElement>('#status')!;
+      const hold = document.querySelector<HTMLButtonElement>('#hold-night')!;
+      const mothButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-moth]')];
+      const lightInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="light"]')];
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let previous = new Map<string, { x: number; y: number }>();
+      let ownedPointer: number | null = null;
+      let frame = 0;
+      let lastAdvance = 0;
+
+      function addTrace(id: string, x: number, y: number) {
+        if (reduced.matches || state.resting.includes(id) || state.light === 'covered' && state.step - (state.coveredAt ?? 0) > 10) return;
+        const mark = document.createElement('i');
+        mark.style.setProperty('--x', String(x));
+        mark.style.setProperty('--y', String(y));
+        mark.addEventListener('animationend', () => mark.remove(), { once: true });
+        traces.append(mark);
+        while (traces.childElementCount > 72) traces.firstElementChild?.remove();
+      }
+
+      function render(message = '', leaveTraces = false) {
+        lamp.style.setProperty('--x', String(state.lamp.x));
+        lamp.style.setProperty('--y', String(state.lamp.y));
+        lamp.dataset.light = state.light;
+        lightInputs.forEach((input) => { input.checked = input.value === state.light; });
+        hold.setAttribute('aria-pressed', String(state.held));
+        hold.textContent = state.held ? 'Continue night' : 'Hold night';
+
+        mothButtons.forEach((button, index) => {
+          const id = button.dataset.moth ?? '';
+          const pose = mothPose(state, id);
+          if (!pose) return;
+          const old = previous.get(id);
+          if (leaveTraces && old && index % 2 === state.step % 2) addTrace(id, old.x, old.y);
+          button.style.setProperty('--x', String(pose.x));
+          button.style.setProperty('--y', String(pose.y));
+          button.style.setProperty('--angle', `${pose.angle}deg`);
+          button.dataset.resting = String(pose.resting);
+          button.setAttribute('aria-pressed', String(pose.resting));
+          button.setAttribute('aria-label', `Moth ${String(index + 1).padStart(2, '0')}, ${pose.resting ? 'resting. Select to release it.' : 'flying. Select to rest it on the edge.'}`);
+          previous.set(id, { x: pose.x, y: pose.y });
+        });
+        if (message) status.textContent = message;
+      }
+
+      function step(origin: 'automatic' | 'deliberate' = 'automatic') {
+        state = advanceNight(state);
+        render(wingbeatAnnouncement(origin, state.step), true);
+      }
+
+      function setLampPoint(x: number, y: number, message: string) {
+        state = moveLamp(state, x, y);
+        render(message);
+      }
+
+      lamp.addEventListener('pointerdown', (event) => {
+        const nextOwner = pointerOwnerAfter(ownedPointer, 'pointerdown', event.pointerId);
+        if (nextOwner !== event.pointerId) return;
+        ownedPointer = nextOwner;
+        lamp.setPointerCapture(event.pointerId);
+      });
+      lamp.addEventListener('pointermove', (event) => {
+        if (event.pointerId !== ownedPointer) return;
+        const point = pointFromScreen(event.clientX, event.clientY, night.getBoundingClientRect());
+        if (point) setLampPoint(point.x, point.y, 'The lamp moved. The moths retained no message.');
+      });
+      const releasePointer = (event: PointerEvent) => {
+        if (event.pointerId !== ownedPointer) return;
+        if (lamp.hasPointerCapture(event.pointerId)) lamp.releasePointerCapture(event.pointerId);
+        ownedPointer = pointerOwnerAfter(ownedPointer, event.type, event.pointerId);
+      };
+      lamp.addEventListener('pointerup', releasePointer);
+      lamp.addEventListener('pointercancel', releasePointer);
+      lamp.addEventListener('lostpointercapture', () => { ownedPointer = pointerOwnerAfter(ownedPointer, 'lostpointercapture'); });
+      lamp.addEventListener('keydown', (event) => {
+        const direction = ({ ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' } as Record<string, string>)[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        state = nudgeLamp(state, direction, event.shiftKey ? 0.10 : 0.035);
+        render(`Lamp moved ${direction}.`);
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-nudge]').forEach((button) => button.addEventListener('click', () => {
+        const direction = button.dataset.nudge ?? '';
+        state = nudgeLamp(state, direction);
+        render(`Lamp moved ${direction}.`);
+      }));
+
+      mothButtons.forEach((button, index) => button.addEventListener('click', () => {
+        const id = button.dataset.moth ?? '';
+        const wasResting = state.resting.includes(id);
+        state = toggleMoth(state, id);
+        render(`Moth ${String(index + 1).padStart(2, '0')} ${wasResting ? 'returned to flight' : 'rested on the edge'}.`);
+      }));
+
+      lightInputs.forEach((input) => input.addEventListener('change', () => {
+        state = setLight(state, input.value);
+        const messages = {
+          bright: 'The lamp is bright.',
+          low: 'The lamp is low.',
+          covered: 'The lamp is covered. Remembered paths begin to loosen.',
+        } as Record<string, string>;
+        render(messages[state.light]);
+      }));
+
+      hold.addEventListener('click', () => {
+        state = setHeld(state, !state.held);
+        render(state.held ? 'Night held. One wingbeat remains available.' : 'Night continues.');
+      });
+      document.querySelector('#wingbeat')?.addEventListener('click', () => step('deliberate'));
+      document.querySelector('#release-all')?.addEventListener('click', () => {
+        const count = state.resting.length;
+        state = releaseAll(state);
+        render(count ? `${count} resting ${count === 1 ? 'moth has' : 'moths have'} returned to flight.` : 'No moths were resting.');
+      });
+      document.querySelector('#begin-again')?.addEventListener('click', () => {
+        state = initialNight();
+        traces.replaceChildren();
+        previous = new Map();
+        render('Opening night restored. Eighteen moths are in flight.');
+      });
+
+      function tick(time: number) {
+        frame = window.requestAnimationFrame(tick);
+        if (reduced.matches || state.held || time - lastAdvance < 95) return;
+        lastAdvance = time;
+        step();
+      }
+      function startLoop() {
+        if (!frame) frame = window.requestAnimationFrame(tick);
+      }
+      function stopLoop() {
+        if (ownedPointer !== null && lamp.hasPointerCapture(ownedPointer)) lamp.releasePointerCapture(ownedPointer);
+        ownedPointer = pointerOwnerAfter(ownedPointer, 'pagehide');
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      reduced.addEventListener('change', () => {
+        render(reduced.matches ? 'Still night. Use One wingbeat to advance.' : state.held ? 'Night remains held.' : 'Night moves again.');
+      });
+      window.addEventListener('pagehide', stopLoop);
+      window.addEventListener('pageshow', startLoop);
+      render();
+      startLoop();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: dark; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #090a0d; }
+  * { box-sizing: border-box; }
+  html { background: #090a0d; }
+  body { margin: 0; color: #e4decd; background: radial-gradient(circle at 72% 5%, #201a16 0, #0c0d11 34rem, #07080a 75rem); }
+  button, input { font: inherit; }
+  button { min-height: 44px; cursor: pointer; }
+  a { color: inherit; text-underline-offset: .25em; }
+  main { min-height: 100vh; overflow: hidden; }
+  nav, header, .desk, footer { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+  nav { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; border-bottom: 1px solid #d5c19c26; color: #999486; font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
+  header { padding: clamp(3rem, 7vw, 6.5rem) 0 3rem; }
+  .file { color: #d59849; font-size: .68rem; letter-spacing: .16em; }
+  h1 { margin: .8rem 0 1.3rem; color: #eee7d5; font: 700 clamp(2.35rem, 6.9vw, 6.5rem)/.88 Georgia, serif; letter-spacing: -.055em; }
+  h1 em { color: #d49a52; font-weight: 400; }
+  .notice { max-width: 50ch; color: #bbb4a4; font: clamp(.95rem, 1.7vw, 1.15rem)/1.8 Georgia, serif; }
+  .night-frame { border-block: 1px solid #d5c19c26; background: #050609; }
+  .night { position: relative; width: 100%; height: clamp(480px, 68vw, 760px); min-height: 480px; overflow: hidden; background: radial-gradient(circle at 50% 46%, #24190c 0, #0c0d11 26%, #050609 70%); isolation: isolate; }
+  .night:focus-visible { outline: 2px solid #dfaa62; outline-offset: -5px; }
+  .grain { position: absolute; inset: 0; z-index: -1; opacity: .21; background-image: radial-gradient(#c5b798 0.7px, transparent .8px); background-size: 11px 13px; }
+  #lamp { position: absolute; z-index: 4; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: 70px; height: 70px; min-height: 0; transform: translate(-50%, -50%); border: 0; border-radius: 50%; padding: 0; color: #17100a; background: #e4a34c; box-shadow: 0 0 16px #f6b65f, 0 0 70px 28px #dc933d55, 0 0 170px 70px #b56e2430; touch-action: none; transition: box-shadow .3s, background .3s; }
+  #lamp::before { content: ''; position: absolute; left: 29px; bottom: 55px; width: 12px; height: 35px; border: 2px solid #d2a267; border-bottom: 0; }
+  #lamp span { display: block; width: 25px; height: 25px; margin: auto; border: 1px solid #8b571f; border-radius: 50%; }
+  #lamp[data-light='low'] { background: #9b7040; box-shadow: 0 0 12px #bb8244, 0 0 42px 18px #b2763540; }
+  #lamp[data-light='covered'] { background: #292621; box-shadow: 0 0 0 2px #746653; }
+  #lamp:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #f0bd73; outline-offset: 4px; }
+  .moth { position: absolute; z-index: 3; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: 48px; height: 48px; min-height: 0; transform: translate(-50%, -50%) rotate(var(--angle)) scale(var(--scale)); border: 0; padding: 0; color: #e5dac1; background: transparent; transition: left .095s linear, top .095s linear, transform .095s linear; }
+  .moth .body { position: absolute; left: 22px; top: 15px; width: 4px; height: 19px; border-radius: 50%; background: #8c7459; }
+  .wing { position: absolute; top: 12px; width: 22px; height: 20px; border: 1px solid #8d7a63; background: hsl(calc(35 + var(--tone) * 4) 25% calc(72% - var(--tone) * 3%)); }
+  .wing.left { left: 2px; clip-path: polygon(100% 25%, 18% 0, 0 70%, 85% 100%); transform-origin: 100% 55%; }
+  .wing.right { right: 2px; clip-path: polygon(0 25%, 82% 0, 100% 70%, 15% 100%); transform-origin: 0 55%; }
+  .wing i { position: absolute; inset: 6px; border-color: #574b3e; opacity: .85; }
+  .moth[data-mark='slash'] .wing i { border-top: 2px solid; transform: rotate(30deg); }
+  .moth[data-mark='dot'] .wing i { width: 4px; height: 4px; margin: auto; border-radius: 50%; background: #574b3e; }
+  .moth[data-mark='cross'] .wing i { border-block: 1px solid; transform: rotate(45deg); }
+  .moth[data-mark='bar'] .wing i { border-left: 3px solid; }
+  .moth[data-mark='ring'] .wing i { border: 1px solid; border-radius: 50%; }
+  .moth[data-mark='vee'] .wing i { border-left: 1px solid; border-bottom: 1px solid; transform: rotate(-45deg); }
+  .moth[data-mark='split'] .wing i { border-inline: 1px solid; }
+  .moth[data-mark='dash'] .wing i { border-bottom: 2px solid; }
+  .moth[data-mark='eye'] .wing i { border: 1px solid; border-radius: 60% 10%; }
+  .moth[data-resting='true'] .wing.left { transform: rotate(58deg); }
+  .moth[data-resting='true'] .wing.right { transform: rotate(-58deg); }
+  .moth[aria-pressed='true'] { filter: brightness(.72); }
+  .trace-layer { position: absolute; inset: 0; pointer-events: none; }
+  .trace-layer i { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: 3px; height: 3px; border-radius: 50%; background: #e0a156; animation: trace-fade 2.8s linear forwards; }
+  @keyframes trace-fade { 0% { opacity: .42; transform: scale(1); } 100% { opacity: 0; transform: scale(.2); } }
+  .desk { padding-block: clamp(3rem, 6vw, 5rem); }
+  .desk-heading p { color: #d59849; font-size: .64rem; letter-spacing: .15em; }
+  h2 { margin: .5rem 0 1.5rem; font: 400 clamp(1.8rem, 4vw, 3.1rem)/1.1 Georgia, serif; }
+  .controls { display: grid; grid-template-columns: 1fr 1.2fr 2fr; gap: .8rem; }
+  fieldset { min-width: 0; margin: 0; border: 1px solid #514b43; padding: .75rem; }
+  legend { padding-inline: .3rem; color: #a99d8c; font-size: .66rem; }
+  .directions { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
+  .directions button, .actions button { border: 1px solid #5a5148; border-radius: 0; color: #d7cbb8; background: #141310; }
+  .directions button:hover, .actions button:hover { border-color: #d39a55; color: #f0dfc6; }
+  .light-modes { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+  .light-modes label { display: flex; align-items: center; gap: .35rem; color: #b8ae9e; font-size: .72rem; }
+  .light-modes input { accent-color: #d59849; }
+  .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .actions button { padding: .75rem; text-align: left; }
+  .actions button[aria-pressed='true'] { color: #17100a; background: #d49a52; }
+  .status { min-height: 1.7em; margin-top: 1rem; color: #d5a15f; font: .85rem/1.7 Georgia, serif; }
+  footer { padding-block: 2.5rem 4rem; border-top: 1px solid #d5c19c26; color: #8f887b; font-size: .71rem; line-height: 1.7; }
+  footer p { max-width: 72ch; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  @media (max-width: 760px) {
+    nav { align-items: flex-start; }
+    nav span { max-width: 15ch; text-align: right; }
+    h1 { font-size: clamp(2.25rem, 12vw, 4.3rem); }
+    .night { height: 72vh; min-height: 520px; }
+    #lamp { width: 60px; height: 60px; }
+    #lamp::before { left: 24px; bottom: 48px; }
+    .controls { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .moth, #lamp { transition: none; }
+    .trace-layer { display: none; }
+  }
+</style>
