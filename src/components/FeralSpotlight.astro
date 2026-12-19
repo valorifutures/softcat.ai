@@ -22,7 +22,7 @@ const born = dateLabel(creation.born);
       <span>ALSO FROM FERAL / MOST RECENT CREATION</span>
       <a href={latestCreation.route}>{latestCreation.title} <time datetime={latestCreation.born}>{dateLabel(latestCreation.born)}</time> <span aria-hidden="true">↗</span></a>
     </div>}
-    <div class="spotlight-record"><span>Published <time datetime={creation.born}>{born}</time></span><a href="/feral">Explore all {manifest.length} creations →</a></div>
+    <div class="spotlight-record"><span>{creation.title} · made <time datetime={creation.born}>{born}</time></span><a href="/feral">Explore all {manifest.length} creations →</a></div>
   </div>
 </section>
 
