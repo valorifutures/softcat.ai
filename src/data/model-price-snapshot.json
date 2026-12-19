@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-18T11:32:55.349Z",
+  "checkedAt": "2026-12-19T10:57:17.780Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "9ea67aa5dfd2b5ad5272a64f97956fbfe8573279471b11ae5c58f87b67574785",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/50286522047",
+  "sourceSha256": "58e52f76ad9e602bf85c35bc333ad6c7f6b6ef09ff8cf29316a6a4c2fbaf8cab",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/50478894120",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 472,
+  "catalogueModels": 479,
   "previousCatalogueModels": 472,
   "catalogueFloor": 378,
   "trackedModels": 39,
@@ -13,11 +13,11 @@
   "expectedListedMatched": 28,
   "newlyNotListed": 0,
   "allowedNewlyNotListed": 2,
-  "verified": 24,
+  "verified": 25,
   "notListed": 11,
-  "reviewNeeded": 4,
+  "reviewNeeded": 3,
   "unverified": 0,
-  "priceChanges": 2,
+  "priceChanges": 1,
   "checks": [
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -40,7 +40,7 @@
       "id": "qwen/qwen3.6-27b",
       "status": "verified",
       "previous": {
-        "inputPrice": 0.32,
+        "inputPrice": 0.45,
         "outputPrice": 3.2
       },
       "quoted": {
@@ -58,7 +58,7 @@
       "status": "review-needed",
       "previous": {
         "inputPrice": 0.05,
-        "outputPrice": 0.9
+        "outputPrice": 0.878
       },
       "quoted": {
         "inputPrice": 0.117,
@@ -672,44 +672,31 @@
         "outputPrice": 4.4
       },
       "quoted": {
-        "inputPrice": 1.4,
-        "outputPrice": 4.4
+        "inputPrice": 0.94,
+        "outputPrice": 2.95
       },
       "applied": {
-        "inputPrice": 1.4,
-        "outputPrice": 4.4
+        "inputPrice": 0.94,
+        "outputPrice": 2.95
       },
       "issues": []
     },
     {
       "id": "z-ai/glm-5",
-      "status": "review-needed",
+      "status": "verified",
       "previous": {
         "inputPrice": 0.6,
         "outputPrice": 1.92
       },
       "quoted": {
-        "inputPrice": 1,
-        "outputPrice": 3.2
+        "inputPrice": 0.6,
+        "outputPrice": 1.92
       },
       "applied": {
         "inputPrice": 0.6,
         "outputPrice": 1.92
       },
-      "issues": [
-        {
-          "field": "inputPrice",
-          "reason": "delta-over-50-percent",
-          "previous": 0.6,
-          "quoted": 1
-        },
-        {
-          "field": "outputPrice",
-          "reason": "delta-over-50-percent",
-          "previous": 1.92,
-          "quoted": 3.2
-        }
-      ]
+      "issues": []
     },
     {
       "id": "x-ai/grok-4.3",
