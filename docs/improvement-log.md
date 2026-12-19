@@ -3346,3 +3346,52 @@ review date, Feral creative file, content record, archive, current price value
 or workflow schedule changed. Physical touch and a narrow live viewport remain
 unavailable.
 
+## 19 December 2026: identify the older Feral spotlight date
+
+The homepage linked to the newest Feral creation, dated 18 December, and then
+presented `Published 18 Sept 2026` without naming the older spotlight item. In
+reading order, the September date could appear to describe the newest link.
+The spotlight now reads `Off Register · made 18 Sept 2026`, while the newest
+cycle keeps its own 18 December date.
+
+[PR 367](https://github.com/valorifutures/softcat.ai/pull/367) reviewed exact
+head `fcafd3904a2cd87338d8fb69f35848f978bae3ea`.
+[Hosted run 50464393610](https://github.com/valorifutures/softcat.ai/actions/runs/50464393610)
+passed boundary, recovery and build, and the exact-head review found no issues.
+Main was re-read unchanged before the reviewed head squash-merged as
+`4e34bf6065a5f09c21735c52da321898caa4ad34`.
+[Pages run 50464698845](https://github.com/valorifutures/softcat.ai/actions/runs/50464698845)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 286 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both
+research receipt reruns. Every content, tools-data, price-history and Horizon
+validator, the 659-page production build and offline audit passed. The audit
+checked 34,494 internal links, 3,371 local assets or metadata references,
+48,753 accessibility elements and relationships, 422 search entries, 184
+content records and 227 retirement notices with zero errors. Horizon validation
+retained seven intentional 98-day review warnings and zero errors.
+
+The live homepage showed `Off Register · made 18 Sept 2026` and kept the newest
+creation, `THE MOTHS ARE NOT TRYING TO SPELL ANYTHING.`, dated 18 December. It
+reported a 19 December 2026 08:23 UTC build, had one h1 and one main landmark,
+no broken images and no document-width overflow at the available 1,348-pixel
+viewport. The only browser-console error came from the browser extension, not
+the site.
+
+The live domain checker was also exercised behaviourally against `softcat.ai`:
+all ten DNS queries returned interpretable replies across Cloudflare and Google,
+the positive DNS result did not claim website availability, and its copy action
+produced a 21-line evidence brief with domain, checked time, both sources and
+the stated limitation. The live Pipeline accurately showed the 18 December
+price run and its four held fields.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml`
+remains manual-only. The sole-owner
+[price run 50286522047](https://github.com/valorifutures/softcat.ai/actions/runs/50286522047)
+completed its bounded partial publication on 18 December; no duplicate refresh
+was launched. No Feral creation, retired generator or Horizon review ran. No
+Horizon prediction or review date, Feral creative file, content record, archive,
+current price value or workflow schedule changed. Physical touch and a narrow
+live viewport remain unavailable.
+
