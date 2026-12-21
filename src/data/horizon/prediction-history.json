@@ -2747,5 +2747,217 @@
         }
       }
     ]
+  },
+  {
+    "id": "predictions-2026-12-21",
+    "date": "2026-12-21",
+    "reason": "Two independent reviewers reassessed all five forecasts against current primary sources. The change advocate proposed a specific one-year move for every forecast, earlier for general intelligence, production agents and robotics, and later for software creation and education. The test challenger rejected each amount against the published breadth, replication, cohort, duration, intervention, economics or durability rules. New evidence strengthens the direction of travel and exposes fresh counterevidence, but none supplies a principled number of days or meets a full resolution test. Every target, milestone and criterion stays unchanged, with zero days added or removed, and all sixteen earlier entries remain preserved.",
+    "records": [
+      {
+        "earlier": "Independent teams reproduce skilled-human performance across newly created domains without task-specific tuning or undisclosed human help.",
+        "evidence": [
+          {
+            "title": "Epoch AI: unfamiliar strategy-game evaluation",
+            "url": "https://epoch.ai/data-insights/slay-the-spire-2-dread-mode",
+            "date_label": "17 December 2026, assessed 21 December",
+            "finding": "Epoch reports GPT-6.3 Astra winning 15 of 90 runs on a newly released, visually controlled strategy-game mode. Its 16.7% win rate exceeded the broader uploaded human sample at 6.1%, while remaining below the strongest recorded player at 34.85%.",
+            "limit": "This is one game domain with one evaluation team, not two preregistered teams testing the same frozen system across ten domains and 100 post-freeze tasks per domain. The human samples used different random seeds and the strongest recorded person remained substantially ahead."
+          },
+          {
+            "title": "Epoch AI: inference scaling for research mathematics",
+            "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+            "date_label": "16 December 2026, assessed 21 December",
+            "finding": "Epoch gave two frozen models up to 32 times the normal budget on 68 FrontierMath Erdős problems. A 32-agent GPT-6.2 Astra swarm solved 25%, and the experiment produced six previously unpublished solutions verified in Lean.",
+            "limit": "The result covers one mathematical domain under very large disclosed inference budgets. It has no matched skilled-adult median across the declared domains, and success cost varied by two to ten times between attempts."
+          }
+        ],
+        "id": "scenario-agi",
+        "later": "Public benchmark gains fail to transfer to fresh tasks, or broad competence continues to depend on specialist retraining and extensive human correction.",
+        "milestone": "A general-purpose AI will independently demonstrate skilled-human performance across a broad set of unfamiliar cognitive tasks.",
+        "rationale": "We retain end-2031. The independent game result and verified research-mathematics solutions strengthen the case that unfamiliar planning and high-end reasoning are improving. They remain narrow tests rather than two preregistered evaluations of one frozen system across our ten domains. A one-year acceleration was the strongest change case, but that amount is the smallest annual display change rather than an estimate supported by these results.",
+        "resolution": [
+          "Two evaluation teams independent of the model provider test the same frozen general-purpose system on independently created tasks. Each preregisters task-construction rules, scoring and human recruitment before testing, then publishes its protocol, human comparison, tools, time budgets and results.",
+          "Each evaluation covers language, mathematics, coding, factual synthesis, scientific reasoning, visual-spatial reasoning, planning, social reasoning, learning new rules and switching between tasks. Each domain contains at least 100 tasks created after the system was frozen. No task-specific retraining is allowed.",
+          "The system reaches or exceeds the median of relevant skilled adult participants in every domain under the same stated time allowance. This is our operational AGI threshold, not a claim that every definition of AGI has been satisfied."
+        ],
+        "target_date": "2031-12-31",
+        "title": "General intelligence",
+        "uncertainty": "Very uncertain timing. A generalisation breakthrough could bring this forward sharply, while persistent failures on unfamiliar tasks could put it beyond 2031. Our test is a declared working definition, not an industry standard.",
+        "decision": {
+          "case_for_change": "Move one year earlier to 31 December 2030: GPT-6.3 Astra beat the broader human sample on an unfamiliar strategy-game mode, while a separate Epoch experiment produced six previously unpublished research-mathematics solutions verified in Lean.",
+          "challenge": "The game covers one domain and 90 runs, with the strongest recorded person still about twice as successful. The mathematics work covers one domain under very large budgets. Neither source provides two independent preregistered teams, ten domains, 100 post-freeze tasks per domain or matched skilled-adult medians for one frozen system.",
+          "judgement": "The breadth, independence and calibration challenge carries. Retain 31 December 2031 with zero days moved and no milestone change. One year does not follow from two narrow evaluations.",
+          "reconsider": "Reconsider earlier when one independent preregistered evaluation approaches the full frozen-system threshold across all ten domains with skilled-adult baselines and a second independent replication is underway. Reconsider later if successive systems remain below those baselines in several domains under stable protocols.",
+          "source_urls": [
+            "https://epoch.ai/data-insights/slay-the-spire-2-dread-mode",
+            "https://epoch.ai/publications/inference-scaling-research-mathematics"
+          ]
+        }
+      },
+      {
+        "earlier": "Customer-confirmed 90-day results show high autonomous completion across multiple systems and sectors, including failures and recovery costs.",
+        "evidence": [
+          {
+            "title": "AWS: Warner Bros. Discovery production finance agents",
+            "url": "https://aws.amazon.com/blogs/awsforsap/100-days-to-value-how-warner-bros-discovery-put-ai-agents-to-work-on-procurement-and-finance-errors-on-aws/",
+            "date_label": "17 December 2026, assessed 21 December",
+            "finding": "Warner Bros. Discovery reports two production agents spanning disconnected finance systems. Its invoice workflow had processed 563 invoices since 31 July, with users approving 95% of recommendations.",
+            "limit": "This is one organisation. People approve every write-back, the invoice cohort is below 1,000 cases and the report does not publish a second 1,000-case cohort, an 80% no-human-step completion rate, fixed eligibility, failures or escalations."
+          },
+          {
+            "title": "AWS: Amazon bank-account workflow",
+            "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
+            "date_label": "15 December 2026, assessed 21 December",
+            "finding": "Amazon says five specialised agents now run a production bank-account-opening workflow across its records and communication systems. Evaluated form-population accuracy rose from about 30% to above 90%, with people approving two irreversible actions.",
+            "limit": "This is one workflow at one organisation. Reported turnaround reductions are expected rather than a completed 90-day cohort, and no consecutive case count, autonomous completion rate, failure denominator or escalation rate is published."
+          }
+        ],
+        "id": "scenario-agentic-work",
+        "later": "Manual rescue, fragile integrations or operating costs prevent teams expanding beyond isolated queues.",
+        "milestone": "AI agents will run repeatable business workflows across at least ten organisations, with people managing exceptions.",
+        "rationale": "We retain end-2028. Warner Bros. Discovery adds one organisation with two cross-system production workflows, and Amazon adds another substantial controlled workflow. These are meaningful advances towards replication, but neither report provides the per-workflow 90-day, 1,000-case, 80% completion and failure-inclusive evidence required at ten organisations. Moving one year earlier because the named deployment count grew would turn directional momentum into false precision.",
+        "resolution": [
+          "Customer-confirmed or independently evaluated public reports name ten organisations across at least three sectors. Each runs two distinct production workflows spanning at least two business systems.",
+          "Each workflow reports at least 1,000 consecutive eligible cases over at least 90 days. At least 80% finish without a person executing workflow steps. Eligibility, acceptance tests and escalation rules are fixed before the reporting period.",
+          "People may authorise consequential decisions and handle exceptions. Reports include failures and escalations in the denominator. This predicts repeatable operation at ten organisations, not majority adoption or unattended businesses."
+        ],
+        "target_date": "2028-12-31",
+        "title": "Agents at work",
+        "uncertainty": "Timing remains uncertain. Vendor case studies rarely publish consecutive-case failure and intervention data, so the milestone could occur before enough public evidence exists to verify it.",
+        "decision": {
+          "case_for_change": "Move one year earlier to 31 December 2027: Warner Bros. Discovery now reports two production workflows, while Amazon reports a five-agent production workflow with form accuracy above 90%. Together with the deployments reviewed on 14 December, the named production base is growing towards ten organisations.",
+          "challenge": "The new evidence covers two organisations, and only Warner Bros. Discovery reports two workflows. Neither source publishes two qualifying 90-day, 1,000-case cohorts per organisation, at least 80% no-human-step completion, fixed eligibility or all failures and escalations. Human approvals are expected, but manual execution and exception denominators remain unknown.",
+          "judgement": "The replication and failure-inclusive cohort argument carries. Retain 31 December 2028 with zero days moved and no milestone change. The additional named deployments do not calibrate a one-year acceleration.",
+          "reconsider": "Reconsider earlier when named organisations across three sectors publish two cross-system workflows each with fixed 90-day, 1,000-case cohorts, at least 80% no-human-step completion and all failures and escalations included. Reconsider later if mature deployments remain below 80% after rescues and hard cases are counted.",
+          "source_urls": [
+            "https://aws.amazon.com/blogs/awsforsap/100-days-to-value-how-warner-bros-discovery-put-ai-agents-to-work-on-procurement-and-finance-errors-on-aws/",
+            "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
+          ]
+        }
+      },
+      {
+        "earlier": "Customers publish six-month multi-task fleet results, lower intervention rates and repeat purchases supported by full operating costs.",
+        "evidence": [
+          {
+            "title": "Agility Robotics: December commercial update",
+            "url": "https://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-highlights-growing-commercial-momentum-and",
+            "date_label": "16 December 2026, assessed 21 December",
+            "finding": "Agility reports agreements for eight new customer-facility deployments in 2026, more than 100,000 totes moved at GXO and more than $300 million in committed multi-year Digit 5 orders. Early access is targeted for 2027.",
+            "limit": "The update combines live work, agreements and future commitments. Digit 5 remains in development, and orders and deployments are subject to product and contractual milestones. It does not publish multi-task, intervention, teleoperation or full-cost results."
+          },
+          {
+            "title": "Agility Robotics: Mercado Libre commercial agreement",
+            "url": "https://www.agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement",
+            "date_label": "Current agreement, assessed 21 December 2026",
+            "finding": "Mercado Libre and Agility announce a planned Digit deployment at a Texas fulfilment site and say they will explore further applications. The announcement repeats that Digit has moved more than 100,000 totes in live operations.",
+            "limit": "A planned single-site deployment and an aggregate tote count do not show six months at ten sites, two task families per site, instruction-based task learning, 95% intervention-free cycles or customer-published cost parity."
+          }
+        ],
+        "id": "scenario-robotics",
+        "later": "Maintenance, low utilisation, teleoperation or poor transfer between tasks keeps the cost of successful work above the existing process.",
+        "milestone": "Adaptable robots will perform several useful jobs routinely across factories and warehouses, with demonstrated operating economics.",
+        "rationale": "We retain end-2031. The new agreements, orders and live tote count make broader commercial deployment more plausible. Most of the evidence remains commitments or one task family, while Digit 5 is still in development. The published test requires site-level six-month operation, task transfer, intervention and teleoperation denominators, and full customer economics. A one-year acceleration based on expected 2027 availability is therefore not calibrated.",
+        "resolution": [
+          "One commercially available robot platform using a shared general-purpose control model runs for six months at ten production sites belonging to at least three unrelated customers. It performs at least three materially different task families overall and at least two at each site. Customers demonstrate a new task learned from instructions or examples without writing task-specific control code.",
+          "Customer-confirmed reporting shows at least 95% of task cycles completed without human intervention. The reporting period, task mix, failures and supervised or teleoperated time are disclosed.",
+          "Customer-published cost per successful task matches or beats the incumbent process, including maintenance and supervision. This is a commercial-site milestone, not a prediction of routine household humanoids."
+        ],
+        "target_date": "2031-12-31",
+        "title": "Robotics",
+        "uncertainty": "The date is uncertain because reliability, safety and manufacturing must improve together. Strong demonstrations or a product launch would not be enough to count this as achieved.",
+        "decision": {
+          "case_for_change": "Move one year earlier to 31 December 2030: Agility reports eight new facility agreements, more than $300 million in committed orders, over 100,000 totes moved and a new Mercado Libre deployment agreement, with Digit 5 early access targeted for 2027.",
+          "challenge": "Agreements, orders and planned deployments are not six-month operating cohorts. The sources do not show one commercially available platform and shared model at ten sites, two task families per site, instruction-based task learning, 95% intervention-free cycles, disclosed teleoperation or full-cost parity.",
+          "judgement": "The same-platform, duration, intervention and economics argument carries. Retain 31 December 2031 with zero days moved and no milestone change. Expected availability and commitments do not establish a one-year acceleration.",
+          "reconsider": "Reconsider earlier when customer-confirmed six-month results cover one platform and control model across ten sites and three unrelated customers, with task transfer, task mix, interventions, teleoperation, failures and all-in task cost disclosed. Reconsider later if commitments slip or mature deployments remain intervention-heavy or uneconomic.",
+          "source_urls": [
+            "https://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-highlights-growing-commercial-momentum-and",
+            "https://www.agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement"
+          ]
+        }
+      },
+      {
+        "earlier": "Organisations publish consecutive-ticket results with little manual rescue and reliable post-deployment checks.",
+        "evidence": [
+          {
+            "title": "Anthropic: eight months of agents at work",
+            "url": "https://www.anthropic.com/institute/scaling-agents",
+            "date_label": "15 December 2026, assessed 21 December",
+            "finding": "Anthropic reports about 43,000 agents running concurrently on its main internal platform by October and says agents authored more than 90% of accepted changes in its main codebase. It describes agent-led migrations, fixes and longer-running work.",
+            "limit": "This is one provider reporting on its own organisation. The unit is accepted code changes and agent activity, not 100 consecutive eligible tickets through approved deployment and seven-day monitoring, with human corrections, failures, rollbacks and rescues disclosed."
+          },
+          {
+            "title": "OpenAI: Qodo production code review",
+            "url": "https://openai.com/business/customer-stories/qodo/",
+            "date_label": "18 December 2026, assessed 21 December",
+            "finding": "Qodo says it reviews millions of pull requests each month. Its resolver can send findings to a coding agent to investigate, implement fixes and run tests, while customers report large time savings from the review layer.",
+            "limit": "This is a vendor customer story centred on review and remediation. Developers act on findings, and it provides no pre-eligible ticket cohort, approved deployment, seven-day monitoring, failure, rollback or rescue denominator for ten named organisations."
+          }
+        ],
+        "id": "scenario-software-automation",
+        "later": "Review effort, rollback rates or legacy-system failures prevent agents reliably completing the whole delivery cycle.",
+        "milestone": "Coding agents will take most routine software tickets from specification to monitored production in at least ten organisations, with human approval.",
+        "rationale": "We retain end-2027. Anthropic materially strengthens the earlier-direction case, while Qodo shows very large production review volume and an automated fix path. The change advocate argued for a one-year delay because even this evidence stops before monitored deployment. The challenger carried: missing qualifying cohorts are not a measured failure of the forecast, and the new Anthropic evidence points in the opposite direction. Neither source supplies the complete-lifecycle denominator needed to move the date either way.",
+        "resolution": [
+          "Ten named organisations each publish customer-confirmed or independently evaluated results for at least 100 consecutive eligible tickets over at least 90 days. Eligibility is fixed before assignment: routine fixes or small features estimated at no more than one engineer-day.",
+          "More than half reach implementation, tests, review responses, approved deployment and seven days of monitoring without people writing or correcting the code. Humans still set requirements, review and authorise release.",
+          "Failed deployments, rollbacks and manually rescued tickets remain in the denominator. Merged pull requests alone do not meet the milestone. This does not predict autonomous ownership of all engineering work."
+        ],
+        "target_date": "2027-12-31",
+        "title": "Software creation",
+        "uncertainty": "This is an assertive forecast. Repository preparation, review effort and access to credible post-deployment results could delay verification. The date is our judgement, not a provider's commitment.",
+        "decision": {
+          "case_for_change": "Move one year later to 31 December 2028: Qodo reviews millions of pull requests and can route findings to a coding agent for fixes and tests, yet its mature production evidence still ends at review and remediation rather than approved deployment and seven-day monitoring.",
+          "challenge": "Absence of a qualifying cohort in a vendor review story is not evidence that the 2027 forecast will fail. Anthropic reports agents authoring more than 90% of accepted changes at substantial internal scale. Neither source reports ten named organisations, 100 consecutive eligible tickets over 90 days, no-human-code completion through deployment, seven-day monitoring, failures, rollbacks and rescues.",
+          "judgement": "The complete-lifecycle evidence is insufficient for movement in either direction. Retain 31 December 2027 with zero days moved and no milestone change. A one-year delay would be inferred from missing disclosure rather than a measured negative cohort.",
+          "reconsider": "Reconsider earlier when several named organisations publish consecutive 90-day cohorts of at least 100 eligible tickets, with more than half reaching approved deployment and seven-day monitoring without human-written corrections and with failures, rollbacks and rescues included. Reconsider later if mature qualifying cohorts remain below half or ten-organisation verification becomes implausible during 2027.",
+          "source_urls": [
+            "https://www.anthropic.com/institute/scaling-agents",
+            "https://openai.com/business/customer-stories/qodo/"
+          ]
+        }
+      },
+      {
+        "earlier": "Multi-site trials show replicated gains on delayed, unassisted tests across learner groups.",
+        "evidence": [
+          {
+            "title": "Lyu and colleagues: Guided Learning classroom comparisons",
+            "url": "https://arxiv.org/abs/2612.22620",
+            "date_label": "Submitted 14 December 2026, assessed 21 December",
+            "finding": "Two classroom comparisons involving 54 students each found higher assisted worksheet performance with Gemini Guided Learning, but immediate unaided post-test scores 13.0 percentage points below instructor teaching and 16.5 points below Gemini general mode.",
+            "limit": "The cohorts were small, the activities lasted one class meeting, assignments were not individually randomised and there was no delayed post-removal assessment. The study is accepted for EAAI/AAAI 2027 but does not meet the term-long or durability test."
+          },
+          {
+            "title": "Lee and colleagues: GenAI-supported reading trial",
+            "url": "https://link.springer.com/article/10.1007/s40692-026-00415-z",
+            "date_label": "12 December 2026, assessed 21 December",
+            "finding": "A randomised eight-week trial with 92 undergraduate English-language learners reports higher immediate post-course reading comprehension for the GenAI group than two controls, with Hedges effects of 0.688 and 0.750.",
+            "limit": "This was one short elective course at one institution. The outcome was measured at the end of treatment rather than at least eight weeks after AI removal, and the authors say the study cannot establish long-term effects."
+          }
+        ],
+        "id": "scenario-education-disruption",
+        "later": "Gains disappear without AI, fail to transfer, or depend on levels of human support that do not scale.",
+        "milestone": "Generative AI tutoring will show repeatable learning gains that last after the AI is put away, across schools or colleges.",
+        "rationale": "We retain end-2029. The new studies sharpen the central uncertainty rather than resolve it. A small Guided Learning comparison found worse immediate independent performance despite better assisted work, while a separate small randomised reading trial found positive immediate comprehension. Neither is term-long, multi-site or delayed for eight weeks after AI removal. The strongest change case was a one-year delay based on the negative result, but that amount is not supported by the mixed short-term evidence.",
+        "resolution": [
+          "Two independently evaluated, preregistered randomised trials of generative AI tutoring collectively cover at least 2,000 learners across at least 20 schools or colleges, with an intervention lasting at least one academic term. Each compares against a non-AI control with comparable teaching and learning time.",
+          "Both trials show statistically positive effects on unassisted assessments at least eight weeks after the intervention. Their combined standardised effect is at least 0.2, using an inverse-variance weighted mean of the reported primary outcomes.",
+          "Human teachers and safeguarding remain in place. The reports disclose attrition and assistance. This predicts demonstrated durable learning gains, not the replacement of teachers, schools or credentials."
+        ],
+        "target_date": "2029-12-31",
+        "title": "Education",
+        "uncertainty": "Benefits may depend heavily on tutor design, subject and student group. Immediate performance with assistance can improve without producing durable independent learning.",
+        "decision": {
+          "case_for_change": "Move one year later to 31 December 2030: a fresh classroom study found that Gemini Guided Learning improved assisted worksheets but left immediate unaided scores 13.0 points below instructor teaching and 16.5 points below general-mode Gemini, reinforcing the risk that supported performance does not become independent learning.",
+          "challenge": "The negative comparisons were small, short and not individually randomised, with no delayed assessment. A separate randomised eight-week trial found positive immediate comprehension. Neither study is a second independent term-long trial, covers the 20-site floor or reports an unassisted result eight weeks after removal, so neither calibrates a one-year delay.",
+          "judgement": "The duration, durability and mixed-evidence challenge carries. Retain 31 December 2029 with zero days moved and no milestone change. One negative immediate study does not justify a one-year delay.",
+          "reconsider": "Reconsider earlier when a second independent preregistered term-long trial brings combined evidence to at least 2,000 learners and 20 institutions, reports a positive unassisted outcome at least eight weeks after intervention and yields an inverse-variance combined effect of at least 0.2 with attrition and assistance disclosed. Reconsider later if several well-used qualifying trials remain null or negative.",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.22620",
+            "https://link.springer.com/article/10.1007/s40692-026-00415-z"
+          ]
+        }
+      }
+    ]
   }
 ]
