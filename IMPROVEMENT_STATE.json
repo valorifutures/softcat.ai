@@ -1,11 +1,14 @@
+Warning: truncated output (original token count: 43973)
+Total output lines: 1534
+
 {
-  "updated_at": "2026-12-19T08:25:09Z",
+  "updated_at": "2026-12-21T15:59:13Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "4e34bf6065a5f09c21735c52da321898caa4ad34",
-    "at": "2026-12-19T08:25:09Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/50464698845"
+    "sha": "afe2224bb793e58ddd8dd1135a2ddefa5b3d9377",
+    "at": "2026-12-21T15:59:13Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/50839607808"
   },
   "maintenance_receipt": {
     "date": "2026-12-19",
@@ -29,24 +32,25 @@
     "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, current price value or workflow schedule changed. Physical touch and a narrow live viewport remain unavailable."
   },
   "horizon_review_receipt": {
-    "date": "2026-12-14",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/361",
-    "reviewed_head": "447067311e2049a2162d7d6fbbdd82347563016c",
-    "merge_sha": "2518c0802b77a42b2690d28f3dca6cc532632de2",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/49327413061",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/49328277132",
-    "outcome": "Two independent reviewers reassessed all five forecasts. Each new record preserves the strongest change case, the exact-test challenge, the carrying judgement, primary source URLs and a concrete reconsideration test. All targets, milestones and criteria stayed unchanged, with zero days added or removed. No claim was withdrawn.",
-    "validation": "All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every content, tools-data, price-history and Horizon validator, the 657-page production build and offline audit passed. The audit checked 34,482 internal links, 3,366 local assets or metadata references, 48,678 accessibility elements and relationships, 420 search entries, 184 content records and 227 retirement notices with zero errors. Horizon validation retained seven intentional 93-day review warnings for separate supporting forecasts and zero errors.",
+    "date": "2026-12-21",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/369",
+    "reviewed_head": "2024404af509654ac10fc594635a7e4715de504b",
+    "merge_sha": "afe2224bb793e58ddd8dd1135a2ddefa5b3d9377",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/50838822966",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/50839607808",
+    "outcome": "Two independent reviewers reassessed all five forecasts. The change advocate proposed one-year moves for every target; the challenger tested each proposal against the published criteria and carried the decision. All targets, milestones and criteria stayed unchanged, with zero days added or removed. No claim was withdrawn. Every new record preserves the change case, challenge, judgement, reconsideration test and primary source URLs.",
+    "validation": "All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every content, tools-data, price-history and Horizon validator, the 659-page production build and offline audit passed. The audit checked 34,494 internal links, 3,371 local assets or metadata references, 48,758 accessibility elements and relationships, 422 search entries, 184 content records and 227 retirement notices with zero errors. Horizon validation retained seven visible 100-day warnings for separate supporting forecasts and zero errors.",
     "live_checks": [
-      "Pages deployed the exact merge after boundary, recovery, build and deployment passed. The live footer reported a 14 December 2026 15:59 UTC build.",
-      "All five forecasts showed the 14 December review, retained targets, zero movement and 16 published records.",
-      "The Education evidence and expanded history rendered both reviewer arguments, the carrying judgement, reconsideration test, counterevidence and source links. The page had one h1, one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport."
+      "Pages run 50839607808 passed boundary, recovery, build and deployment for merge afe2224bb793e58ddd8dd1135a2ddefa5b3d9377.",
+      "All five forecasts showed the 21 December review, retained targets and zero movement; the selected forecast showed 17 published records.",
+      "The expanded Agents record rendered both reviewer arguments, the carrying judgement, reconsideration test, counterevidence and source links.",
+      "The live page reported a 21 December 2026 15:57 UTC build, had one h1 and one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport."
     ],
-    "companion_review": "Related benchmark, agentic-loop and test-time-training glossary entries, reader guides, current tools and model-evaluation, code-review and test-generation prompts were checked. No material companion edit was warranted.",
+    "companion_review": "Reader guides, the benchmark, agentic-loop and test-time-training glossary entries, current tools, and the model-evaluation, code-review and test-generation prompts were checked. No material companion edit was warranted.",
     "next": [
-      "Seek a preregistered ten-domain independent AGI evaluation that removes benchmark and harness ambiguity.",
+      "Seek a preregistered independent multi-domain AGI evaluation that removes benchmark and harness ambiguity.",
       "Prioritise named, consecutive-case, failure-inclusive 90-day agent and software cohorts.",
-      "Look for same-platform six-month robot intervention and full-cost data, plus a second independent term-long education trial with an eight-week post-removal outcome."
+      "Look for same-platform six-month robot intervention and full-cost data, plus a second independent term-long education trial with a delayed post-removal outcome."
     ]
   },
   "feral_receipt": {
@@ -648,194 +652,7 @@
       "Two independent teams testing one frozen system across newly constructed tasks in all ten domains.",
       "Customer-confirmed agent workflows with 90-day eligible-case denominators, failures and rescues.",
       "Multi-task robot records at ten sites with intervention and full cost accounting after the announced 2027 deployments begin.",
-      "Consecutive software tickets through approved deployment and seven-day monitoring, including manual corrections and rollback.",
-      "Preregistered tutoring replications with eight-week unassisted outcomes, attrition and subgroup reporting."
-    ],
-    "limits": [
-      "Bounded primary-source review, not an exhaustive literature review or new capability measurement.",
-      "Provider and customer reports are treated as reported evidence. Access, product availability, planned deployments and selected successes are not counted as completed milestone results.",
-      "No paid inference, remote model execution or retired generator ran. Feral and the price snapshot remained with their separate owners.",
-      "Desktop keyboard selection, review refresh, draft retention and full-page scrolling were verified. Mobile and physical touch rendering remain unverified."
-    ],
-    "validation": "Clean npm ci, all data validators, 210 script JavaScript tests, 49 Feral tests, 141 bot tests, 12 publication fixtures, 46 recovery tests and 25 authenticated-boundary tests passed, 483 in total. Both research receipt reruns passed. The 645-page build and offline audit passed with 33,328 internal links, 3,318 assets and metadata, 410 search entries and zero errors.",
-    "reviewed_head": "95c22c35da0e6784de8ddd26543e3093029901b2",
-    "merge": "19b37bd55a1313c563a091e4e624d346264c1735",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/41475127708",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/41475808170",
-    "live_checks": [
-      "Enter selected all five predictions. Each showed its unchanged deadline, no days added or removed, the 2 November review and current evidence.",
-      "Education retained a synthetic draft across Check for a new review. The draft was cleared after verification.",
-      "The latest Education history and resolution criteria opened with Enter. All ten events back to 15 September remained present.",
-      "The complete footer was keyboard-reachable at scrollY 6,158. Document width 1,348 stayed within the 1,363-pixel viewport, and the footer ended inside the 936-pixel viewport.",
-      "The Tool Use glossary displayed the corrected protocol, authorisation and outcome guidance, the original 3 April publication date and the separate 2 November editorial review."
-    ]
-  },
-  "horizon_review_2026_11_09": {
-    "date": "2026-11-09",
-    "status": "published and verified live",
-    "branch": "review/horizon-2026-11-09",
-    "base": "2dffab7d430da9ec62e3875a4912a7c71793af64",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/274",
-    "outcome": "All five predictions reassessed. Targets, milestones and resolution rules unchanged. Ten earlier events preserved. An eleventh review records faster AI-assisted research, production-agent use, conditional robot orders and broader software-agent workflows with their limits. The Benchmark glossary now explains that evaluation framing can change behaviour and that production transfer must be tested.",
-    "evidence_changes": [
-      "METR's independent high-access assessment estimates about 1.9 times the earlier rate of capability-score improvement at Anthropic, likely driven mainly by AI assistance. Important evidence is redacted and the report is not a ten-domain frozen-system evaluation.",
-      "OpenAI found an evaluation-production behaviour gap across six models and showed that stated evaluation objectives can move results. Approximate matching and a safety-decision scope prevent broader inference.",
-      "ServiceNow reports more than thirteenfold growth in production agent consumption and selected customer outcomes, without the autonomous-step, failure and 90-day cohort denominators in our milestone.",
-      "Agility reports more than 65,000 operating and programme hours plus conditional Digit 5 orders. Site-level task breadth, intervention and full-cost evidence remain absent.",
-      "GitHub describes agent support from planning through production investigation while keeping requirements, approval and consequential operational decisions with people. No qualifying consecutive-ticket outcome cohort is published.",
-      "No later qualifying eight-week unassisted tutoring replication changed the mixed education evidence."
-    ],
-    "next_review_priorities": [
-      "Two independent teams testing one frozen system across newly constructed tasks in all ten domains.",
-      "Customer-confirmed agent workflows with 90-day eligible-case denominators, failures and rescues.",
-      "Multi-task robot records at ten sites with intervention and full cost accounting after announced deployments begin.",
-      "Consecutive software tickets through approved deployment and seven-day monitoring, including manual corrections and rollback.",
-      "Preregistered tutoring replications with eight-week unassisted outcomes, attrition and subgroup reporting."
-    ],
-    "limits": [
-      "Bounded primary-source review, not an exhaustive literature review or new capability measurement.",
-      "Provider and customer reports are treated as reported evidence. Access, orders, product availability, planned deployments and selected successes are not counted as completed milestone results.",
-      "No paid inference, remote model execution or retired generator ran. Feral and the price snapshot remained with their separate owners.",
-      "Desktop keyboard selection, refresh preservation and full-page scrolling were verified. Mobile and physical touch rendering remain unverified."
-    ],
-    "validation": "Clean npm ci, all data validators, 210 script JavaScript tests, 49 Feral tests, 141 bot tests, 12 publication fixtures, 46 recovery tests and 25 authenticated-boundary tests passed, 483 in total. Both research receipt reruns passed. The 645-page build and offline audit passed with 33,328 internal links, 3,318 assets and metadata, 410 search entries and zero errors.",
-    "reviewed_head": "2d81aaf2bc23e4fa84b669830c661de94c8e2325",
-    "merge": "9d1736e16622e12562373e343fe025b0a133c56b",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/42646057556",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/42646664046",
-    "live_checks": [
-      "Enter or click selected all five forecasts. Each showed its unchanged deadline, no days added or removed, the 9 November review and current evidence.",
-      "Education retained a synthetic task across Check for a new review. The task was cleared after verification.",
-      "The latest Education history and resolution criteria opened by keyboard. All eleven events back to 15 September remained present.",
-      "The Benchmark glossary displayed the evaluation-framing warning, approximate-matching limit, original 3 April date and separate 9 November editorial review.",
-      "The complete footer was keyboard-reachable at scrollY 4,887. Document width 1,348 stayed within the 1,363-pixel viewport, and the footer ended inside the 936-pixel viewport."
-    ],
-    "price_handover": {
-      "latest_failed_run": "https://github.com/valorifutures/softcat.ai/actions/runs/42632692153",
-      "status": "The daily price workflow has failed safely on five consecutive days since the 4 November success. On 9 November only 31 of 39 tracked IDs matched the public catalogue, so the job stopped before validation and publication. No duplicate refresh was launched."
-    }
-  },
-  "horizon_reader_2026_11_09": {
-    "date": "2026-11-09",
-    "status": "published and verified live",
-    "branch": "improve/horizon-clear-language-20261109",
-    "scope": "Plain-English prediction summaries, test figures, compact review history and a clearer 90-day trial. Applies ASD-STE100 principles with UK spelling, without a claim of full conformance.",
-    "preserved": "The eleven published reviews, all five targets, milestones, resolution rules and evidence are unchanged.",
-    "validation": "214 JavaScript tests, 141 bot tests and 12 publication fixtures passed. All data validators passed. After the Feral merge, the 646-page integrated build and audit passed with 33,335 internal links, 3,322 assets/metadata and zero errors.",
-    "limits": [
-      "ASD-STE100 principles were applied to visitor guidance. This is not a claim of full controlled-vocabulary conformance.",
-      "The browser blocked the local preview. Visual and interaction checks ran on the successful live deployment. Narrow viewport and physical touch rendering remain unverified.",
-      "No new evidence assessment or model capability test was performed. All eleven prediction records remain unchanged.",
-      "The captured console error sample contained browser-extension metadata errors; it does not establish an exhaustive absence of site errors."
-    ],
-    "base": "278fb5bcb282368a73c78456b6418994508a1a94",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/277",
-    "reviewed_head": "b5b5312d0227cb0a6c2333283e6f6c1dfe239da3",
-    "merge": "91fff7ef3e72d176c3e746197918b62a49f4a82e",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/42694801561",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/42695483384",
-    "live_checks": [
-      "The live page shows the new hero, all five short prediction cards and the matching original deadlines. Enter and Space activate cards; all five detail panels show the correct test figures and uncertainty.",
-      "The full prediction, test and reasoning disclosures open. All eleven published records remain available, including the complete 15 September initial prediction behind the earlier-records disclosure.",
-      "Agents and Software retain separate synthetic trial drafts. Browser Back restores the Agents draft. Check for a new review retains selection and all five filled fields, then reports the latest published review checked.",
-      "Clipboard readback confirms the full prediction, trial brief and selected-prediction link. A real .txt download contains all five trial values, the forecast deadline, review date and source URLs.",
-      "Desktop screenshots show the hero, countdowns, selected forecast and trial panel. The 1,348-pixel document fits the 1,363-pixel viewport. The page was restored to its clean default view and synthetic drafts were cleared by navigation."
-    ],
-    "screenshots": [
-      "docs/evidence/horizon-reader-hero-20261109.jpg",
-      "docs/evidence/horizon-reader-detail-20261109.jpg"
-    ]
-  },
-  "feral_cycle11_receipt": {
-    "date": "2026-11-09",
-    "cycle": 11,
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/276",
-    "reviewed_head": "d194a45dd12264af511ab2afc3e7f31a5060a4e6",
-    "reviewed_tree": "6b9fbbf5437d0c154598a17ede986d3391833bd6",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/42693561988",
-    "merge_sha": "278fb5bcb282368a73c78456b6418994508a1a94",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/42694204996",
-    "route": "https://softcat.ai/feral/snarl/",
-    "critic_verdict": "PASS",
-    "critic_attempts": 1,
-    "local_validation": {
-      "javascript_tests": 269,
-      "bot_tests": 141,
-      "publication_fixtures": 12,
-      "content_records": 183,
-      "models": 39,
-      "tools": 8,
-      "horizon_entries": 89
-    },
-    "publication_audit": {
-      "htmlPages": 646,
-      "internalLinksChecked": 33334,
-      "localAssetsAndMetadataChecked": 3322,
-      "searchEntries": 411,
-      "contentRecords": 183,
-      "retirementNotices": 227,
-      "errors": []
-    },
-    "live_checks": [
-      "The gallery shows eleven creations, cycle 11, 9 November 2026 and PASS. Its actual SNARL link opens the released route.",
-      "The first knot begins with eight snags. ArrowRight moves Eyelet 1 from across 500 to 505; Shift plus ArrowDown moves down 104 to 124. Native dragging moves it to across 563, down 146.",
-      "Empty coordinate input is rejected without moving the drawing. Submitting 9999 and -1 bounds the eyelet to across 964, down 36. Reset restores the authored start.",
-      "Placing Eyelet 1 on Eyelet 2 produces fifteen snags: ten cord pairs, one crowded pair and four eyelet/cord contacts. It does not clear the knot.",
-      "Each of the three reveals produces zero snags and Arrangement shown. Reset returns 8, 19 and 34 snags while preserving the Shown label and assistance disclosure. No all-by-hand ending appears.",
-      "On a fresh visit, the authored clear coordinates were entered through the native controls. Each knot reaches zero, displays This one can breathe and marks Cleared by hand. With all three clear, the final line appears. This exercises the interface state using known solutions, not an independent puzzle solve.",
-      "Resetting the third knot restores its 34 snags while preserving the other two clear states and removes the final closing line.",
-      "With rules expanded, the complete footer is reachable: bottom 935.73 inside a 936-pixel viewport. Document and viewport widths both measure 1348 pixels.",
-      "No error originating from the site was captured. The room was reloaded to the first knot with eight snags, no revealed arrangements and default controls."
-    ],
-    "verification_limits": [
-      "Live verification used the desktop cloud browser. Physical touch and narrow viewport rendering were not verified. Responsive rules were source-reviewed.",
-      "The authored layouts were used for native-control completion tests. The observed Cleared by hand label describes the game state without the reveal control, not an unaided independent solve."
-    ],
-    "screenshot": {
-      "path": "docs/evidence/2026-11-09-snarl.jpg",
-      "bytes": 85647,
-      "git_blob": "e365a330376aeaf70f48164d4cd8ae74dc2b9a4b",
-      "view": "Live desktop viewport of the fresh first knot."
-    }
-  },
-  "scheduling_recovery_2026_11_09": {
-    "date": "2026-11-09",
-    "observed_paused": [
-      "Feral council",
-      "SOFT CAT maintenance"
-    ],
-    "last_scheduled_results_required_user_action": true,
-    "specific_permission_prompt": "Not present in saved results. The exact original pause trigger is unconfirmed.",
-    "resumed_in_place": true,
-    "enabled_rechecked": true,
-    "schedules": {
-      "Feral council": "Tuesday and Friday afternoons around 15:00 Europe/London",
-      "SOFT CAT maintenance": "Daily morning around 08:00 Europe/London"
-    },
-    "evidence_review": "Already enabled, with a recorded 9 November run.",
-    "first_resumed_unattended_execution": "Not yet verified.",
-    "price_workflow": {
-      "observed_scheduled_run": "https://github.com/valorifutures/softcat.ai/actions/runs/42632692153",
-      "conclusion": "failure",
-      "reason": "Catalogue guard matched 31 of 39 tracked IDs and rejected the snapshot.",
-      "publication": "skipped",
-      "last_observed_success": "https://github.com/valorifutures/softcat.ai/actions/runs/41836001097",
-      "guard_unchanged": true
-    },
-    "scope": "Existing cloud task enable flags only. No duplicate task or GitHub Feral cron was created, and retired timers and the expired overnight loop remain off."
-  },
-  "outage_checker_2026_11_09": {
-    "release_pr": "https://github.com/valorifutures/softcat.ai/pull/280",
-    "release_sha": "ce76c85675c5fa46d13179462f94ce22e1d449e2",
-    "pr_validation": "https://github.com/valorifutures/softcat.ai/actions/runs/42704731015",
-    "pages_deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/42705272353",
-    "outcome": "implemented-reviewed-tested-merged-and-pages-deployed",
-    "measured": "Node regression tests, existing CI validators and Astro build passed",
-    "not_measured": "Live visitor DNS responses, independent HTTP availability, mobile/touch rendering, clipboard and file-download behaviour",
-    "safeguards": [
-      "Queries run only after a visitor action",
-      "Public domains only",
-      "No AI provider call or claims of website availability",
+      "Consecutive software tickets through approved deployment and seven-day monitoring, including manual c…3973 tokens truncated…call or claims of website availability",
       "Incident output remains in browser unless copied or downloaded"
     ],
     "next": "Verify a forced partial-resolver failure plus narrow viewport and physical touch behaviour.",
@@ -1507,5 +1324,27 @@
     ],
     "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The sole-owner price run 50286522047 completed its bounded partial publication on 18 December; no duplicate refresh was launched. No Feral creation, retired generator or Horizon review ran.",
     "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, current price value or workflow schedule changed. Physical touch and a narrow live viewport remain unavailable."
+  },
+  "horizon_review_2026_12_21": {
+    "date": "2026-12-21",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/369",
+    "reviewed_head": "2024404af509654ac10fc594635a7e4715de504b",
+    "merge_sha": "afe2224bb793e58ddd8dd1135a2ddefa5b3d9377",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/50838822966",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/50839607808",
+    "outcome": "Two independent reviewers reassessed all five forecasts. The change advocate proposed one-year moves for every target; the challenger tested each proposal against the published criteria and carried the decision. All targets, milestones and criteria stayed unchanged, with zero days added or removed. No claim was withdrawn. Every new record preserves the change case, challenge, judgement, reconsideration test and primary source URLs.",
+    "validation": "All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every content, tools-data, price-history and Horizon validator, the 659-page production build and offline audit passed. The audit checked 34,494 internal links, 3,371 local assets or metadata references, 48,758 accessibility elements and relationships, 422 search entries, 184 content records and 227 retirement notices with zero errors. Horizon validation retained seven visible 100-day warnings for separate supporting forecasts and zero errors.",
+    "live_checks": [
+      "Pages run 50839607808 passed boundary, recovery, build and deployment for merge afe2224bb793e58ddd8dd1135a2ddefa5b3d9377.",
+      "All five forecasts showed the 21 December review, retained targets and zero movement; the selected forecast showed 17 published records.",
+      "The expanded Agents record rendered both reviewer arguments, the carrying judgement, reconsideration test, counterevidence and source links.",
+      "The live page reported a 21 December 2026 15:57 UTC build, had one h1 and one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport."
+    ],
+    "companion_review": "Reader guides, the benchmark, agentic-loop and test-time-training glossary entries, current tools, and the model-evaluation, code-review and test-generation prompts were checked. No material companion edit was warranted.",
+    "next": [
+      "Seek a preregistered independent multi-domain AGI evaluation that removes benchmark and harness ambiguity.",
+      "Prioritise named, consecutive-case, failure-inclusive 90-day agent and software cohorts.",
+      "Look for same-platform six-month robot intervention and full-cost data, plus a second independent term-long education trial with a delayed post-removal outcome."
+    ]
   }
 }
