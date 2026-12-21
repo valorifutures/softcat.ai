@@ -3395,3 +3395,53 @@ Horizon prediction or review date, Feral creative file, content record, archive,
 current price value or workflow schedule changed. Physical touch and a narrow
 live viewport remain unavailable.
 
+## 21 December 2026: retain all five Horizon forecasts after independent challenge
+
+Two independent reviewers reassessed all five predictions against their exact
+published tests and current primary sources. The change advocate proposed a
+one-year move for every forecast: earlier for general intelligence, production
+agents and robotics, and later for software creation and education. The
+challenger's exact-test argument carried. None of the new evidence supplies the
+breadth, replication, fixed cohort, duration, intervention, economics or
+delayed-learning results needed to calibrate a one-year move. All targets,
+milestones and criteria therefore remain unchanged, with zero days moved and
+all sixteen earlier records preserved.
+
+[PR 369](https://github.com/valorifutures/softcat.ai/pull/369) reviewed exact
+head `2024404af509654ac10fc594635a7e4715de504b`.
+[Hosted run 50838822966](https://github.com/valorifutures/softcat.ai/actions/runs/50838822966)
+passed boundary, recovery and build. Main was re-read unchanged before the
+reviewed head squash-merged as
+`afe2224bb793e58ddd8dd1135a2ddefa5b3d9377`.
+[Pages run 50839607808](https://github.com/valorifutures/softcat.ai/actions/runs/50839607808)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 286 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both
+research receipt reruns. Every content, tools-data, price-history and Horizon
+validator, the 659-page production build and offline audit passed. The audit
+checked 34,494 internal links, 3,371 local assets or metadata references,
+48,758 accessibility elements and relationships, 422 search entries, 184
+content records and 227 retirement notices with zero errors. Horizon validation
+retained seven visible 100-day warnings for separate supporting forecasts and
+zero errors.
+
+The live page showed 21 December 2026 for all five forecasts, the original
+targets, zero movement and 17 published records. The expanded Agents record
+rendered both reviewer arguments, the exact resolution test, the carrying
+judgement, reconsideration conditions, counterevidence and source links. The
+page reported a 21 December 2026 15:57 UTC build, one h1, one main landmark, no
+broken images and no document-width overflow at the available 1,348-pixel
+viewport.
+
+Reader guides, the benchmark, agentic-loop and test-time-training glossary
+entries, current tools, and the model-evaluation, code-review and
+test-generation prompts were checked. No material companion edit was
+warranted. Feral, the daily price owner and retired generators were left to
+their separate owners.
+
+Next review priorities are an independent multi-domain AGI evaluation; named,
+failure-inclusive 90-day agent and software cohorts; same-platform six-month
+robot intervention and full-cost results; and a second independent term-long
+education trial with a delayed post-removal outcome.
+
