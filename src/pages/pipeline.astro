@@ -28,6 +28,9 @@ const dates = [...new Set(runs.slice(0, 100).map((run) => new Date(run.timestamp
 const jobLabel = (run: any) => run.job ? ` · ${run.job}` : '';
 const priceLabel = (value: number) => '$' + value.toLocaleString('en-US', { maximumFractionDigits: 6 });
 const priceFieldLabel = { inputPrice: 'Input USD / 1M', outputPrice: 'Output USD / 1M' } as const;
+const priceFields = Object.entries(priceFieldLabel) as [keyof typeof priceFieldLabel, string][];
+const priceFieldChanged = (event: any, field: keyof typeof priceFieldLabel) =>
+  event.type === 'changed' && event.previous[field] !== event.applied[field];
 const priceWorkflow = /^https:\/\/github\.com\/valorifutures\/softcat\.ai\/actions\/runs\/\d+$/.test(priceSnapshot.workflowUrl)
   ? priceSnapshot.workflowUrl : null;
 const currentSchedule = [
@@ -99,8 +102,13 @@ const currentSchedule = [
           </div>
           <p class="mt-1 break-all font-mono text-xs text-text-muted">{event.modelId}</p>
           <dl class="mt-4 grid gap-3 text-sm">
-            <div class="flex flex-wrap items-baseline justify-between gap-2"><dt class="text-text-muted">Input USD / 1M</dt><dd class="font-mono text-text-primary">{event.type === 'changed' && <><span class="line-through text-text-muted">{priceLabel(event.previous.inputPrice)}</span> → </>}{priceLabel(event.applied.inputPrice)}</dd></div>
-            <div class="flex flex-wrap items-baseline justify-between gap-2"><dt class="text-text-muted">Output USD / 1M</dt><dd class="font-mono text-text-primary">{event.type === 'changed' && <><span class="line-through text-text-muted">{priceLabel(event.previous.outputPrice)}</span> → </>}{priceLabel(event.applied.outputPrice)}</dd></div>
+            {priceFields.map(([field, label]) => <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <dt class="text-text-muted">{label}</dt>
+              <dd class="font-mono text-text-primary">{priceFieldChanged(event, field)
+                ? <><span class="line-through text-text-muted">{priceLabel(event.previous[field])}</span> → {priceLabel(event.applied[field])}</>
+                : <>{priceLabel(event.applied[field])}{event.type === 'changed' && <span class="ml-2 text-text-muted">unchanged</span>}</>}
+              </dd>
+            </div>)}
           </dl>
           <p class="mt-4 text-xs text-text-primary"><strong>Current status:</strong> {priceEventCurrentStatus(event, modelMap[event.modelId])}.</p>
           <p class="mt-4 text-xs text-text-muted">Checked <RecordedTime value={event.checkedAt} relative={false} />. <a class="text-neon-cyan underline underline-offset-4" href={event.workflowUrl}>Inspect the workflow run ↗</a></p>
