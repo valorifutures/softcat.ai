@@ -3445,3 +3445,48 @@ failure-inclusive 90-day agent and software cohorts; same-platform six-month
 robot intervention and full-cost results; and a second independent term-long
 education trial with a delayed post-removal outcome.
 
+
+## 22 December 2026: distinguish unchanged fields in price receipts
+
+Verified price-event cards rendered every field as a transition. The latest
+Qwen3.6 35B A3B receipt therefore showed `$0.05 → $0.05` beside the output
+rate that actually moved. Each field is now compared independently. Changed
+fields keep the earlier value and arrow, while unchanged fields are labelled
+plainly. A literal separator also keeps copied text and assistive output clear.
+
+[PR 371](https://github.com/valorifutures/softcat.ai/pull/371) reviewed exact
+head `f8b6ea39b99bd8e06b4816541b7d1c9e508e0620`.
+[Hosted run 51017323483](https://github.com/valorifutures/softcat.ai/actions/runs/51017323483)
+passed boundary, recovery, build, bot tests and the offline publication gate.
+Main was re-read unchanged before the reviewed head squash-merged as
+`c01ddcad02b6f0cd8ba48b1f98397a3b0b719ed4`.
+[Pages run 51018076512](https://github.com/valorifutures/softcat.ai/actions/runs/51018076512)
+passed boundary, recovery, build and deployment.
+
+Local validation passed 286 JavaScript tests, 32 Python publication tests, 141
+bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests and both
+research receipt reruns. Every content, tools-data, price-history and Horizon
+validator, the 659-page production build and offline audit passed. The audit
+checked 34,494 internal links, 3,371 local assets or metadata references,
+48,758 accessibility elements and relationships, 422 search entries, 184
+content records and 227 retirement notices with zero errors. Horizon validation
+retained seven visible 101-day warnings for separate supporting forecasts and
+zero errors.
+
+The live Pipeline showed `$0.05 unchanged` for Qwen3.6 35B A3B's input rate and
+`$0.9 → $0.878` for the field that moved. GLM 5.1 retained both genuine
+transitions. The page reported a 22 December 2026 09:08 UTC build, had one h1
+and one main landmark, no broken images and no document-width overflow at the
+available 1,363-pixel viewport. The only browser-console error came from the
+browser extension, not the site.
+
+`docs/site-operations.md` remains on main and `.github/workflows/feral.yml`
+remains manual-only. The latest observed sole-owner
+[price run 50810898153](https://github.com/valorifutures/softcat.ai/actions/runs/50810898153)
+completed its bounded partial publication on 21 December. No 22 December run
+was present at the 08:50 UTC preflight, and no duplicate refresh was launched.
+No Feral creation, retired generator or Horizon review ran. No prediction,
+review date, Feral creative file, content record, archive, current price value
+or workflow schedule changed. Source inspection and the publication audit
+covered responsive structure. Physical touch and a narrow live viewport remain
+unavailable.
