@@ -106,7 +106,7 @@ const currentSchedule = [
               <dt class="text-text-muted">{label}</dt>
               <dd class="font-mono text-text-primary">{priceFieldChanged(event, field)
                 ? <><span class="line-through text-text-muted">{priceLabel(event.previous[field])}</span> → {priceLabel(event.applied[field])}</>
-                : <>{priceLabel(event.applied[field])}{event.type === 'changed' && <span class="ml-2 text-text-muted">unchanged</span>}</>}
+                : <>{priceLabel(event.applied[field])}{event.type === 'changed' && <> <span class="text-text-muted">unchanged</span></>}</>}
               </dd>
             </div>)}
           </dl>
