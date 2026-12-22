@@ -1,0 +1,360 @@
+---
+import { DRAWERS } from '../../content/feral/cupboard-keys.mjs';
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Six ordinary drawers become one locally synthesised browser instrument." />
+    <meta name="theme-color" content="#efdcae" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>THE CUPBOARD HUMS IN SIX KEYS. | Feral</title>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Feral navigation">
+        <a href="/feral/">← Feral</a>
+        <span>Day instrument 21 · six drawers</span>
+      </nav>
+
+      <header>
+        <p class="file">A CUPBOARD / APPARENTLY AN INSTRUMENT</p>
+        <h1>THE CUPBOARD HUMS<br /><em>IN SIX KEYS.</em></h1>
+        <p class="notice">Pull a drawer. Pull several. Shut what you do not need.</p>
+      </header>
+
+      <section class="room" aria-labelledby="cupboard-heading">
+        <h2 id="cupboard-heading" class="sr-only">Playable cupboard</h2>
+        <div class="sun" aria-hidden="true"></div>
+        <div class="cupboard-wrap">
+          <div class="cupboard" id="cupboard" style="--hum:0">
+            <div class="top" aria-hidden="true"></div>
+            <div class="drawer-grid">
+              {DRAWERS.map((drawer, index) => (
+                <div class="drawer-well">
+                  <button
+                    type="button"
+                    class="drawer"
+                    data-drawer={drawer.id}
+                    data-mark={drawer.mark}
+                    aria-label={`${drawer.label} drawer, shut. Drag down to pull it, use arrow keys, or use its named controls.`}
+                    style={`--open:0;--ink:${drawer.colour};--order:${index}`}
+                  >
+                    <span class="inside" aria-hidden="true">
+                      <i></i><i></i><i></i><i></i><i></i>
+                    </span>
+                    <span class="face" aria-hidden="true">
+                      <i class="handle"></i>
+                      <i class="number">{String(index + 1).padStart(2, '0')}</i>
+                    </span>
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div class="feet" aria-hidden="true"><i></i><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="drawer-desk" aria-labelledby="desk-heading">
+        <div class="desk-heading">
+          <p>SIX VOICES / NO CORRECT CHORD</p>
+          <h2 id="desk-heading">Pull by hand or button.</h2>
+        </div>
+        <div class="drawer-controls">
+          {DRAWERS.map((drawer, index) => (
+            <div class="drawer-control" data-control={drawer.id} style={`--ink:${drawer.colour}`}>
+              <span class="control-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span>{drawer.label}</span>
+              <span class="depth" id={`${drawer.id}-depth`}>shut</span>
+              <button type="button" id={`${drawer.id}-pull`} data-action="pull" data-id={drawer.id}>Pull</button>
+              <button type="button" id={`${drawer.id}-close`} data-action="close" data-id={drawer.id}>Close</button>
+            </div>
+          ))}
+        </div>
+        <div class="all-controls">
+          <button type="button" id="shut-everything">Shut everything</button>
+          <p id="status" role="status" aria-live="polite">The cupboard is quiet. All six drawers are shut.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>Sound is made in this browser after you act. Nothing is recorded, recognised, stored or sent.</p>
+        <p><a href="/feral/">Back to the room where the other things live.</a></p>
+      </footer>
+    </main>
+
+    <script>
+      import {
+        DRAWERS, announcementForUpdate, cupboardSummary, initialCupboard, nudgeDrawer,
+        setDrawer, shutEverything, voiceFor,
+      } from '../../content/feral/cupboard-keys.mjs';
+
+      type Voice = {
+        oscillator: OscillatorNode;
+        colour: OscillatorNode | null;
+        filter: BiquadFilterNode;
+        gain: GainNode;
+      };
+
+      let state = initialCupboard();
+      const cupboard = document.querySelector<HTMLElement>('#cupboard')!;
+      const status = document.querySelector<HTMLElement>('#status')!;
+      const drawerButtons = new Map(
+        [...document.querySelectorAll<HTMLButtonElement>('[data-drawer]')]
+          .map((button) => [button.dataset.drawer ?? '', button]),
+      );
+      const outputs = new Map(
+        DRAWERS.map(({ id }) => [id, document.querySelector<HTMLElement>(`#${id}-depth`)!]),
+      );
+      let audio: AudioContext | null = null;
+      let master: GainNode | null = null;
+      let voices = new Map<string, Voice>();
+      let owner: { id: string; pointer: number; startY: number; start: number; moved: boolean } | null = null;
+
+      function ensureAudio() {
+        if (!audio || audio.state === 'closed') {
+          audio = new AudioContext();
+          master = audio.createGain();
+          master.gain.value = 0.72;
+          master.connect(audio.destination);
+          voices = new Map();
+
+          DRAWERS.forEach((drawer, index) => {
+            const oscillator = audio!.createOscillator();
+            const filter = audio!.createBiquadFilter();
+            const gain = audio!.createGain();
+            oscillator.type = drawer.wave as OscillatorType;
+            filter.type = index % 2 ? 'bandpass' : 'lowpass';
+            filter.Q.value = index % 2 ? 1.2 + index * 0.18 : 0.7;
+            gain.gain.value = 0;
+            oscillator.connect(filter).connect(gain).connect(master!);
+            oscillator.start();
+
+            let colour: OscillatorNode | null = null;
+            if (index === 2 || index === 4) {
+              colour = audio!.createOscillator();
+              colour.type = index === 2 ? 'sine' : 'triangle';
+              colour.detune.value = index === 2 ? 702 : -1200;
+              colour.connect(filter);
+              colour.start();
+            }
+            voices.set(drawer.id, { oscillator, colour, filter, gain });
+          });
+        }
+        if (audio.state === 'suspended') void audio.resume();
+      }
+
+      function tuneAudio() {
+        if (!audio) return;
+        const now = audio.currentTime;
+        DRAWERS.forEach((drawer) => {
+          const voice = voices.get(drawer.id);
+          if (!voice) return;
+          const values = voiceFor(drawer, state.openings[drawer.id]);
+          voice.oscillator.frequency.setTargetAtTime(values.frequency, now, 0.035);
+          if (voice.colour) voice.colour.frequency.setTargetAtTime(values.frequency, now, 0.035);
+          voice.filter.frequency.setTargetAtTime(values.filter, now, 0.045);
+          voice.gain.gain.setTargetAtTime(values.gain, now, values.gain ? 0.035 : 0.08);
+        });
+      }
+
+      function render(announcement = '') {
+        let pressure = 0;
+        DRAWERS.forEach((drawer) => {
+          const opening = state.openings[drawer.id] ?? 0;
+          pressure += voiceFor(drawer, opening).pressure;
+          const button = drawerButtons.get(drawer.id);
+          const depth = Math.round(opening * 100);
+          if (button) {
+            button.style.setProperty('--open', String(opening));
+            button.setAttribute('aria-label', `${drawer.label} drawer, ${depth ? `${depth} percent open` : 'shut'}. Drag down to pull it, use arrow keys, or use its named controls.`);
+          }
+          const output = outputs.get(drawer.id);
+          if (output) output.textContent = depth ? `${depth}%` : 'shut';
+        });
+        cupboard.style.setProperty('--hum', String(Math.min(1, pressure / 3.4)));
+        tuneAudio();
+        if (announcement) status.textContent = announcement;
+      }
+
+      function setOpening(id: string, opening: number, origin: 'automatic' | 'deliberate' = 'automatic') {
+        state = setDrawer(state, id, opening);
+        render(announcementForUpdate(origin, state));
+      }
+
+      drawerButtons.forEach((button, id) => {
+        button.addEventListener('pointerdown', (event) => {
+          if (owner) return;
+          ensureAudio();
+          owner = { id, pointer: event.pointerId, startY: event.clientY, start: state.openings[id] ?? 0, moved: false };
+          button.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        button.addEventListener('pointermove', (event) => {
+          if (!owner || owner.pointer !== event.pointerId || owner.id !== id) return;
+          const distance = event.clientY - owner.startY;
+          if (Math.abs(distance) > 3) owner.moved = true;
+          setOpening(id, owner.start + distance / 160);
+        });
+        const release = (event: PointerEvent) => {
+          if (!owner || owner.pointer !== event.pointerId || owner.id !== id) return;
+          const moved = owner.moved;
+          owner = null;
+          if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId);
+          if (moved) status.textContent = cupboardSummary(state);
+        };
+        button.addEventListener('pointerup', release);
+        button.addEventListener('pointercancel', release);
+        button.addEventListener('lostpointercapture', () => {
+          if (owner?.id === id) {
+            owner = null;
+            status.textContent = cupboardSummary(state);
+          }
+        });
+        button.addEventListener('keydown', (event) => {
+          const movement = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 0.1
+            : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -0.1 : 0;
+          if (!movement && event.key !== 'Home' && event.key !== 'End') return;
+          event.preventDefault();
+          ensureAudio();
+          if (event.key === 'Home') state = setDrawer(state, id, 0);
+          else if (event.key === 'End') state = setDrawer(state, id, 1);
+          else state = nudgeDrawer(state, id, event.shiftKey ? movement * 2 : movement);
+          render(cupboardSummary(state));
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const id = button.dataset.id ?? '';
+          ensureAudio();
+          state = button.dataset.action === 'close'
+            ? setDrawer(state, id, 0)
+            : nudgeDrawer(state, id, 0.2);
+          render(cupboardSummary(state));
+          drawerButtons.get(id)?.focus();
+        });
+      });
+
+      document.querySelector('#shut-everything')?.addEventListener('click', () => {
+        ensureAudio();
+        state = shutEverything();
+        render(cupboardSummary(state));
+      });
+
+      function closeAudio() {
+        if (owner) {
+          const current = owner;
+          owner = null;
+          const button = drawerButtons.get(current.id);
+          if (button?.hasPointerCapture(current.pointer)) button.releasePointerCapture(current.pointer);
+        }
+        state = initialCupboard();
+        render();
+        if (audio && audio.state !== 'closed') void audio.close();
+        audio = null;
+        master = null;
+        voices.clear();
+      }
+      window.addEventListener('pagehide', closeAudio);
+      window.addEventListener('pageshow', () => {
+        state = initialCupboard();
+        render('The cupboard is quiet. All six drawers are shut.');
+      });
+      render();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: light; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #efdcae; }
+  * { box-sizing: border-box; }
+  html { background: #efdcae; }
+  body { margin: 0; color: #2d2b24; background: linear-gradient(120deg, #f5e7c2 0 62%, #ead39d 62%); }
+  button { min-height: 44px; font: inherit; cursor: pointer; }
+  a { color: inherit; text-underline-offset: .24em; }
+  main { min-height: 100vh; overflow: hidden; }
+  nav, header, .drawer-desk, footer { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+  nav { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.15rem; border-bottom: 1px solid #433f312b; color: #655f4d; font-size: .66rem; letter-spacing: .09em; text-transform: uppercase; }
+  header { padding: clamp(3rem, 7vw, 6.6rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .file { color: #a44732; font-size: .68rem; letter-spacing: .16em; }
+  h1 { margin: .75rem 0 1.2rem; color: #26251f; font: 700 clamp(2.5rem, 7vw, 6.7rem)/.88 Georgia, serif; letter-spacing: -.06em; }
+  h1 em { color: #a44732; font-weight: 400; }
+  .notice { max-width: 54ch; color: #5f5948; font: clamp(.95rem, 1.7vw, 1.15rem)/1.8 Georgia, serif; }
+  .room { position: relative; min-height: min(850px, 90vh); overflow: hidden; border-block: 1px solid #514a382c; background: linear-gradient(#f3e4bd 0 72%, #c69e67 72% 73%, #b98454 73%); }
+  .room::before { content: ''; position: absolute; inset: 0; opacity: .25; background-image: linear-gradient(90deg, transparent 49.5%, #8e683b 50%, transparent 50.5%); background-size: 118px 100%; }
+  .sun { position: absolute; top: -10%; right: -8%; width: min(43vw, 560px); aspect-ratio: 1; border-radius: 50%; background: #fff9db; box-shadow: 0 0 90px 35px #fff4bd; opacity: .74; }
+  .cupboard-wrap { position: relative; z-index: 1; width: min(760px, calc(100% - 2rem)); margin: clamp(4rem, 8vw, 7rem) auto 7rem; perspective: 1000px; }
+  .cupboard { --wood: #b78050; position: relative; padding: clamp(1rem, 2.5vw, 1.6rem); border: clamp(.75rem, 2vw, 1.3rem) solid #7d4f31; background: #62412c; box-shadow: 0 2rem 0 #66442e, 0 3.8rem 2.6rem #5b3b254f; animation: cupboard-hum calc(.18s + (1 - var(--hum)) * .16s) steps(2) infinite; }
+  .cupboard::after { content: ''; position: absolute; inset: .35rem; pointer-events: none; border: 1px solid #d9b17b4d; }
+  .top { position: absolute; left: -2.2%; right: -2.2%; top: -2.4rem; height: 2.2rem; background: #8e5e39; border: 1px solid #674127; box-shadow: inset 0 .4rem #bd8956; }
+  .drawer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(.8rem, 2vw, 1.25rem); }
+  .drawer-well { position: relative; aspect-ratio: 1.62; min-height: 128px; background: #382a22; box-shadow: inset 0 .5rem 1rem #19130fa8; }
+  .drawer { --depth: calc(var(--open) * 2.7rem); position: absolute; z-index: calc(2 + var(--order)); inset: 0; width: 100%; min-height: 0; overflow: visible; border: 0; padding: 0; color: #34261c; background: transparent; touch-action: none; transform: translateY(var(--depth)) scale(calc(1 + var(--open) * .018)); transform-origin: top center; filter: drop-shadow(0 calc(var(--open) * 1.8rem) calc(.25rem + var(--open) * .7rem) #25160d99); transition: transform .12s ease-out, filter .12s ease-out; }
+  .drawer:focus-visible { outline: 4px solid #25231d; outline-offset: 5px; }
+  .inside { position: absolute; inset: 8% 6% 28%; overflow: hidden; border: .65rem solid #8a5939; background: var(--ink); transform: translateY(calc(var(--open) * -1.5rem)); opacity: calc(.1 + var(--open) * .9); }
+  .inside i { position: absolute; display: block; border: 2px solid #f8eacb; background: #2c2921; }
+  .inside i:nth-child(1) { left: 8%; top: 14%; width: 22%; aspect-ratio: 1; border-radius: 50%; }
+  .inside i:nth-child(2) { left: 42%; top: 12%; width: 40%; height: 18%; transform: rotate(-7deg); }
+  .inside i:nth-child(3) { left: 18%; bottom: 12%; width: 58%; height: 22%; transform: rotate(5deg); }
+  .inside i:nth-child(4) { right: 7%; bottom: 5%; width: 16%; aspect-ratio: 1; background: #f8eacb; }
+  .inside i:nth-child(5) { left: 3%; top: 46%; width: 13%; height: 34%; background: #f8eacb; }
+  .drawer[data-mark='steps'] .inside i { border-radius: 0; transform: rotate(0); }
+  .drawer[data-mark='arch'] .inside i:nth-child(3) { height: 54%; border-radius: 50% 50% 0 0; }
+  .drawer[data-mark='tiles'] .inside { background-image: linear-gradient(90deg, #ffffff28 50%, transparent 50%), linear-gradient(#ffffff28 50%, transparent 50%); background-size: 28px 28px; }
+  .drawer[data-mark='pebbles'] .inside i { border-radius: 50%; }
+  .drawer[data-mark='window'] .inside i:nth-child(2) { height: 58%; background: #f8eacb; box-shadow: inset 0 0 0 9px var(--ink); }
+  .face { position: absolute; inset: 22% 0 0; display: block; border: 1px solid #73482c; background: linear-gradient(100deg, #c28c58, #a96f43 58%, #c38b56); box-shadow: inset 0 .55rem #d1a16b, inset 0 -.35rem #825333; }
+  .handle { position: absolute; left: 50%; top: 28%; width: 26%; height: 18%; transform: translateX(-50%); border: 5px solid #4c3b2c; border-top: 0; background: transparent; box-shadow: 0 3px 2px #31231755; }
+  .number { position: absolute; right: .75rem; bottom: .65rem; color: #5d3a27; font-size: .62rem; font-style: normal; letter-spacing: .1em; }
+  .feet { position: absolute; left: 6%; right: 6%; bottom: -4.8rem; display: flex; justify-content: space-between; }
+  .feet i { width: 15%; height: 3rem; background: #68432c; transform: skew(-4deg); }
+  .feet i:last-child { transform: skew(4deg); }
+  @keyframes cupboard-hum { 0%, 100% { margin-left: calc(var(--hum) * -.8px); } 50% { margin-left: calc(var(--hum) * .8px); } }
+  .drawer-desk { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .desk-heading p { color: #a44732; font-size: .64rem; letter-spacing: .15em; }
+  h2 { margin: .5rem 0 1.8rem; font: 400 clamp(1.8rem, 4vw, 3.2rem)/1.1 Georgia, serif; }
+  .drawer-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  .drawer-control { display: grid; grid-template-columns: 2.3rem minmax(7rem, 1fr) 3.5rem auto auto; align-items: center; gap: .55rem; padding: .65rem; border: 1px solid #5b503a59; background: #f6e9c7a6; }
+  .drawer-control::before { content: ''; width: .65rem; height: .65rem; grid-column: 1; grid-row: 1; border-radius: 50%; background: var(--ink); }
+  .control-number { grid-column: 1; grid-row: 1; padding-left: .9rem; color: #716650; font-size: .58rem; }
+  .drawer-control > span:nth-of-type(2) { font-size: .74rem; }
+  .depth { color: #766a54; font-size: .65rem; text-align: right; }
+  .drawer-control button, #shut-everything { border: 1px solid #61533b; border-radius: 0; padding-inline: .8rem; color: #393225; background: #f3dfae; }
+  .drawer-control button:hover, #shut-everything:hover { color: #fff6dd; background: #7f4b31; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #26312c; outline-offset: 3px; }
+  .all-controls { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 1rem; margin-top: 1rem; }
+  #shut-everything { padding: .9rem 1.1rem; }
+  #status { min-height: 1.6em; margin: 0; color: #7d4932; font: .86rem/1.6 Georgia, serif; }
+  footer { padding-block: 2.8rem 4rem; border-top: 1px solid #554a363d; color: #716650; font-size: .7rem; line-height: 1.7; }
+  footer p { max-width: 74ch; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  @media (max-width: 760px) {
+    nav { align-items: flex-start; }
+    nav span { max-width: 15ch; text-align: right; }
+    h1 { font-size: clamp(2.25rem, 12vw, 4.4rem); }
+    .room { min-height: 690px; }
+    .cupboard-wrap { margin-top: 5.5rem; }
+    .drawer-grid { gap: .7rem; }
+    .drawer-well { min-height: 96px; }
+    .drawer-controls { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 470px) {
+    .cupboard-wrap { width: calc(100% - 1.1rem); }
+    .cupboard { padding: .65rem; border-width: .65rem; }
+    .drawer-well { min-height: 82px; }
+    .drawer-control { grid-template-columns: 1.8rem 1fr 3rem auto auto; gap: .35rem; padding: .5rem; }
+    .drawer-control button { padding-inline: .55rem; font-size: .68rem; }
+    .all-controls { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cupboard { animation: none; }
+    .drawer { transition: none; }
+  }
+</style>

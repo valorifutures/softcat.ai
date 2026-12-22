@@ -198,5 +198,15 @@
     "concept_by": "feral-director",
     "type": "kinetic night drawing",
     "born": "2026-12-18"
+  },
+  {
+    "slug": "the-cupboard-hums-in-six-keys",
+    "title": "THE CUPBOARD HUMS IN SIX KEYS.",
+    "blurb": "Six ordinary drawers become one browser-synth cupboard, with no correct chord to find.",
+    "route": "/feral/the-cupboard-hums-in-six-keys",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "daylight cupboard instrument",
+    "born": "2026-12-22"
   }
 ]
