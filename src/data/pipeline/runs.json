@@ -3,30 +3,6 @@
     "bot": "model_bot",
     "job": "prices",
     "runner": "github-actions",
-    "timestamp": "2026-09-24T10:25:09.656Z",
-    "status": "success",
-    "duration_s": 0.3,
-    "feeds_scanned": 1,
-    "items_found": 458,
-    "items_rejected": 0,
-    "items_published": 1,
-    "model": "",
-    "cost_usd": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "output_files": [
-      "src/data/models.json",
-      "src/data/model-price-snapshot.json"
-    ],
-    "models_checked": 39,
-    "models_verified": 35,
-    "models_not_listed": 4,
-    "workflow_url": "https://github.com/valorifutures/softcat.ai/actions/runs/35987069672"
-  },
-  {
-    "bot": "model_bot",
-    "job": "prices",
-    "runner": "github-actions",
     "timestamp": "2026-09-25T10:28:12.668Z",
     "status": "success",
     "duration_s": 0.3,
@@ -2185,5 +2161,30 @@
     "models_verified": 25,
     "models_not_listed": 11,
     "workflow_url": "https://github.com/valorifutures/softcat.ai/actions/runs/51062749694"
+  },
+  {
+    "bot": "model_bot",
+    "job": "prices",
+    "runner": "github-actions",
+    "timestamp": "2026-12-23T12:36:37.799Z",
+    "status": "partial",
+    "duration_s": 0.1,
+    "feeds_scanned": 1,
+    "items_found": 488,
+    "items_rejected": 3,
+    "items_published": 1,
+    "model": "",
+    "cost_usd": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "output_files": [
+      "src/data/models.json",
+      "src/data/model-price-snapshot.json",
+      "src/data/model-price-events.json"
+    ],
+    "models_checked": 39,
+    "models_verified": 25,
+    "models_not_listed": 11,
+    "workflow_url": "https://github.com/valorifutures/softcat.ai/actions/runs/51333773263"
   }
 ]
