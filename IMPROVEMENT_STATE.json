@@ -1,30 +1,29 @@
 {
-  "updated_at": "2026-12-22T09:10:56Z",
+  "updated_at": "2026-12-24T08:30:56Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "c01ddcad02b6f0cd8ba48b1f98397a3b0b719ed4",
-    "at": "2026-12-22T09:10:56Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/51018076512"
+    "sha": "72c85372ac18acb27ceb695ff2a0a1cd85d489c5",
+    "at": "2026-12-24T08:30:56Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/51545501821"
   },
   "maintenance_receipt": {
-    "date": "2026-12-22",
-    "problem": "Verified price-event cards rendered every field as a transition, so an unchanged input rate appeared as $0.05 to $0.05 beside the field that actually moved.",
-    "change": "Each price-event field is now compared independently. Changed fields keep the earlier value and arrow, while unchanged fields are labelled plainly with a literal text separator for copying and assistive output.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/371",
-    "reviewed_head": "f8b6ea39b99bd8e06b4816541b7d1c9e508e0620",
-    "merge_sha": "c01ddcad02b6f0cd8ba48b1f98397a3b0b719ed4",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51017323483",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51018076512",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/50810898153",
-    "validation": "All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests and 46 isolated recovery tests passed, with both research receipt reruns. Every content, tools-data, price-history and Horizon validator, the 659-page production build and offline audit passed. The audit checked 34,494 internal links, 3,371 local assets or metadata references, 48,758 accessibility elements and relationships, 422 search entries, 184 content records and 227 retirement notices with zero errors. Horizon validation retained seven visible 101-day warnings for separate supporting forecasts and zero errors.",
+    "date": "2026-12-24",
+    "problem": "A decorative glow widened the live glossary, both archive indexes and a Radar day page from 768 to 780 CSS pixels.",
+    "change": "The glow now sits inside the grid. The same CSS fixes all four routes without changing archive content.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/374",
+    "reviewed_head": "58bd948fd9ef40e3de8ac1455d10726d904017b5",
+    "merge_sha": "72c85372ac18acb27ceb695ff2a0a1cd85d489c5",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51544957071",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51545501821",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51333773263",
+    "validation": "Local validators, 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests and 46 isolated recovery tests passed. Both research receipt verifiers passed; the boundary receipt initially did not match on the baseline, and passed on the candidate rerun. The 660-page build and offline audit passed with no errors across 34,500 internal links, 3,374 local assets or metadata references and 48,794 accessibility checks. The Horizon validator retained seven existing 103-day warnings for supporting forecasts.",
     "live_checks": [
-      "Pages run 51018076512 passed boundary, recovery, build and deployment for merge c01ddcad02b6f0cd8ba48b1f98397a3b0b719ed4.",
-      "The latest Qwen3.6 35B A3B event showed $0.05 unchanged for its input rate and $0.9 to $0.878 for the field that moved. GLM 5.1 retained both genuine transitions.",
-      "The live Pipeline reported a 22 December 2026 09:08 UTC build, had one h1 and one main landmark, no broken images and no document-width overflow at the available 1,363-pixel viewport. The only browser-console error came from the browser extension, not the site."
+      "Pages deployed the reviewed CSS. Chromium verified equal viewport and document widths at ten widths from 320 to 1,280 CSS pixels across Glossary, News, Radar and the 11 June Radar day. Each route returned 200, had one h1 and one main landmark, and had no broken loaded images.",
+      "The glossary letter jump worked with the keyboard, and the back-to-top link worked with touch emulation. Local and live checks also proved the Accessibility Audit recipe copied the filled example exactly and the Context Window tool recalculated a zero budget and downloaded a nonempty plan."
     ],
-    "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest observed sole-owner price run, 50810898153, completed its bounded partial publication on 21 December. No 22 December scheduled run was present at the 08:50 UTC preflight, and no duplicate refresh was launched. No Feral creation, retired generator or Horizon review ran.",
-    "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, current price value or workflow schedule changed. Source inspection and the publication audit covered responsive structure, while physical touch and a narrow live viewport remain unavailable."
+    "operations_check": "The 23 December scheduled price snapshot passed refresh and Pages publication, recorded no price changes and held three models for review. No 24 December scheduled run was present at preflight. docs/site-operations.md remains on main and the legacy Feral workflow remains manual-only. No duplicate price run, Feral creation or retired generator was started.",
+    "scope": "Shared decorative CSS only. No archived content, price values, workflows, forecasts or review dates changed. Chromium touch emulation is not physical-device testing. Follow up on search keyboard guidance: Escape first clears a nonempty native search field in Chromium, and a second press closes the dialog and restores focus."
   },
   "horizon_review_receipt": {
     "date": "2026-12-21",
@@ -1547,5 +1546,23 @@
     ],
     "operations_check": "docs/site-operations.md remains on main and .github/workflows/feral.yml remains manual-only. The latest observed sole-owner price run, 50810898153, completed its bounded partial publication on 21 December. No 22 December scheduled run was present at the 08:50 UTC preflight, and no duplicate refresh was launched. No Feral creation, retired generator or Horizon review ran.",
     "scope": "No Horizon prediction or review date, Feral creative file, content record, archive, current price value or workflow schedule changed. Source inspection and the publication audit covered responsive structure, while physical touch and a narrow live viewport remain unavailable."
+  },
+  "maintenance_2026_12_24": {
+    "date": "2026-12-24",
+    "problem": "A decorative glow widened the live glossary, both archive indexes and a Radar day page from 768 to 780 CSS pixels.",
+    "change": "The glow now sits inside the grid. The same CSS fixes all four routes without changing archive content.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/374",
+    "reviewed_head": "58bd948fd9ef40e3de8ac1455d10726d904017b5",
+    "merge_sha": "72c85372ac18acb27ceb695ff2a0a1cd85d489c5",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51544957071",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51545501821",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51333773263",
+    "validation": "Local validators, 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests and 46 isolated recovery tests passed. Both research receipt verifiers passed; the boundary receipt initially did not match on the baseline, and passed on the candidate rerun. The 660-page build and offline audit passed with no errors across 34,500 internal links, 3,374 local assets or metadata references and 48,794 accessibility checks. The Horizon validator retained seven existing 103-day warnings for supporting forecasts.",
+    "live_checks": [
+      "Pages deployed the reviewed CSS. Chromium verified equal viewport and document widths at ten widths from 320 to 1,280 CSS pixels across Glossary, News, Radar and the 11 June Radar day. Each route returned 200, had one h1 and one main landmark, and had no broken loaded images.",
+      "The glossary letter jump worked with the keyboard, and the back-to-top link worked with touch emulation. Local and live checks also proved the Accessibility Audit recipe copied the filled example exactly and the Context Window tool recalculated a zero budget and downloaded a nonempty plan."
+    ],
+    "operations_check": "The 23 December scheduled price snapshot passed refresh and Pages publication, recorded no price changes and held three models for review. No 24 December scheduled run was present at preflight. docs/site-operations.md remains on main and the legacy Feral workflow remains manual-only. No duplicate price run, Feral creation or retired generator was started.",
+    "scope": "Shared decorative CSS only. No archived content, price values, workflows, forecasts or review dates changed. Chromium touch emulation is not physical-device testing. Follow up on search keyboard guidance: Escape first clears a nonempty native search field in Chromium, and a second press closes the dialog and restores focus."
   }
 }

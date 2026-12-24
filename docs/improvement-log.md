@@ -3490,3 +3490,42 @@ review date, Feral creative file, content record, archive, current price value
 or workflow schedule changed. Source inspection and the publication audit
 covered responsive structure. Physical touch and a narrow live viewport remain
 unavailable.
+
+
+## 24 December 2026: remove sideways scrolling from card glows
+
+At a 768px viewport, the glossary, both archive indexes and a Radar day page
+were 780px wide. The right-hand decorative glow extended past the page gutter.
+Moving that glow inside its grid removed the horizontal scroll without hiding
+overflow from any links or changing archived content.
+
+[PR 374](https://github.com/valorifutures/softcat.ai/pull/374) reviewed exact head
+`58bd948fd9ef40e3de8ac1455d10726d904017b5`. [Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/51544957071)
+passed boundary, recovery and build, including the bot tests and offline audit.
+Main was re-read before the checked head merged as `72c85372ac18acb27ceb695ff2a0a1cd85d489c5`.
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/51545501821) deployed the change successfully.
+
+The local 660-page build and offline audit passed. The audit checked 34,500
+internal links, 3,374 asset or metadata references and 48,794 accessibility
+elements and relationships with zero errors. The repository validators and
+286 JavaScript, 32 Python publication, 141 bot, 25 boundary and 46 recovery tests
+passed. Both research receipts reproduced on verification. The boundary
+receipt did not match on the first baseline invocation and passed on rerun.
+Seven existing supporting Horizon forecasts remained at 103-day warnings.
+
+Live Chromium checks found no horizontal overflow at ten widths from 320 to
+1,280 CSS pixels across Glossary, News, Radar and the 11 June Radar day. Each
+route returned 200 with one h1 and one main landmark and no broken loaded
+images. The glossary keyboard letter jump and touch-emulated back-to-top
+worked. On both the local build and live site, the Accessibility Audit recipe copied its
+worked example exactly and the Context Window tool recalculated a zero budget
+and completed a nonempty plan download. No physical device was tested.
+A follow-up for search: Chromium clears a nonempty search field on the first
+Escape, then closes the dialog and restores focus on the second. The search
+footer only says Escape closes.
+
+The [23 December price run](https://github.com/valorifutures/softcat.ai/actions/runs/51333773263) succeeded and deployed, with no price
+changes and three models held for review. No 24 December price run was present
+at preflight. The operations guide remains on main and the Feral workflow
+remains manual-only. No duplicate price run, Feral creation or retired
+generator was started. No forecast, review date or editorial archive changed.
