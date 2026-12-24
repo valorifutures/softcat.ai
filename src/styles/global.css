@@ -173,7 +173,8 @@ body {
   content: '';
   position: absolute;
   bottom: 15%;
-  right: -5%;
+  /* Keep the decorative box inside the grid so it cannot widen the page. */
+  right: 0;
   width: 250px;
   height: 250px;
   border-radius: 50%;
