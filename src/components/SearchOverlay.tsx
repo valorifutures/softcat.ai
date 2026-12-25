@@ -80,6 +80,13 @@ export default function SearchOverlay() {
   };
 
   return <dialog ref={dialogRef} class="site-search" aria-label="Search the site"
+    onKeyDown={event => {
+      if (event.key !== 'Escape' || event.isComposing) return;
+      // A native search field can clear itself before the dialog receives cancel.
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+    }}
     onCancel={event => { event.preventDefault(); setOpen(false); }}
     onClose={() => { setOpen(false); openerRef.current?.focus({ preventScroll: true }); }}
     onClick={event => {
