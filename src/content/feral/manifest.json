@@ -208,5 +208,15 @@
     "concept_by": "feral-director",
     "type": "daylight cupboard instrument",
     "born": "2026-12-22"
+  },
+  {
+    "slug": "errata-for-a-book-that-isnt-here",
+    "title": "ERRATA FOR A BOOK THAT ISN’T HERE.",
+    "blurb": "Six corrections survive an absent book, and each can reveal only one version of its line.",
+    "route": "/feral/errata-for-a-book-that-isnt-here",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "interactive fiction",
+    "born": "2026-12-25"
   }
 ]
