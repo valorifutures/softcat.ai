@@ -1,29 +1,32 @@
 {
-  "updated_at": "2026-12-24T08:30:56Z",
+  "updated_at": "2026-12-25T08:29:19Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "72c85372ac18acb27ceb695ff2a0a1cd85d489c5",
-    "at": "2026-12-24T08:30:56Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/51545501821"
+    "sha": "807cdad24409a9d47b5560beb9d703ab90ba96e0",
+    "at": "2026-12-25T08:29:19Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/51755053936"
   },
   "maintenance_receipt": {
-    "date": "2026-12-24",
-    "problem": "A decorative glow widened the live glossary, both archive indexes and a Radar day page from 768 to 780 CSS pixels.",
-    "change": "The glow now sits inside the grid. The same CSS fixes all four routes without changing archive content.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/374",
-    "reviewed_head": "58bd948fd9ef40e3de8ac1455d10726d904017b5",
-    "merge_sha": "72c85372ac18acb27ceb695ff2a0a1cd85d489c5",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51544957071",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51545501821",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51333773263",
-    "validation": "Local validators, 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests and 46 isolated recovery tests passed. Both research receipt verifiers passed; the boundary receipt initially did not match on the baseline, and passed on the candidate rerun. The 660-page build and offline audit passed with no errors across 34,500 internal links, 3,374 local assets or metadata references and 48,794 accessibility checks. The Horizon validator retained seven existing 103-day warnings for supporting forecasts.",
+    "date": "2026-12-25",
+    "problem": "Chromium cleared a filled search input on the first Escape even though the overlay told users that Escape closes it. A second press was required to close search and restore focus.",
+    "change": "The search dialog now handles Escape before the native input can clear the query. It closes on one press and gives focus back to the opener. The typed query survives reopening, and Escape does not also close the mobile menu behind the dialog. The first live check exposed a delayed close event that could dismiss an immediate reopen. The follow-up restores focus when closing the dialog and removes that delayed state update.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/377",
+    "initial_pull_request": "https://github.com/valorifutures/softcat.ai/pull/376",
+    "initial_deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51754068490",
+    "reviewed_head": "2398f8c7b4d6143662b59d409cd85e66f9db7383",
+    "merge_sha": "807cdad24409a9d47b5560beb9d703ab90ba96e0",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51754730185",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51755053936",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51587562561",
+    "validation": "All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated boundary tests and 46 isolated recovery tests passed, together with both research receipt verifiers. The site validators and 660-page production build passed. The offline audit checked 34,500 internal links, 3,374 assets or metadata references and 48,794 accessibility elements and relationships with zero errors. Seven existing warnings for 104-day-old supporting Horizon forecasts remain.",
     "live_checks": [
-      "Pages deployed the reviewed CSS. Chromium verified equal viewport and document widths at ten widths from 320 to 1,280 CSS pixels across Glossary, News, Radar and the 11 June Radar day. Each route returned 200, had one h1 and one main landmark, and had no broken loaded images.",
-      "The glossary letter jump worked with the keyboard, and the back-to-top link worked with touch emulation. Local and live checks also proved the Accessibility Audit recipe copied the filled example exactly and the Context Window tool recalculated a zero budget and downloaded a nonempty plan."
+      "Reproduced the two-press behaviour before deployment. After deployment, Chromium verified one-press dismissal and focus restoration from the desktop header on the homepage and from the footer on narrow Horizon. The query remained through five rapid reopenings at each width. The explicit close button restored focus. Arrow selection, Enter navigation and the no-results state worked.",
+      "On the narrow homepage the search shortcut opened above the mobile menu. The first Escape closed search and restored focus to the menu link, the next closed the menu and restored focus to its summary.",
+      "Nine representative live routes had one main landmark and h1, no broken loaded images and no page-wide horizontal overflow at 320, 768 and 1,280 CSS pixels. The Accessibility Audit recipe copied its filled example and the Context Window tool downloaded a nonempty plan for a zero budget."
     ],
-    "operations_check": "The 23 December scheduled price snapshot passed refresh and Pages publication, recorded no price changes and held three models for review. No 24 December scheduled run was present at preflight. docs/site-operations.md remains on main and the legacy Feral workflow remains manual-only. No duplicate price run, Feral creation or retired generator was started.",
-    "scope": "Shared decorative CSS only. No archived content, price values, workflows, forecasts or review dates changed. Chromium touch emulation is not physical-device testing. Follow up on search keyboard guidance: Escape first clears a nonempty native search field in Chromium, and a second press closes the dialog and restores focus."
+    "operations_check": "The 24 December scheduled price refresh and its Pages job passed. It changed no prices and held three models for review. No 25 December run was observed at preflight. The operations guide is present on main and the legacy Feral workflow is manual-only. No duplicate price refresh, Feral creation or retired generator ran.",
+    "scope": "Search keyboard handling only. Price values, forecasts, review dates, retired content and schedules did not change. Physical devices and assistive technology were not tested."
   },
   "horizon_review_receipt": {
     "date": "2026-12-21",
@@ -1564,5 +1567,26 @@
     ],
     "operations_check": "The 23 December scheduled price snapshot passed refresh and Pages publication, recorded no price changes and held three models for review. No 24 December scheduled run was present at preflight. docs/site-operations.md remains on main and the legacy Feral workflow remains manual-only. No duplicate price run, Feral creation or retired generator was started.",
     "scope": "Shared decorative CSS only. No archived content, price values, workflows, forecasts or review dates changed. Chromium touch emulation is not physical-device testing. Follow up on search keyboard guidance: Escape first clears a nonempty native search field in Chromium, and a second press closes the dialog and restores focus."
+  },
+  "maintenance_2026_12_25": {
+    "date": "2026-12-25",
+    "problem": "Chromium cleared a filled search input on the first Escape even though the overlay told users that Escape closes it. A second press was required to close search and restore focus.",
+    "change": "The search dialog now handles Escape before the native input can clear the query. It closes on one press and gives focus back to the opener. The typed query survives reopening, and Escape does not also close the mobile menu behind the dialog. The first live check exposed a delayed close event that could dismiss an immediate reopen. The follow-up restores focus when closing the dialog and removes that delayed state update.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/377",
+    "initial_pull_request": "https://github.com/valorifutures/softcat.ai/pull/376",
+    "initial_deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51754068490",
+    "reviewed_head": "2398f8c7b4d6143662b59d409cd85e66f9db7383",
+    "merge_sha": "807cdad24409a9d47b5560beb9d703ab90ba96e0",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51754730185",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51755053936",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51587562561",
+    "validation": "All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated boundary tests and 46 isolated recovery tests passed, together with both research receipt verifiers. The site validators and 660-page production build passed. The offline audit checked 34,500 internal links, 3,374 assets or metadata references and 48,794 accessibility elements and relationships with zero errors. Seven existing warnings for 104-day-old supporting Horizon forecasts remain.",
+    "live_checks": [
+      "Reproduced the two-press behaviour before deployment. After deployment, Chromium verified one-press dismissal and focus restoration from the desktop header on the homepage and from the footer on narrow Horizon. The query remained through five rapid reopenings at each width. The explicit close button restored focus. Arrow selection, Enter navigation and the no-results state worked.",
+      "On the narrow homepage the search shortcut opened above the mobile menu. The first Escape closed search and restored focus to the menu link, the next closed the menu and restored focus to its summary.",
+      "Nine representative live routes had one main landmark and h1, no broken loaded images and no page-wide horizontal overflow at 320, 768 and 1,280 CSS pixels. The Accessibility Audit recipe copied its filled example and the Context Window tool downloaded a nonempty plan for a zero budget."
+    ],
+    "operations_check": "The 24 December scheduled price refresh and its Pages job passed. It changed no prices and held three models for review. No 25 December run was observed at preflight. The operations guide is present on main and the legacy Feral workflow is manual-only. No duplicate price refresh, Feral creation or retired generator ran.",
+    "scope": "Search keyboard handling only. Price values, forecasts, review dates, retired content and schedules did not change. Physical devices and assistive technology were not tested."
   }
 }
