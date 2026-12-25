@@ -37,12 +37,18 @@ export default function SearchOverlay() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (!open) { if (dialog.open) dialog.close(); return; }
+    if (!open) {
+      if (dialog.open) {
+        dialog.close();
+        openerRef.current?.focus({ preventScroll: true });
+      }
+      return;
+    }
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     if (!dialog.open) dialog.showModal();
     inputRef.current?.focus({ preventScroll: true });
-    return () => { document.body.style.overflow = previousOverflow; openerRef.current?.focus({ preventScroll: true }); };
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [open]);
 
   useEffect(() => {
@@ -88,7 +94,6 @@ export default function SearchOverlay() {
       setOpen(false);
     }}
     onCancel={event => { event.preventDefault(); setOpen(false); }}
-    onClose={() => { setOpen(false); openerRef.current?.focus({ preventScroll: true }); }}
     onClick={event => {
       if (event.target !== event.currentTarget) return;
       const box = event.currentTarget.getBoundingClientRect();
