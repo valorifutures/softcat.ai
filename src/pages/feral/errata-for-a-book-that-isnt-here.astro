@@ -1,0 +1,171 @@
+---
+const title = 'ERRATA FOR A BOOK THAT ISN’T HERE.';
+const slips = [
+  { page: 4, printed: 'The chair was empty.', corrected: 'The chair was turned towards the wall.', found: 'corrected' },
+  { page: 9, printed: 'Nothing was left in the pocket.', corrected: 'The pocket was left.', found: 'printed' },
+  { page: 13, printed: 'We heard a train.', corrected: 'We heard where a train had been.', found: 'corrected' },
+  { page: 21, printed: 'The blue cup belonged to nobody.', corrected: 'Nobody was not its owner.', found: 'corrected' },
+  { page: 36, printed: 'There was room for one more.', corrected: 'There was room.', found: 'printed' },
+  { page: 52, printed: 'End of the book.', corrected: 'End of the list of corrections.', found: 'corrected' },
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Six corrections survive an absent book, and each can reveal only one version of its line." />
+    <title>{title} | Feral</title>
+    <link rel="canonical" href="https://softcat.ai/feral/errata-for-a-book-that-isnt-here/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="leaf">
+      <nav aria-label="Feral navigation"><a href="/feral/">← Feral</a><span>Loose leaf</span></nav>
+      <header>
+        <p class="small">ERRATA LEAF / UNBOUND</p>
+        <h1>Errata for a book<br class="title-break" /> that isn’t here.</h1>
+        <div class="instruction">
+          <p>Move the blank to read the other line.</p>
+          <button type="button" id="restore" disabled>As found</button>
+        </div>
+        <noscript><p>The leaf is shown as found. JavaScript is needed to move the blanks.</p></noscript>
+      </header>
+
+      <table aria-label="Six errata slips">
+        <colgroup><col class="folio-column" /><col /><col /></colgroup>
+        <thead>
+          <tr><th scope="col">Page</th><th scope="col">Printed</th><th scope="col">Should read</th></tr>
+        </thead>
+        <tbody>
+          {slips.map(({ page, printed, corrected, found }) => (
+            <tr data-slip data-page={page} data-found={found} data-showing={found}>
+              <th scope="row">
+                <span class="folio">{page}</span>
+                <button type="button" data-move aria-label={`Move blank on page ${page}`} disabled>Move<span class="move-arrow" aria-hidden="true"> ↔</span></button>
+              </th>
+              <td data-side="printed">
+                <span data-line hidden={found !== 'printed'}>{printed}</span>
+                <span class="blank" data-blank role="img" aria-label="Blank" hidden={found === 'printed'}></span>
+              </td>
+              <td data-side="corrected">
+                <span data-line hidden={found !== 'corrected'}>{corrected}</span>
+                <span class="blank" data-blank role="img" aria-label="Blank" hidden={found === 'corrected'}></span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="sr-only" id="notice" role="status" aria-atomic="true"></p>
+      <footer>
+        <span>No copy of the book accompanies this leaf.</span>
+        <a href="/feral/#ledger">Council record ↗</a>
+      </footer>
+    </main>
+
+    <script is:inline>
+      (() => {
+        const reset = document.getElementById('restore');
+        const notice = document.getElementById('notice');
+        const slips = [...document.querySelectorAll('[data-slip]')].map((row) => ({
+          row,
+          button: row.querySelector('[data-move]'),
+          cells: [...row.querySelectorAll('[data-side]')].map((cell) => ({
+            side: cell.dataset.side,
+            line: cell.querySelector('[data-line]'),
+            blank: cell.querySelector('[data-blank]'),
+          })),
+        }));
+
+        function show({ row, cells }, side) {
+          row.dataset.showing = side;
+          let revealed = '';
+          for (const { side: column, line, blank } of cells) {
+            const isShowing = column === side;
+            line.hidden = !isShowing;
+            blank.hidden = isShowing;
+            if (isShowing) revealed = line.textContent;
+          }
+          return revealed;
+        }
+
+        // Enable the paper controls only if the complete leaf is present.
+        if (!reset || !notice || slips.length !== 6 ||
+          slips.some(({ button, cells }) => !button || cells.length !== 2 || cells.some(({ line, blank }) => !line || !blank))) return;
+
+        for (const slip of slips) {
+          slip.button.addEventListener('click', () => {
+            const side = slip.row.dataset.showing === 'printed' ? 'corrected' : 'printed';
+            const line = show(slip, side);
+            notice.textContent = `Page ${slip.row.dataset.page}. ${side === 'printed' ? 'Printed' : 'Should read'}: ${line}`;
+          });
+          slip.button.disabled = false;
+        }
+
+        reset.addEventListener('click', () => {
+          for (const slip of slips) show(slip, slip.row.dataset.found);
+          notice.textContent = 'Leaf restored as found.';
+        });
+        reset.disabled = false;
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { color-scheme: light; background: #e1dccc; color: #202016; }
+  :global(body) { margin: 0; padding: clamp(.55rem, 3vw, 2.6rem); font: 1rem/1.45 Georgia, 'Times New Roman', serif; }
+  :global([hidden]) { display: none !important; }
+  .leaf {
+    width: min(100%, 51rem);
+    margin-inline: auto;
+    padding: clamp(.75rem, 5.4vw, 3.8rem);
+    border: 1px solid #97917d;
+    background: #f8f4e7;
+    background-image: repeating-linear-gradient(0deg, transparent 0 5px, #6f644003 5px 6px);
+    box-shadow: .2rem .28rem 0 #aeaa98, .6rem 1.5rem 3rem #312d271f;
+  }
+  a { color: inherit; text-underline-offset: .22em; }
+  nav, .small, footer, th, button { font: .75rem/1.35 ui-monospace, Consolas, monospace; }
+  nav, footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; }
+  nav { padding-bottom: .7rem; border-bottom: 1px solid #24241a; }
+  nav a, footer a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .small { margin: 1.5rem 0 .75rem; letter-spacing: .13em; }
+  h1 { font-size: clamp(2.3rem, 7.6vw, 5.25rem); line-height: .94; letter-spacing: -.057em; font-weight: 400; margin: 0; }
+  .instruction { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1.25rem; margin: 1.55rem 0 .8rem; }
+  .instruction p { margin: .15rem 0; }
+  button { min-height: 2.75rem; min-width: 2.75rem; padding: .35rem .5rem; background: transparent; color: inherit; border: 1px solid #625d49; cursor: pointer; }
+  button:not(:disabled):hover { background: #202016; color: #f8f4e7; }
+  button:disabled { display: none; }
+  a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  button:not(:disabled):hover:focus-visible { outline-color: #202016; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .folio-column { width: clamp(3.7rem, 12.6%, 5.1rem); }
+  thead { border-block: 2px solid #24241a; }
+  tr { border-bottom: 1px solid #898371; }
+  th, td { padding: .48rem clamp(.35rem, 1.35vw, .95rem); text-align: left; overflow-wrap: anywhere; }
+  th + th, td { border-left: 1px solid #a29a85; }
+  th:first-child { padding-left: 0; }
+  thead th { font-weight: 700; vertical-align: bottom; }
+  td { font-size: clamp(.94rem, 2.5vw, 1.24rem); line-height: 1.38; }
+  .folio { display: block; font-variant-numeric: tabular-nums; margin-bottom: .2rem; }
+  .move-arrow { white-space: nowrap; }
+  .blank {
+    display: block;
+    width: min(100%, 14.5rem);
+    height: 1.1em;
+    border: 1px solid #443e2c;
+    background: repeating-linear-gradient(135deg, #24241a 0 2px, #e7e0ce 2px 4px);
+  }
+  footer { margin-top: .8rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media (max-width: 31rem) {
+    .title-break { display: none; }
+    .move-arrow { display: none; }
+  }
+  @media (forced-colors: active) {
+    .blank { background: none; border: 2px solid CanvasText; }
+  }
+</style>
