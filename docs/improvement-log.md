@@ -3529,3 +3529,39 @@ changes and three models held for review. No 24 December price run was present
 at preflight. The operations guide remains on main and the Feral workflow
 remains manual-only. No duplicate price run, Feral creation or retired
 generator was started. No forecast, review date or editorial archive changed.
+
+
+## 25 December 2026: close site search on the first Escape
+
+On the homepage and on narrow Horizon, Chromium cleared a filled search field
+on the first Escape. The next press closed the dialog. Search now closes on
+the first press and returns focus to the control that opened it. The query is
+still there when search reopens. When the mobile menu is open underneath,
+Escape closes search first and the menu on the next press.
+
+[PR #376](https://github.com/valorifutures/softcat.ai/pull/376) deployed
+through [Pages](https://github.com/valorifutures/softcat.ai/actions/runs/51754068490).
+Live verification then caught an immediate reopen that the dialog's delayed
+close event dismissed. The follow-up removes that state update and restores
+focus when the dialog closes.
+
+[Follow-up](https://github.com/valorifutures/softcat.ai/pull/377) reviewed exact head
+`2398f8c7b4d6143662b59d409cd85e66f9db7383`. [Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/51754730185) passed. Main was re-read before the
+reviewed head merged as `807cdad24409a9d47b5560beb9d703ab90ba96e0`. [Pages](https://github.com/valorifutures/softcat.ai/actions/runs/51755053936) deployed successfully.
+
+All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated boundary tests and 46 isolated recovery tests passed, together with both research receipt verifiers. The site validators and 660-page production build passed. The offline audit checked 34,500 internal links, 3,374 assets or metadata references and 48,794 accessibility elements and relationships with zero errors. Seven existing warnings for 104-day-old supporting Horizon forecasts remain.
+
+Live Chromium checks covered header and footer openers, keyboard selection,
+Enter navigation, the no-results state, the close button, five rapid
+reopenings at each width and the mobile menu interaction. Nine
+representative routes were checked at 320, 768 and 1,280 CSS pixels. None had
+document-width overflow or broken loaded images. The Accessibility Audit
+recipe copied its filled example exactly and the Context Window tool
+downloaded a nonempty plan for a zero budget. Physical devices and assistive
+technology were not tested.
+
+The [24 December price run](https://github.com/valorifutures/softcat.ai/actions/runs/51587562561) passed and deployed with no price changes
+and three models held for review. No 25 December run was present at preflight.
+The operating guide remains on main and legacy Feral Actions remains
+manual-only. No duplicate price refresh, Feral creation, retired generator,
+forecast revision or review-date change was made.
