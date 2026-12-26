@@ -492,9 +492,9 @@ function stanceAccent(stance: 'optimistic' | 'pragmatic' | 'sceptical'): 'green'
               class={`relative glass-card rounded-xl p-6 card-glow-${accent} card-lift animate-stagger`}
               style={`--stagger-index: ${i}`}
             >
-              <div class="flex items-start justify-between gap-4 mb-3">
+              <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 mb-3">
                 <h3
-                  class={`font-mono text-base md:text-lg font-bold text-text-bright glow-${accent} leading-snug`}
+                  class={`min-w-0 flex-[1_1_10rem] font-mono text-base md:text-lg font-bold text-text-bright glow-${accent} leading-snug`}
                 >
                   {entry.data.title}
                 </h3>
