@@ -1,32 +1,30 @@
 {
-  "updated_at": "2026-12-25T08:29:19Z",
+  "updated_at": "2026-12-26T08:24:08Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "807cdad24409a9d47b5560beb9d703ab90ba96e0",
-    "at": "2026-12-25T08:29:19Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/51755053936"
+    "sha": "35c03e1a417a2924680f9b293662f1e99afe3eb1",
+    "at": "2026-12-26T08:24:08Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/51920918189"
   },
   "maintenance_receipt": {
-    "date": "2026-12-25",
-    "problem": "Chromium cleared a filled search input on the first Escape even though the overlay told users that Escape closes it. A second press was required to close search and restore focus.",
-    "change": "The search dialog now handles Escape before the native input can clear the query. It closes on one press and gives focus back to the opener. The typed query survives reopening, and Escape does not also close the mobile menu behind the dialog. The first live check exposed a delayed close event that could dismiss an immediate reopen. The follow-up restores focus when closing the dialog and removes that delayed state update.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/377",
-    "initial_pull_request": "https://github.com/valorifutures/softcat.ai/pull/376",
-    "initial_deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51754068490",
-    "reviewed_head": "2398f8c7b4d6143662b59d409cd85e66f9db7383",
-    "merge_sha": "807cdad24409a9d47b5560beb9d703ab90ba96e0",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51754730185",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51755053936",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51587562561",
-    "validation": "All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated boundary tests and 46 isolated recovery tests passed, together with both research receipt verifiers. The site validators and 660-page production build passed. The offline audit checked 34,500 internal links, 3,374 assets or metadata references and 48,794 accessibility elements and relationships with zero errors. Seven existing warnings for 104-day-old supporting Horizon forecasts remain.",
+    "date": "2026-12-26",
+    "problem": "The live Horizon record was 345 CSS pixels wide in a 320px viewport. Long supporting forecast titles and the review badges competed for one row.",
+    "change": "Forecast titles have room to wrap and the badge moves onto its own line where space is tight. Forecast wording, dates and review labels are unchanged.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/380",
+    "reviewed_head": "46f1dd12dd98bca08c98328c4ea3fb3e176a1087",
+    "merge_sha": "35c03e1a417a2924680f9b293662f1e99afe3eb1",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51920540274",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51920918189",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51785472243",
+    "validation": "The site validators, 286 JavaScript, 32 Python publication, 141 bot, 25 boundary and 46 recovery tests passed, as did both research receipt verifiers. The 661-page production build and offline audit passed with no errors across 34,506 internal links, 3,376 assets or metadata references, and 48,814 accessibility elements and relationships. Seven existing 105-day review warnings remain for supporting Horizon forecasts.",
     "live_checks": [
-      "Reproduced the two-press behaviour before deployment. After deployment, Chromium verified one-press dismissal and focus restoration from the desktop header on the homepage and from the footer on narrow Horizon. The query remained through five rapid reopenings at each width. The explicit close button restored focus. Arrow selection, Enter navigation and the no-results state worked.",
-      "On the narrow homepage the search shortcut opened above the mobile menu. The first Escape closed search and restored focus to the menu link, the next closed the menu and restored focus to its summary.",
-      "Nine representative live routes had one main landmark and h1, no broken loaded images and no page-wide horizontal overflow at 320, 768 and 1,280 CSS pixels. The Accessibility Audit recipe copied its filled example and the Context Window tool downloaded a nonempty plan for a zero budget."
+      "Chromium checked seven widths from 320 to 1,280 CSS pixels. All seven supporting forecast badges stayed inside their cards and clear of the titles. No page-wide horizontal scrolling remained.",
+      "Keyboard details revealed the resolution test. The theme filter selected and cleared correctly at 320px. The original 12 September dates and review-due notices remained visible.",
+      "A representative route sweep covered navigation, Horizon, tools, glossary, prompt recipes and yesterday’s Feral creation. The Accessibility Audit recipe copied its filled example. The outage tool’s preview, clipboard and downloaded file matched for all three export formats. Physical devices were not tested."
     ],
-    "operations_check": "The 24 December scheduled price refresh and its Pages job passed. It changed no prices and held three models for review. No 25 December run was observed at preflight. The operations guide is present on main and the legacy Feral workflow is manual-only. No duplicate price refresh, Feral creation or retired generator ran.",
-    "scope": "Search keyboard handling only. Price values, forecasts, review dates, retired content and schedules did not change. Physical devices and assistive technology were not tested."
+    "operations_check": "The 25 December scheduled price snapshot refreshed and deployed with no price changes and three models held for review. No 26 December price run was present at preflight. The operations guide is on main and legacy Feral remains manual-only. No duplicate refresh, creative cycle or retired generator ran.",
+    "scope": "Horizon record layout only. Follow-up: the outage guide’s on-page fictional-example warning does not accompany the brief, prompt or status text in clipboard or download. Keep fictional inputs identifiable in a separate batch."
   },
   "horizon_review_receipt": {
     "date": "2026-12-21",
@@ -1588,5 +1586,24 @@
     ],
     "operations_check": "The 24 December scheduled price refresh and its Pages job passed. It changed no prices and held three models for review. No 25 December run was observed at preflight. The operations guide is present on main and the legacy Feral workflow is manual-only. No duplicate price refresh, Feral creation or retired generator ran.",
     "scope": "Search keyboard handling only. Price values, forecasts, review dates, retired content and schedules did not change. Physical devices and assistive technology were not tested."
+  },
+  "maintenance_2026_12_26": {
+    "date": "2026-12-26",
+    "problem": "The live Horizon record was 345 CSS pixels wide in a 320px viewport. Long supporting forecast titles and the review badges competed for one row.",
+    "change": "Forecast titles have room to wrap and the badge moves onto its own line where space is tight. Forecast wording, dates and review labels are unchanged.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/380",
+    "reviewed_head": "46f1dd12dd98bca08c98328c4ea3fb3e176a1087",
+    "merge_sha": "35c03e1a417a2924680f9b293662f1e99afe3eb1",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51920540274",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51920918189",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51785472243",
+    "validation": "The site validators, 286 JavaScript, 32 Python publication, 141 bot, 25 boundary and 46 recovery tests passed, as did both research receipt verifiers. The 661-page production build and offline audit passed with no errors across 34,506 internal links, 3,376 assets or metadata references, and 48,814 accessibility elements and relationships. Seven existing 105-day review warnings remain for supporting Horizon forecasts.",
+    "live_checks": [
+      "Chromium checked seven widths from 320 to 1,280 CSS pixels. All seven supporting forecast badges stayed inside their cards and clear of the titles. No page-wide horizontal scrolling remained.",
+      "Keyboard details revealed the resolution test. The theme filter selected and cleared correctly at 320px. The original 12 September dates and review-due notices remained visible.",
+      "A representative route sweep covered navigation, Horizon, tools, glossary, prompt recipes and yesterday’s Feral creation. The Accessibility Audit recipe copied its filled example. The outage tool’s preview, clipboard and downloaded file matched for all three export formats. Physical devices were not tested."
+    ],
+    "operations_check": "The 25 December scheduled price snapshot refreshed and deployed with no price changes and three models held for review. No 26 December price run was present at preflight. The operations guide is on main and legacy Feral remains manual-only. No duplicate refresh, creative cycle or retired generator ran.",
+    "scope": "Horizon record layout only. Follow-up: the outage guide’s on-page fictional-example warning does not accompany the brief, prompt or status text in clipboard or download. Keep fictional inputs identifiable in a separate batch."
   }
 }

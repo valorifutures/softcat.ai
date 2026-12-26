@@ -3565,3 +3565,34 @@ and three models held for review. No 25 December run was present at preflight.
 The operating guide remains on main and legacy Feral Actions remains
 manual-only. No duplicate price refresh, Feral creation, retired generator,
 forecast revision or review-date change was made.
+
+
+## 26 December 2026: let Horizon review badges wrap
+
+The Horizon record was 345px wide in a 320px viewport. The review badges
+could extend past the page edge when they shared a row with a long forecast
+title. The header now wraps the badge below the title when it needs room.
+
+[Layout fix](https://github.com/valorifutures/softcat.ai/pull/380) reviewed head `46f1dd12dd98bca08c98328c4ea3fb3e176a1087`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/51920540274) passed. Main was re-read before the
+reviewed head merged as `35c03e1a417a2924680f9b293662f1e99afe3eb1`. [Pages](https://github.com/valorifutures/softcat.ai/actions/runs/51920918189) deployed successfully.
+
+The site validators, 286 JavaScript, 32 Python publication, 141 bot, 25 boundary and 46 recovery tests passed, as did both research receipt verifiers. The 661-page production build and offline audit passed with no errors across 34,506 internal links, 3,376 assets or metadata references, and 48,814 accessibility elements and relationships. Seven existing 105-day review warnings remain for supporting Horizon forecasts.
+
+Live Chromium checks passed at seven widths from 320 to 1,280 CSS pixels.
+The badges stayed inside the cards without overlapping titles. At 320px,
+keyboard details exposed the resolution test and theme filtering and clearing
+worked. The original 12 September dates and review-due notices remain visible.
+
+A wider sweep checked representative routes and found no additional page-wide
+overflow among the routes tested. The Accessibility Audit recipe copied its
+filled example. All three outage export formats matched their preview in the
+clipboard and downloaded file. The fictional-example warning stays on the page
+and does not travel with those exports. That is a separate follow-up.
+No physical device was tested and no tracked pending draft was found.
+
+The [25 December price run](https://github.com/valorifutures/softcat.ai/actions/runs/51785472243) passed and deployed with no price changes
+and three models held for review. No 26 December run was present at preflight.
+The operations guide remains on main and the legacy Feral workflow remains
+manual-only. No duplicate refresh or retired generator ran. Forecasts, review
+dates, archive content and Feral creations were not changed.
