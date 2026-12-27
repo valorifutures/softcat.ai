@@ -1,30 +1,29 @@
 {
-  "updated_at": "2026-12-26T08:24:08Z",
+  "updated_at": "2026-12-27T08:32:24Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "35c03e1a417a2924680f9b293662f1e99afe3eb1",
-    "at": "2026-12-26T08:24:08Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/51920918189"
+    "sha": "ed15b4899a89b8358090138ba2a22bab8f78e6b7",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52081537729",
+    "at": "2026-12-27T08:32:24Z"
   },
   "maintenance_receipt": {
-    "date": "2026-12-26",
-    "problem": "The live Horizon record was 345 CSS pixels wide in a 320px viewport. Long supporting forecast titles and the review badges competed for one row.",
-    "change": "Forecast titles have room to wrap and the badge moves onto its own line where space is tight. Forecast wording, dates and review labels are unchanged.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/380",
-    "reviewed_head": "46f1dd12dd98bca08c98328c4ea3fb3e176a1087",
-    "merge_sha": "35c03e1a417a2924680f9b293662f1e99afe3eb1",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/51920540274",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/51920918189",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51785472243",
-    "validation": "The site validators, 286 JavaScript, 32 Python publication, 141 bot, 25 boundary and 46 recovery tests passed, as did both research receipt verifiers. The 661-page production build and offline audit passed with no errors across 34,506 internal links, 3,376 assets or metadata references, and 48,814 accessibility elements and relationships. Seven existing 105-day review warnings remain for supporting Horizon forecasts.",
+    "date": "2026-12-27",
+    "problem": "The warning on the outage guide did not travel with any copied or downloaded worked example.",
+    "change": "All three export formats clearly label a worked example as fictional. Edits retain the label until the form is cleared. The AI prompt distinguishes fictional inputs from any attached DNS observations.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/382",
+    "reviewed_head": "321caf0f9dbfb1b13fe54cdbb49e603dc4ff85fd",
+    "merge_sha": "ed15b4899a89b8358090138ba2a22bab8f78e6b7",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52081198100",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52081537729",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51943846598",
+    "validation": "The site validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline publication audit passed with no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,813 accessibility elements and relationships.",
     "live_checks": [
-      "Chromium checked seven widths from 320 to 1,280 CSS pixels. All seven supporting forecast badges stayed inside their cards and clear of the titles. No page-wide horizontal scrolling remained.",
-      "Keyboard details revealed the resolution test. The theme filter selected and cleared correctly at 320px. The original 12 September dates and review-due notices remained visible.",
-      "A representative route sweep covered navigation, Horizon, tools, glossary, prompt recipes and yesterday’s Feral creation. The Accessibility Audit recipe copied its filled example. The outage tool’s preview, clipboard and downloaded file matched for all three export formats. Physical devices were not tested."
+      "Chromium verified all three previews, clipboard payloads and downloaded files on the production route. At 320px, keyboard operation worked, editing retained the label, and clearing the example before entering fresh answers removed it. Clipboard writes were captured in the browser harness; downloads were read from the browser. No external DNS requests or model calls were made.",
+      "The pre-change sweep found no page-wide overflow on nine representative routes at 320, 390, 768 and 1,280px. The Accessibility Audit recipe copied the displayed worked example by keyboard. No tracked pending publication draft was found."
     ],
-    "operations_check": "The 25 December scheduled price snapshot refreshed and deployed with no price changes and three models held for review. No 26 December price run was present at preflight. The operations guide is on main and legacy Feral remains manual-only. No duplicate refresh, creative cycle or retired generator ran.",
-    "scope": "Horizon record layout only. Follow-up: the outage guide’s on-page fictional-example warning does not accompany the brief, prompt or status text in clipboard or download. Keep fictional inputs identifiable in a separate batch."
+    "operations_check": "The 26 December price refresh and its Pages deployment passed with no price changes and three models held for review. No 27 December run was visible at preflight. Operations documentation is on main and Feral remains manual-only.",
+    "scope": "Outage example provenance only. Existing Horizon review warnings remain. No prediction or review date changed and no duplicate price refresh or creative cycle ran."
   },
   "horizon_review_receipt": {
     "date": "2026-12-21",
@@ -1605,5 +1604,23 @@
     ],
     "operations_check": "The 25 December scheduled price snapshot refreshed and deployed with no price changes and three models held for review. No 26 December price run was present at preflight. The operations guide is on main and legacy Feral remains manual-only. No duplicate refresh, creative cycle or retired generator ran.",
     "scope": "Horizon record layout only. Follow-up: the outage guide’s on-page fictional-example warning does not accompany the brief, prompt or status text in clipboard or download. Keep fictional inputs identifiable in a separate batch."
+  },
+  "maintenance_2026_12_27": {
+    "date": "2026-12-27",
+    "problem": "The warning on the outage guide did not travel with any copied or downloaded worked example.",
+    "change": "All three export formats clearly label a worked example as fictional. Edits retain the label until the form is cleared. The AI prompt distinguishes fictional inputs from any attached DNS observations.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/382",
+    "reviewed_head": "321caf0f9dbfb1b13fe54cdbb49e603dc4ff85fd",
+    "merge_sha": "ed15b4899a89b8358090138ba2a22bab8f78e6b7",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52081198100",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52081537729",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51943846598",
+    "validation": "The site validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline publication audit passed with no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,813 accessibility elements and relationships.",
+    "live_checks": [
+      "Chromium verified all three previews, clipboard payloads and downloaded files on the production route. At 320px, keyboard operation worked, editing retained the label, and clearing the example before entering fresh answers removed it. Clipboard writes were captured in the browser harness; downloads were read from the browser. No external DNS requests or model calls were made.",
+      "The pre-change sweep found no page-wide overflow on nine representative routes at 320, 390, 768 and 1,280px. The Accessibility Audit recipe copied the displayed worked example by keyboard. No tracked pending publication draft was found."
+    ],
+    "operations_check": "The 26 December price refresh and its Pages deployment passed with no price changes and three models held for review. No 27 December run was visible at preflight. Operations documentation is on main and Feral remains manual-only.",
+    "scope": "Outage example provenance only. Existing Horizon review warnings remain. No prediction or review date changed and no duplicate price refresh or creative cycle ran."
   }
 }

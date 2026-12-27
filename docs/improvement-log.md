@@ -3596,3 +3596,31 @@ and three models held for review. No 26 December run was present at preflight.
 The operations guide remains on main and the legacy Feral workflow remains
 manual-only. No duplicate refresh or retired generator ran. Forecasts, review
 dates, archive content and Feral creations were not changed.
+
+
+## 27 December 2026: label fictional outage exports
+
+The Outage First Aid guide flagged its worked examples on the page, but the
+warning disappeared when someone shared the output. The incident brief, AI
+prompt and status update now carry a fictional-example label in their text.
+Editing an example retains the label until the answers are cleared. The AI
+prompt keeps any attached DNS observations separate from the fictional answers.
+
+[Fix](https://github.com/valorifutures/softcat.ai/pull/382) reviewed head `321caf0f9dbfb1b13fe54cdbb49e603dc4ff85fd`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/52081198100) passed. The exact head merged as `ed15b4899a89b8358090138ba2a22bab8f78e6b7`.
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/52081537729) deployed that commit successfully.
+
+The site validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline publication audit passed with no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,813 accessibility elements and relationships.
+
+Chromium verified all three previews, clipboard payloads and downloaded files on the production route. At 320px, keyboard operation worked, editing retained the label, and clearing the example before entering fresh answers removed it. Clipboard writes were captured in the browser harness; downloads were read from the browser. No external DNS requests or model calls were made.
+
+A pre-change sweep of nine representative routes found no page-wide overflow
+at 320, 390, 768 or 1,280px. The Accessibility Audit recipe copied its worked
+example by keyboard. There were no tracked pending drafts. Seven existing
+Horizon review warnings remain and no forecasts or review dates changed.
+
+The [26 December scheduled price refresh](https://github.com/valorifutures/softcat.ai/actions/runs/51943846598) and its Pages deployment
+passed. Its timestamp and run link matched the live Pipeline page. No price
+changed and three models were held for review. No 27 December
+run was visible at preflight, and no duplicate refresh ran. The operations guide
+is on main and the legacy Feral workflow is manual-only.
