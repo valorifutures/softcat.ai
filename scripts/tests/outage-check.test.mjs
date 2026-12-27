@@ -5,7 +5,7 @@ import {
   analyseDns, formatDnsReport, recordTypes,
 } from '../../src/lib/domain-check.mjs';
 import {
-  assessOutage, formatBrief, formatAiPrompt, formatUpdate, questions,
+  assessOutage, formatBrief, formatAiPrompt, formatUpdate, formatOutageExport, examples, questions,
 } from '../../src/lib/outage-guide.mjs';
 
 test('domain input accepts simple names and strips URL paths and queries', () => {
@@ -118,4 +118,22 @@ test('export describes live DNS observations without claiming an availability ch
   assert.match(brief, /no website or app availability check was performed/);
   assert.doesNotMatch(brief, /No live checks were performed/);
   assert.match(prompt, /Live public DNS observations are included below/);
+});
+
+test('worked examples carry a fictional label in every export without hiding separate DNS observations', () => {
+  const answers = { ...examples[0].answers, notes: 'Edited after loading the example' };
+  const dns = 'LIVE PUBLIC DNS OBSERVATIONS\nA: 192.0.2.2';
+  const result = assessOutage(answers);
+  for (const kind of ['brief', 'prompt', 'update']) {
+    const example = formatOutageExport(kind, answers, result, { exampleLoaded: true, domainReport: dns });
+    assert.match(example, /^FICTIONAL EXAMPLE:/, kind);
+    assert.ok(example.endsWith('\n\n' + dns), kind);
+    const real = formatOutageExport(kind, answers, result, { domainReport: dns });
+    assert.doesNotMatch(real, /^FICTIONAL EXAMPLE:/, kind);
+    assert.ok(real.endsWith('\n\n' + dns), kind);
+  }
+  const prompt = formatOutageExport('prompt', answers, result, { exampleLoaded: true });
+  assert.match(prompt, /Use the fictional incident answers only for practice/);
+  assert.doesNotMatch(prompt, /unverified user reports/);
+  assert.equal(formatOutageExport('brief', {}, null, { exampleLoaded: true, domainReport: dns }), '');
 });

@@ -3,9 +3,7 @@ import {
   questions,
   examples,
   assessOutage,
-  formatBrief,
-  formatAiPrompt,
-  formatUpdate,
+  formatOutageExport,
 } from '../../lib/outage-guide.mjs';
 
 type ExportKind = 'brief' | 'prompt' | 'update';
@@ -34,7 +32,7 @@ export default function OutageGuide({ domainReport = '' }: { domainReport?: stri
     setAnswers({ ...values });
     setActiveExport('brief');
     setExampleLoaded(true);
-    setMessage('Example loaded. Edit the answers before you share a report.');
+    setMessage('Fictional example loaded.');
   }
 
   function reset() {
@@ -44,11 +42,7 @@ export default function OutageGuide({ domainReport = '' }: { domainReport?: stri
     setMessage('Answers cleared from this page.');
   }
 
-  const exportedText = assessment
-    ? (activeExport === 'brief' ? formatBrief(answers, assessment, Boolean(domainReport))
-      : activeExport === 'prompt' ? formatAiPrompt(answers, assessment, Boolean(domainReport))
-      : formatUpdate(answers, assessment)) + (domainReport ? '\n\n' + domainReport : '')
-    : '';
+  const exportedText = formatOutageExport(activeExport, answers, assessment, { exampleLoaded, domainReport });
 
   async function copy() {
     if (!exportedText) return;
@@ -170,6 +164,7 @@ export default function OutageGuide({ domainReport = '' }: { domainReport?: stri
               <strong>{item.label}</strong><small>{item.hint}</small>
             </button>)}
           </div>
+          {exampleLoaded && <p class="outage-example-flag">This export includes fictional example answers. Clear answers before starting a real report.</p>}
           <label class="outage-preview-label" for="outage-preview">Your copyable text preview</label>
           <textarea id="outage-preview" class="outage-preview" rows={12} readOnly value={exportedText} />
           <p class="outage-private-warning">Review before sharing. Remove names, private data, logs and account details. An AI service may store what you paste.</p>
@@ -179,7 +174,6 @@ export default function OutageGuide({ domainReport = '' }: { domainReport?: stri
           </div>
         </div>}
         <p role="status" aria-live="polite" class="outage-status">{message}</p>
-        {exampleLoaded && <p class="outage-example-flag">You are viewing fictional example answers. Replace them before sharing.</p>}
       </aside>
     </div>
   </div>;
