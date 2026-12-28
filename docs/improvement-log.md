@@ -3643,3 +3643,32 @@ Live Chromium confirmed the current navigation value on Glossary, a glossary ent
 same-origin assets at 320, 390, 768 and 1,280px. On the live site, keyboard search returned results and restored focus, the Accessibility Audit worked example copied exactly, and Model Comparison handled a preset, a one-model CSV export, empty results and reset.
 
 [Price job](https://github.com/valorifutures/softcat.ai/actions/runs/52105093733): The 27 December price refresh and its Pages deployment passed. The live Pipeline timestamp and run link matched. No prices changed and four models were held for review. The operations guide is on main and the legacy Feral workflow is manual-only. Navigation orientation only. Seven pre-existing supporting Horizon review warnings remain. No predictions or review dates changed. No tracked pending drafts were found.
+
+
+## 28 December 2026: review all five Horizon predictions
+
+We retained all five dates and tests after two separate reviewers made and
+challenged the strongest sourced case for a change. The real-time visual
+performance gap, limited comparability of workflow success counts, difference
+between a research fleet and customer deployments, estimates from one software
+operator, and short follow-up in the writing study informed the decisions. None
+justifies moving a deadline. No forecast was withdrawn.
+
+[Evidence PR](https://github.com/valorifutures/softcat.ai/pull/386) reviewed head `a903e6a82d4a796339159e4815bc7d6cabd54424`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/52330620329) passed. The merge was `1503b247f37dccc4abfdc1d2b101962ec21a7858` and
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/52331162140) deployed it successfully.
+
+The validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests and 46 recovery tests passed, including both receipt verifiers. Built 661 pages. The offline audit checked 34,506 internal links, 3,376 local assets and metadata references, and 48,829 accessibility elements and relationships with no errors. Seven pre-existing supporting-forecast freshness warnings remain.
+
+The live [Horizon page](https://softcat.ai/horizon/) showed the 28 December
+review for all five predictions. All 18 events matched the local history.
+Keyboard explanations displayed both arguments, the judgement, reconsideration
+conditions and linked primary sources. The page had no horizontal overflow at
+320, 390, 768 or 1,280 CSS pixels.
+
+The live model-evaluation recipe copied its filled example unchanged. Agent Check correctly distinguished a bounded trial from a human-approved workflow, then copied and reset the result. The editorial review covered the Horizon reader guides, benchmark and agentic-loop glossary entries, and the model-evaluation, code-review and test-generation recipes. No companion edits or new draft were warranted.
+
+The separate [28 December price run](https://github.com/valorifutures/softcat.ai/actions/runs/52318163035) passed before the review.
+No price refresh or creative cycle was started.
+
+Next: Find replicated frozen-system evaluations with post-freeze tasks, matched skilled-adult baselines and published per-domain results. Prioritise named production cohorts with fixed ticket or workflow eligibility, human intervention, escalations and failures. Track approved release and seven-day monitoring for software separately. Seek six-month same-platform robot datasets with interventions, teleoperation and full task cost. For education, prioritise term-long independent trials with an AI-free assessment at least eight weeks after the intervention.
