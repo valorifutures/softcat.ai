@@ -1,29 +1,30 @@
 {
-  "updated_at": "2026-12-27T08:32:24Z",
+  "updated_at": "2026-12-28T09:04:48Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "ed15b4899a89b8358090138ba2a22bab8f78e6b7",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52081537729",
-    "at": "2026-12-27T08:32:24Z"
+    "sha": "329c1535ed127371034fe78b2d753e846ad73672",
+    "at": "2026-12-28T09:04:48Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52261888158"
   },
   "maintenance_receipt": {
-    "date": "2026-12-27",
-    "problem": "The warning on the outage guide did not travel with any copied or downloaded worked example.",
-    "change": "All three export formats clearly label a worked example as fictional. Edits retain the label until the form is cleared. The AI prompt distinguishes fictional inputs from any attached DNS observations.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/382",
-    "reviewed_head": "321caf0f9dbfb1b13fe54cdbb49e603dc4ff85fd",
-    "merge_sha": "ed15b4899a89b8358090138ba2a22bab8f78e6b7",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52081198100",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52081537729",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/51943846598",
-    "validation": "The site validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline publication audit passed with no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,813 accessibility elements and relationships.",
+    "date": "2026-12-28",
+    "problem": "Glossary and About the project lacked a current indicator in the mobile menu. On child routes, the parent section was marked as the exact page.",
+    "change": "Use a common current-link rule for both menus. Mark the exact page and the containing section separately, including Tools on lab routes.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/384",
+    "reviewed_head": "f064556e4bd4149eb6e481e63af04a46ad4af7b2",
+    "merge_sha": "329c1535ed127371034fe78b2d753e846ad73672",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52261392028",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52261888158",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52105093733",
+    "validation": "All validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline audit found no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,814 accessibility elements and relationships.",
     "live_checks": [
-      "Chromium verified all three previews, clipboard payloads and downloaded files on the production route. At 320px, keyboard operation worked, editing retained the label, and clearing the example before entering fresh answers removed it. Clipboard writes were captured in the browser harness; downloads were read from the browser. No external DNS requests or model calls were made.",
-      "The pre-change sweep found no page-wide overflow on nine representative routes at 320, 390, 768 and 1,280px. The Accessibility Audit recipe copied the displayed worked example by keyboard. No tracked pending publication draft was found."
+      "Live Chromium confirmed the current navigation value on Glossary, a glossary entry, About the project, Horizon, the Horizon record and Token Cost. Only one mobile link was current on each tested route. At 320px, Enter opened the menu and Escape closed it and returned focus to Menu. Desktop Tools retained its section indicator on Token Cost.",
+      "The baseline Chromium sweep covered representative Horizon, guide, glossary, recipe, lab, notebook and Feral routes at 320, 390, 768 and 1,280px. The 31 local routes had no page-wide overflow or failed same-origin assets.",
+      "On the live site, keyboard search returned results and restored focus, the Accessibility Audit worked example copied exactly, and Model Comparison handled a preset, a one-model CSV export, empty results and reset."
     ],
-    "operations_check": "The 26 December price refresh and its Pages deployment passed with no price changes and three models held for review. No 27 December run was visible at preflight. Operations documentation is on main and Feral remains manual-only.",
-    "scope": "Outage example provenance only. Existing Horizon review warnings remain. No prediction or review date changed and no duplicate price refresh or creative cycle ran."
+    "operations_check": "The 27 December price refresh and its Pages deployment passed. The live Pipeline timestamp and run link matched. No prices changed and four models were held for review. The operations guide is on main and the legacy Feral workflow is manual-only.",
+    "scope": "Navigation orientation only. Seven pre-existing supporting Horizon review warnings remain. No predictions or review dates changed. No tracked pending drafts were found."
   },
   "horizon_review_receipt": {
     "date": "2026-12-21",
@@ -1622,5 +1623,24 @@
     ],
     "operations_check": "The 26 December price refresh and its Pages deployment passed with no price changes and three models held for review. No 27 December run was visible at preflight. Operations documentation is on main and Feral remains manual-only.",
     "scope": "Outage example provenance only. Existing Horizon review warnings remain. No prediction or review date changed and no duplicate price refresh or creative cycle ran."
+  },
+  "maintenance_2026_12_28": {
+    "date": "2026-12-28",
+    "problem": "Glossary and About the project lacked a current indicator in the mobile menu. On child routes, the parent section was marked as the exact page.",
+    "change": "Use a common current-link rule for both menus. Mark the exact page and the containing section separately, including Tools on lab routes.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/384",
+    "reviewed_head": "f064556e4bd4149eb6e481e63af04a46ad4af7b2",
+    "merge_sha": "329c1535ed127371034fe78b2d753e846ad73672",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52261392028",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52261888158",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52105093733",
+    "validation": "All validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline audit found no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,814 accessibility elements and relationships.",
+    "live_checks": [
+      "Live Chromium confirmed the current navigation value on Glossary, a glossary entry, About the project, Horizon, the Horizon record and Token Cost. Only one mobile link was current on each tested route. At 320px, Enter opened the menu and Escape closed it and returned focus to Menu. Desktop Tools retained its section indicator on Token Cost.",
+      "The baseline Chromium sweep covered representative Horizon, guide, glossary, recipe, lab, notebook and Feral routes at 320, 390, 768 and 1,280px. The 31 local routes had no page-wide overflow or failed same-origin assets.",
+      "On the live site, keyboard search returned results and restored focus, the Accessibility Audit worked example copied exactly, and Model Comparison handled a preset, a one-model CSV export, empty results and reset."
+    ],
+    "operations_check": "The 27 December price refresh and its Pages deployment passed. The live Pipeline timestamp and run link matched. No prices changed and four models were held for review. The operations guide is on main and the legacy Feral workflow is manual-only.",
+    "scope": "Navigation orientation only. Seven pre-existing supporting Horizon review warnings remain. No predictions or review dates changed. No tracked pending drafts were found."
   }
 }

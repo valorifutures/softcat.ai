@@ -3624,3 +3624,22 @@ passed. Its timestamp and run link matched the live Pipeline page. No price
 changed and three models were held for review. No 27 December
 run was visible at preflight, and no duplicate refresh ran. The operations guide
 is on main and the legacy Feral workflow is manual-only.
+
+
+## 28 December 2026: mark the current page and section in navigation
+
+The mobile menu did not identify Glossary or About the project as current.
+Both menus now use the same rule. An exact destination is marked as the
+current page, and the parent of a child route is marked as the current section.
+Lab tools still point to the Tools section. The links and order are unchanged.
+
+[Fix](https://github.com/valorifutures/softcat.ai/pull/384) reviewed head `f064556e4bd4149eb6e481e63af04a46ad4af7b2`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/52261392028) passed on that head. The merge was `329c1535ed127371034fe78b2d753e846ad73672`.
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/52261888158) deployed successfully.
+
+All validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline audit found no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,814 accessibility elements and relationships.
+
+Live Chromium confirmed the current navigation value on Glossary, a glossary entry, About the project, Horizon, the Horizon record and Token Cost. Only one mobile link was current on each tested route. At 320px, Enter opened the menu and Escape closed it and returned focus to Menu. Desktop Tools retained its section indicator on Token Cost. The 31 local baseline routes had no page-wide overflow or failed
+same-origin assets at 320, 390, 768 and 1,280px. On the live site, keyboard search returned results and restored focus, the Accessibility Audit worked example copied exactly, and Model Comparison handled a preset, a one-model CSV export, empty results and reset.
+
+[Price job](https://github.com/valorifutures/softcat.ai/actions/runs/52105093733): The 27 December price refresh and its Pages deployment passed. The live Pipeline timestamp and run link matched. No prices changed and four models were held for review. The operations guide is on main and the legacy Feral workflow is manual-only. Navigation orientation only. Seven pre-existing supporting Horizon review warnings remain. No predictions or review dates changed. No tracked pending drafts were found.
