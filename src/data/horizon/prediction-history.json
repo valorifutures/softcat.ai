@@ -2959,5 +2959,249 @@
         }
       }
     ]
+  },
+  {
+    "id": "predictions-2026-12-28",
+    "date": "2026-12-28",
+    "reason": "Two separate reviewers made and challenged the strongest sourced case for changing each target. The published criteria carried the decisions. New evidence changes what to monitor, but it does not justify a number of days to move or establish resolution. All five targets, milestones and tests are retained. No claim was withdrawn.",
+    "records": [
+      {
+        "earlier": "Independent teams reproduce skilled-human performance across newly created domains without task-specific tuning or undisclosed human help.",
+        "evidence": [
+          {
+            "title": "Tong and colleagues: QuickGameBench",
+            "url": "https://arxiv.org/abs/2612.40075",
+            "date_label": "23 December, assessed 28 December 2026",
+            "finding": "Across 20 short real-time browser games, five people averaged 0.793 on the normalised score. The strongest of 18 AI systems scored 0.605 with live video, while the same named model scored 0.018 in a turn-based harness.",
+            "limit": "This preprint reports averages for a small panel and a narrow task set. The gap is sensitive to interface and latency. It is not a preregistered skilled-adult median across cognitive domains."
+          },
+          {
+            "title": "OpenAI: December research acceleration update",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "date_label": "23 December update, assessed 28 December 2026",
+            "finding": "OpenAI reports about 22 points of progress in its internal aggregate capability index in 2026, after adding results for seven previously unpublished models.",
+            "limit": "The model provider combines benchmarks into one score. An aggregate can rise while individual domains lag. It does not establish performance for the same frozen system across both independent evaluations."
+          },
+          {
+            "title": "Epoch AI: GDPval-AA v2.1 benchmark review",
+            "url": "https://epoch.ai/benchmarks/gdpval-aa/review",
+            "date_label": "24 December, assessed 28 December 2026",
+            "finding": "Epoch reviewed a benchmark covering 220 public work tasks from 44 occupations and could not complete its assessment without the exact task files, judge instructions and verdicts.",
+            "limit": "This was an independent review of the evidence, not an independent model run. AI pairwise judgements do not measure the median of skilled adults under matched conditions."
+          }
+        ],
+        "id": "scenario-agi",
+        "later": "Public benchmark gains fail to transfer to fresh tasks, or broad competence continues to depend on specialist retraining and extensive human correction.",
+        "milestone": "A general-purpose AI will independently demonstrate skilled-human performance across a broad set of unfamiliar cognitive tasks.",
+        "rationale": "We retain 2031 as the target year. A measured gap in one family and faster progress on an aggregate pull in different directions. Neither calibrates a delay or tells us when the last domain will reach parity.",
+        "resolution": [
+          "Two evaluation teams independent of the model provider test the same frozen general-purpose system on independently created tasks. Each preregisters task-construction rules, scoring and human recruitment before testing, then publishes its protocol, human comparison, tools, time budgets and results.",
+          "Each evaluation covers language, mathematics, coding, factual synthesis, scientific reasoning, visual-spatial reasoning, planning, social reasoning, learning new rules and switching between tasks. Each domain contains at least 100 tasks created after the system was frozen. No task-specific retraining is allowed.",
+          "The system reaches or exceeds the median of relevant skilled adult participants in every domain under the same stated time allowance. This is our operational AGI threshold, not a claim that every definition of AGI has been satisfied."
+        ],
+        "target_date": "2031-12-31",
+        "title": "General intelligence",
+        "uncertainty": "Very uncertain timing. A generalisation breakthrough could bring this forward sharply, while persistent failures on unfamiliar tasks could put it beyond 2031. Our test is a declared working definition, not an industry standard.",
+        "decision": {
+          "case_for_change": "A later date is plausible because the best tested system still trails people on short tasks requiring continuous visual perception and action. The missing scoring and task details in GDPval-AA also weaken confidence in broad capability comparisons.",
+          "challenge": "The game result covers one narrow family and is highly sensitive to the harness. OpenAI reports faster progress on its own broader aggregate, and the Epoch audit is a disclosure gap, not a negative capability result. None supplies two preregistered independent teams, one frozen system, 100 fresh tasks in each of ten domains and a matched skilled-adult median in every domain.",
+          "judgement": "The challenge carries. We retain 31 December 2031, with zero days moved and no change to the milestone or test. A measured gap in one family and faster progress on an aggregate pull in different directions. Neither calibrates a delay or tells us when the last domain will reach parity.",
+          "reconsider": "Reconsider earlier when both teams publish preregistered, matched per-domain results for the same frozen system. Reconsider later if repeated versions under matched budgets leave the same domains below the skilled-adult median.",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.40075",
+            "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "https://epoch.ai/benchmarks/gdpval-aa/review"
+          ]
+        }
+      },
+      {
+        "earlier": "Customer-confirmed 90-day results show high autonomous completion across multiple systems and sectors, including failures and recovery costs.",
+        "evidence": [
+          {
+            "title": "Zuora and AWS: production alert triage and shadow evaluation",
+            "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+            "date_label": "22 December, assessed 28 December 2026",
+            "finding": "Zuora and AWS report 1,000 historical sessions used for offline evaluation. The tuned Qwen agent went from 45.3% to 93.3% recall against the incumbent agent’s priority-two verdicts on live shadow traffic.",
+            "limit": "The 1,000 sessions were replayed, and recall against another agent is not verified completion. The shadow output was not used for operational decisions. The report does not publish two workflows or a failure-inclusive consecutive-case cohort."
+          },
+          {
+            "title": "Long Lake customer account: shared production agent platform",
+            "url": "https://openai.com/business/customer-stories/long-lake-agents-api/",
+            "date_label": "Current customer report, assessed 28 December 2026",
+            "finding": "Long Lake describes multiple agents across its portfolio, from invoices to architectural design, and reports lower errors and latency for one agent after a migration.",
+            "limit": "The 40-business portfolio is not a count of qualifying deployers. The report does not identify two workflows per organisation or supply the eligible cases, interventions, failures and escalations."
+          },
+          {
+            "title": "Scale Labs: Agentic Co. enterprise benchmark",
+            "url": "https://labs.scale.com/papers/agentic-co",
+            "date_label": "22 December, assessed 28 December 2026",
+            "finding": "On 55 tasks reconstructed from one startup’s records, the best tested model passed 23.6% of individual attempts and completed only five tasks on all three runs.",
+            "limit": "This is a reconstructed environment with many longer and less repeatable tasks. It flags reliability under change, but does not measure eligible live cases for the defined production workflows."
+          }
+        ],
+        "id": "scenario-agentic-work",
+        "later": "Manual rescue, fragile integrations or operating costs prevent teams expanding beyond isolated queues.",
+        "milestone": "AI agents will run repeatable business workflows across at least ten organisations, with people managing exceptions.",
+        "rationale": "We retain 2028 as the target year. The production examples strengthen the case that agent workflows can spread. They do not show the rate of successful replication at the scale needed to move the date.",
+        "resolution": [
+          "Customer-confirmed or independently evaluated public reports name ten organisations across at least three sectors. Each runs two distinct production workflows spanning at least two business systems.",
+          "Each workflow reports at least 1,000 consecutive eligible cases over at least 90 days. At least 80% finish without a person executing workflow steps. Eligibility, acceptance tests and escalation rules are fixed before the reporting period.",
+          "People may authorise consequential decisions and handle exceptions. Reports include failures and escalations in the denominator. This predicts repeatable operation at ten organisations, not majority adoption or unattended businesses."
+        ],
+        "target_date": "2028-12-31",
+        "title": "Agents at work",
+        "uncertainty": "Timing remains uncertain. Vendor case studies rarely publish consecutive-case failure and intervention data, so the milestone could occur before enough public evidence exists to verify it.",
+        "decision": {
+          "case_for_change": "An earlier date is plausible because Zuora is measuring a live triage agent and Long Lake is reusing one operating platform across different business workflows.",
+          "challenge": "The published test counts end-to-end outcomes, not agreement or deployment speed. Scale’s low pass rate raises a reliability concern under changing conditions, but its reconstructed tasks are not consecutive production cases. The sources do not show ten named organisations in three sectors with two cross-system workflows each, 1,000 consecutive eligible cases over 90 days per workflow and at least 80% completion without human steps, counting escalations and failures.",
+          "judgement": "The challenge carries. We retain 31 December 2028, with zero days moved and no change to the milestone or test. The production examples strengthen the case that agent workflows can spread. They do not show the rate of successful replication at the scale needed to move the date.",
+          "reconsider": "Seek named customers in three sectors reporting two cross-system workflows each, fixed eligibility and 90-day cohorts of at least 1,000 cases. Reconsider earlier if results clear 80% without human execution after failures and escalations are counted, or later if mature cohorts consistently fall short.",
+          "source_urls": [
+            "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+            "https://openai.com/business/customer-stories/long-lake-agents-api/",
+            "https://labs.scale.com/papers/agentic-co"
+          ]
+        }
+      },
+      {
+        "earlier": "Customers publish six-month multi-task fleet results, lower intervention rates and repeat purchases supported by full operating costs.",
+        "evidence": [
+          {
+            "title": "Figure: The Loop fleet learning facility",
+            "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+            "date_label": "22 December, assessed 28 December 2026",
+            "finding": "Figure reports 400 robots in one research facility running a dishwashing and loading task. The fleet periodically uploads successes and failures for training shared policies.",
+            "limit": "This is one controlled equipment setting and one task family. The company did not publish a customer cohort, intervention share, teleoperation time or cost per successful task."
+          },
+          {
+            "title": "Gaussy: DHC Kawasaki sorting deployment",
+            "url": "https://www.gaussy.com/news/news_261222",
+            "date_label": "22 December, assessed 28 December 2026",
+            "finding": "Gaussy reports that a dedicated sorter improved productivity by about 2.5 times in the targeted sorting stage at DHC’s Kawasaki centre. The centre began full operation on 5 August 2026.",
+            "limit": "One sorting stage does not establish the cost of a successful task, including supervision and maintenance. This is a specialist system, and it cannot be combined with a different robot platform to meet the test."
+          },
+          {
+            "title": "Humanoid: Alpha Wheeled development update",
+            "url": "https://thehumanoid.ai/one-year-of-alpha-humanoid-shares-the-story-behind-its-first-generation-of-wheeled-robots-in-a-new-video/",
+            "date_label": "23 December, assessed 28 December 2026",
+            "finding": "Humanoid reports 12 Alpha robots built and 12 proofs of concept, naming manufacturing and logistics customers. Its technical update describes runs involving rings, bottles and totes.",
+            "limit": "Runs and proofs of concept are not six-month production results. The company’s aggregate counts do not show same-platform task mix, unsupervised completion, teleoperation or economics by site."
+          }
+        ],
+        "id": "scenario-robotics",
+        "later": "Maintenance, low utilisation, teleoperation or poor transfer between tasks keeps the cost of successful work above the existing process.",
+        "milestone": "Adaptable robots will perform several useful jobs routinely across factories and warehouses, with demonstrated operating economics.",
+        "rationale": "We retain 2031 as the target year. The evidence strengthens two prerequisites, fleet learning and operational demand, without showing that both are now present in the same deployable system. It does not calibrate an earlier date.",
+        "resolution": [
+          "One commercially available robot platform using a shared general-purpose control model runs for six months at ten production sites belonging to at least three unrelated customers. It performs at least three materially different task families overall and at least two at each site. Customers demonstrate a new task learned from instructions or examples without writing task-specific control code.",
+          "Customer-confirmed reporting shows at least 95% of task cycles completed without human intervention. The reporting period, task mix, failures and supervised or teleoperated time are disclosed.",
+          "Customer-published cost per successful task matches or beats the incumbent process, including maintenance and supervision. This is a commercial-site milestone, not a prediction of routine household humanoids."
+        ],
+        "target_date": "2031-12-31",
+        "title": "Robotics",
+        "uncertainty": "The date is uncertain because reliability, safety and manufacturing must improve together. Strong demonstrations or a product launch would not be enough to count this as achieved.",
+        "decision": {
+          "case_for_change": "An earlier date is plausible if Figure’s fleet-learning approach improves adaptation quickly and Humanoid’s trials become repeatable customer deployments. Gaussy shows why a customer would pay for proven automation in a specific workflow.",
+          "challenge": "The evidence comes from different platforms. A large lab fleet, multiple trials and a specialist sorter cannot be added up to six months on one commercially available platform at ten sites and three unrelated customers. The sources do not show the required task families, instruction-based transfer, 95% intervention-free cycles or all-in cost parity.",
+          "judgement": "The challenge carries. We retain 31 December 2031, with zero days moved and no change to the milestone or test. The evidence strengthens two prerequisites, fleet learning and operational demand, without showing that both are now present in the same deployable system. It does not calibrate an earlier date.",
+          "reconsider": "Seek customer reports on one shared control model across ten sites and three unrelated customers, with six months of task mix and new instruction-based learning. Reconsider once customers disclose failures, interventions, supervision and teleoperation along with incumbent and robot cost per successful task.",
+          "source_urls": [
+            "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+            "https://www.gaussy.com/news/news_261222",
+            "https://thehumanoid.ai/one-year-of-alpha-humanoid-shares-the-story-behind-its-first-generation-of-wheeled-robots-in-a-new-video/"
+          ]
+        }
+      },
+      {
+        "earlier": "Organisations publish consecutive-ticket results with little manual rescue and reliable post-deployment checks.",
+        "evidence": [
+          {
+            "title": "Swapps: software delivery with agent assistance",
+            "url": "https://swapps.com/case-studies/ai-agent-operations/",
+            "date_label": "Undated production account, assessed 28 December 2026",
+            "finding": "Swapps describes its internal intake-to-release workflow across 16 client projects, with engineers approving production releases. It displays estimates of 1,100 completed tasks and 92% acceptance of agent pull requests.",
+            "limit": "Swapps says the counters are estimates from trailing 90-day averages. It does not define eligible tickets, show which needed code corrections, or report seven-day production outcomes. Projects are not independently reported organisations."
+          },
+          {
+            "title": "C3 AI: enterprise application readiness comparison",
+            "url": "https://c3.ai/blog/coding-agent-benchmark-enterprise-apps",
+            "date_label": "22 December, assessed 28 December 2026",
+            "finding": "C3 AI reports 21 of 22 readiness checks passed on the first prompt with its platform, against 10 without it. The latter reached 20 after four additional feedback rounds. Each setup was run three times on the same app request.",
+            "limit": "The vendor defined its own checklist and varied the platform. The unit is a readiness check on one build, not an eligible ticket tracked through approved deployment and a week of monitoring."
+          },
+          {
+            "title": "Uber: replaying merged pull requests on the Uber SWE Benchmark",
+            "url": "https://www.uber.com/us/en/blog/uber-swe-benchmark/",
+            "date_label": "16 December context, assessed 28 December 2026",
+            "finding": "Uber reports that more than 70% of its pull requests are attributed to coding agents. It also reports a benchmark of 1,075 sandbox tasks taken from previously merged changes in three monorepos.",
+            "limit": "Agent attribution can include human code edits. Replays selected from merged pull requests exclude the unmerged and rescued cases needed for a consecutive-ticket denominator."
+          }
+        ],
+        "id": "scenario-software-automation",
+        "later": "Review effort, rollback rates or legacy-system failures prevent agents reliably completing the whole delivery cycle.",
+        "milestone": "Coding agents will take most routine software tickets from specification to monitored production in at least ten organisations, with human approval.",
+        "rationale": "We retain 2027 as the target year. Deployment evidence remains thin, but a missing denominator is not a measured failure. The platform comparison shows why one configuration cannot set the timing for all organisations.",
+        "resolution": [
+          "Ten named organisations each publish customer-confirmed or independently evaluated results for at least 100 consecutive eligible tickets over at least 90 days. Eligibility is fixed before assignment: routine fixes or small features estimated at no more than one engineer-day.",
+          "More than half reach implementation, tests, review responses, approved deployment and seven days of monitoring without people writing or correcting the code. Humans still set requirements, review and authorise release.",
+          "Failed deployments, rollbacks and manually rescued tickets remain in the denominator. Merged pull requests alone do not meet the milestone. This does not predict autonomous ownership of all engineering work."
+        ],
+        "target_date": "2027-12-31",
+        "title": "Software creation",
+        "uncertainty": "This is an assertive forecast. Repository preparation, review effort and access to credible post-deployment results could delay verification. The date is our judgement, not a provider's commitment.",
+        "decision": {
+          "case_for_change": "An earlier date is plausible because Swapps describes taking tickets from intake to authorised release across 16 projects, and C3 AI’s existing platform removed much of the readiness gap on the same model and task.",
+          "challenge": "Swapps covers one delivery firm and reports estimated counts, not separate qualifying organisations. C3 AI’s standalone run missed many first-pass checks. Uber starts with already merged changes. None tracks 100 consecutive pre-eligible tickets over 90 days at ten organisations, with more than half reaching authorised release and seven-day monitoring without human-authored corrections, counting failures and rescues.",
+          "judgement": "The challenge carries. We retain 31 December 2027, with zero days moved and no change to the milestone or test. Deployment evidence remains thin, but a missing denominator is not a measured failure. The platform comparison shows why one configuration cannot set the timing for all organisations.",
+          "reconsider": "Reconsider earlier when named organisations publish consecutive cohorts with approved deployment and seven-day monitoring, counting rollbacks and rescues. Reconsider later if mature cohorts remain below half or production evidence at ten organisations becomes implausible during 2027.",
+          "source_urls": [
+            "https://swapps.com/case-studies/ai-agent-operations/",
+            "https://c3.ai/blog/coding-agent-benchmark-enterprise-apps",
+            "https://www.uber.com/us/en/blog/uber-swe-benchmark/"
+          ]
+        }
+      },
+      {
+        "earlier": "Multi-site trials show replicated gains on delayed, unassisted tests across learner groups.",
+        "evidence": [
+          {
+            "title": "Huang: delayed transfer in university argumentative writing",
+            "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2038588/full",
+            "date_label": "23 December, assessed 28 December 2026",
+            "finding": "A structured AI-assisted writing programme was associated with 4.96 points higher adjusted scores than conventional instruction on a supervised AI-free task four weeks after the immediate post-test. Unstructured AI access did not show a clear advantage.",
+            "limit": "The authors enrolled 373 students in 12 intact classes at one university. Allocation was not random, the study was not formally preregistered and the active intervention was six weeks. There was no equally structured non-AI comparison or eight-week follow-up."
+          },
+          {
+            "title": "Eedi and Google DeepMind: full results of the UK maths trial",
+            "url": "https://www.eedi.com/news/eedi-publishes-full-findings-from-its-most-recent-ai-tutor-trial",
+            "date_label": "29 October context, assessed 28 December 2026",
+            "finding": "In a trial of 1,179 learners at ten schools, AI tutoring improved near-transfer performance during lessons relative to static support. The broad Star Maths assessment showed no clear advantage for AI tutoring over static support at the end of the trial.",
+            "limit": "The end-of-trial test is not an eight-week post-removal assessment. Human tutors reviewed messages, and only 916 students in the broad-test analysis took both assessments."
+          }
+        ],
+        "id": "scenario-education-disruption",
+        "later": "Gains disappear without AI, fail to transfer, or depend on levels of human support that do not scale.",
+        "milestone": "Generative AI tutoring will show repeatable learning gains that last after the AI is put away, across schools or colleges.",
+        "rationale": "We retain 2029 as the target year. The writing study strengthens the case for structured practice and delayed testing, while the larger maths study shows why near transfer is not enough. This mix cannot calibrate an earlier or later date.",
+        "resolution": [
+          "Two independently evaluated, preregistered randomised trials of generative AI tutoring collectively cover at least 2,000 learners across at least 20 schools or colleges, with an intervention lasting at least one academic term. Each compares against a non-AI control with comparable teaching and learning time.",
+          "Both trials show statistically positive effects on unassisted assessments at least eight weeks after the intervention. Their combined standardised effect is at least 0.2, using an inverse-variance weighted mean of the reported primary outcomes.",
+          "Human teachers and safeguarding remain in place. The reports disclose attrition and assistance. This predicts demonstrated durable learning gains, not the replacement of teachers, schools or credentials."
+        ],
+        "target_date": "2029-12-31",
+        "title": "Education",
+        "uncertainty": "Benefits may depend heavily on tutor design, subject and student group. Immediate performance with assistance can improve without producing durable independent learning.",
+        "decision": {
+          "case_for_change": "An earlier date is plausible because the structured writing study found a gain when students worked without AI weeks later. This is more relevant to lasting learning than an immediate assisted score.",
+          "challenge": "The positive result came from a six-week, nonrandomised course at one university, with a four-week delayed test. The larger randomised maths trial found no clear broad-test gain and did not measure durability after removal. These results do not supply two independently evaluated preregistered term-long trials across 2,000 learners and 20 institutions, two positive unassisted eight-week outcomes or a pooled effect of at least 0.2.",
+          "judgement": "The challenge carries. We retain 31 December 2029, with zero days moved and no change to the milestone or test. The writing study strengthens the case for structured practice and delayed testing, while the larger maths study shows why near transfer is not enough. This mix cannot calibrate an earlier or later date.",
+          "reconsider": "Reconsider after two independent preregistered term-long trials compare tutoring with equally timed non-AI teaching, record assistance and attrition, and assess unassisted learning at least eight weeks after treatment. Check both effects and their inverse-variance weighted mean against the published thresholds.",
+          "source_urls": [
+            "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2038588/full",
+            "https://www.eedi.com/news/eedi-publishes-full-findings-from-its-most-recent-ai-tutor-trial"
+          ]
+        }
+      }
+    ]
   }
 ]
