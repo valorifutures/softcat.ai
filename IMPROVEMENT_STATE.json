@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-28T09:04:48Z",
+  "updated_at": "2026-12-28T16:01:00Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "329c1535ed127371034fe78b2d753e846ad73672",
-    "at": "2026-12-28T09:04:48Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52261888158"
+    "sha": "1503b247f37dccc4abfdc1d2b101962ec21a7858",
+    "at": "2026-12-28T16:01:00Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52331162140"
   },
   "maintenance_receipt": {
     "date": "2026-12-28",
@@ -27,25 +27,23 @@
     "scope": "Navigation orientation only. Seven pre-existing supporting Horizon review warnings remain. No predictions or review dates changed. No tracked pending drafts were found."
   },
   "horizon_review_receipt": {
-    "date": "2026-12-21",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/369",
-    "reviewed_head": "2024404af509654ac10fc594635a7e4715de504b",
-    "merge_sha": "afe2224bb793e58ddd8dd1135a2ddefa5b3d9377",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/50838822966",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/50839607808",
-    "outcome": "Two independent reviewers reassessed all five forecasts. The change advocate proposed one-year moves for every target; the challenger tested each proposal against the published criteria and carried the decision. All targets, milestones and criteria stayed unchanged, with zero days added or removed. No claim was withdrawn. Every new record preserves the change case, challenge, judgement, reconsideration test and primary source URLs.",
-    "validation": "All 286 JavaScript tests, 32 Python publication tests, 141 bot tests, 25 authenticated-boundary tests, 46 isolated recovery tests, every content, tools-data, price-history and Horizon validator, the 659-page production build and offline audit passed. The audit checked 34,494 internal links, 3,371 local assets or metadata references, 48,758 accessibility elements and relationships, 422 search entries, 184 content records and 227 retirement notices with zero errors. Horizon validation retained seven visible 100-day warnings for separate supporting forecasts and zero errors.",
+    "date": "2026-12-28",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/386",
+    "reviewed_head": "a903e6a82d4a796339159e4815bc7d6cabd54424",
+    "merge_sha": "1503b247f37dccc4abfdc1d2b101962ec21a7858",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52330620329",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52331162140",
+    "outcome": "Two distinct reviewers presented and challenged the strongest cases for moving all five forecasts. The case for retaining each date carried. All deadlines and tests stayed unchanged, with zero days moved and no withdrawal. The 18th event preserves all earlier entries and contains the sources and reversal conditions.",
+    "validation": "The validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests and 46 recovery tests passed, including both receipt verifiers. Built 661 pages. The offline audit checked 34,506 internal links, 3,376 local assets and metadata references, and 48,829 accessibility elements and relationships with no errors. Seven pre-existing supporting-forecast freshness warnings remain.",
     "live_checks": [
-      "Pages run 50839607808 passed boundary, recovery, build and deployment for merge afe2224bb793e58ddd8dd1135a2ddefa5b3d9377.",
-      "All five forecasts showed the 21 December review, retained targets and zero movement; the selected forecast showed 17 published records.",
-      "The expanded Agents record rendered both reviewer arguments, the carrying judgement, reconsideration test, counterevidence and source links.",
-      "The live page reported a 21 December 2026 15:57 UTC build, had one h1 and one main landmark, no broken images and no document-width overflow at the available 1,348-pixel viewport."
+      "The exact published JSON matched the local 18-event history. Five cards displayed the new evidence-review date, retained deadlines and zero date movement.",
+      "Live Chromium checked all five keyboard explanations and their source links and found no document-width overflow at 320, 390, 768 and 1,280 CSS pixels."
     ],
-    "companion_review": "Reader guides, the benchmark, agentic-loop and test-time-training glossary entries, current tools, and the model-evaluation, code-review and test-generation prompts were checked. No material companion edit was warranted.",
+    "companion_review": "The live model-evaluation recipe copied its filled example unchanged. Agent Check correctly distinguished a bounded trial from a human-approved workflow, then copied and reset the result. The editorial review covered the Horizon reader guides, benchmark and agentic-loop glossary entries, and the model-evaluation, code-review and test-generation recipes. No companion edits or new draft were warranted.",
     "next": [
-      "Seek a preregistered independent multi-domain AGI evaluation that removes benchmark and harness ambiguity.",
-      "Prioritise named, consecutive-case, failure-inclusive 90-day agent and software cohorts.",
-      "Look for same-platform six-month robot intervention and full-cost data, plus a second independent term-long education trial with a delayed post-removal outcome."
+      "Find replicated frozen-system evaluations with post-freeze tasks, matched skilled-adult baselines and published per-domain results.",
+      "Prioritise named production cohorts with fixed ticket or workflow eligibility, human intervention, escalations and failures. Track approved release and seven-day monitoring for software separately.",
+      "Seek six-month same-platform robot datasets with interventions, teleoperation and full task cost. For education, prioritise term-long independent trials with an AI-free assessment at least eight weeks after the intervention."
     ]
   },
   "feral_receipt": {
@@ -1642,5 +1640,25 @@
     ],
     "operations_check": "The 27 December price refresh and its Pages deployment passed. The live Pipeline timestamp and run link matched. No prices changed and four models were held for review. The operations guide is on main and the legacy Feral workflow is manual-only.",
     "scope": "Navigation orientation only. Seven pre-existing supporting Horizon review warnings remain. No predictions or review dates changed. No tracked pending drafts were found."
+  },
+  "horizon_review_2026_12_28": {
+    "date": "2026-12-28",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/386",
+    "reviewed_head": "a903e6a82d4a796339159e4815bc7d6cabd54424",
+    "merge_sha": "1503b247f37dccc4abfdc1d2b101962ec21a7858",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52330620329",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52331162140",
+    "outcome": "Two distinct reviewers presented and challenged the strongest cases for moving all five forecasts. The case for retaining each date carried. All deadlines and tests stayed unchanged, with zero days moved and no withdrawal. The 18th event preserves all earlier entries and contains the sources and reversal conditions.",
+    "validation": "The validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests and 46 recovery tests passed, including both receipt verifiers. Built 661 pages. The offline audit checked 34,506 internal links, 3,376 local assets and metadata references, and 48,829 accessibility elements and relationships with no errors. Seven pre-existing supporting-forecast freshness warnings remain.",
+    "live_checks": [
+      "The exact published JSON matched the local 18-event history. Five cards displayed the new evidence-review date, retained deadlines and zero date movement.",
+      "Live Chromium checked all five keyboard explanations and their source links and found no document-width overflow at 320, 390, 768 and 1,280 CSS pixels."
+    ],
+    "companion_review": "The live model-evaluation recipe copied its filled example unchanged. Agent Check correctly distinguished a bounded trial from a human-approved workflow, then copied and reset the result. The editorial review covered the Horizon reader guides, benchmark and agentic-loop glossary entries, and the model-evaluation, code-review and test-generation recipes. No companion edits or new draft were warranted.",
+    "next": [
+      "Find replicated frozen-system evaluations with post-freeze tasks, matched skilled-adult baselines and published per-domain results.",
+      "Prioritise named production cohorts with fixed ticket or workflow eligibility, human intervention, escalations and failures. Track approved release and seven-day monitoring for software separately.",
+      "Seek six-month same-platform robot datasets with interventions, teleoperation and full task cost. For education, prioritise term-long independent trials with an AI-free assessment at least eight weeks after the intervention."
+    ]
   }
 }
