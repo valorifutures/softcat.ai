@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-12-27T11:59:13.387Z",
+  "checkedAt": "2026-12-28T14:44:38.351Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "5c66dd81b1121077db38489366f1a4dc798cbcc83f9564aae66575e02284db00",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/52105093733",
+  "sourceSha256": "ebb089f056caf3447ee379065cbeef904017035c4b42c2218cceb3f8db407522",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/52318163035",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 496,
-  "previousCatalogueModels": 491,
-  "catalogueFloor": 393,
+  "catalogueModels": 491,
+  "previousCatalogueModels": 496,
+  "catalogueFloor": 397,
   "trackedModels": 39,
-  "matched": 28,
+  "matched": 27,
   "expectedListedModels": 28,
-  "expectedListedMatched": 28,
-  "newlyNotListed": 0,
+  "expectedListedMatched": 27,
+  "newlyNotListed": 1,
   "allowedNewlyNotListed": 2,
-  "verified": 24,
-  "notListed": 11,
+  "verified": 23,
+  "notListed": 12,
   "reviewNeeded": 4,
   "unverified": 0,
-  "priceChanges": 0,
+  "priceChanges": 1,
   "checks": [
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -249,18 +249,18 @@
     },
     {
       "id": "google/gemini-2.5-pro-preview",
-      "status": "verified",
+      "status": "not-listed",
       "previous": {
         "inputPrice": 1.25,
         "outputPrice": 10
       },
       "quoted": {
-        "inputPrice": 1.25,
-        "outputPrice": 10
+        "inputPrice": null,
+        "outputPrice": null
       },
       "applied": {
-        "inputPrice": 1.25,
-        "outputPrice": 10
+        "inputPrice": null,
+        "outputPrice": null
       },
       "issues": []
     },
