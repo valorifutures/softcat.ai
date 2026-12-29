@@ -218,5 +218,15 @@
     "concept_by": "feral-director",
     "type": "interactive fiction",
     "born": "2026-12-25"
+  },
+  {
+    "slug": "the-ruler-has-a-joint",
+    "title": "THE RULER HAS A JOINT.",
+    "blurb": "A folding rule keeps all its marks while the distance between its brass tips quietly disappears.",
+    "route": "/feral/the-ruler-has-a-joint",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "interactive drawing",
+    "born": "2026-12-29"
   }
 ]

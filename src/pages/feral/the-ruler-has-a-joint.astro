@@ -1,0 +1,141 @@
+---
+import { armLength, fixedTip, hinge, initialOpening, marksPerArm, measureOpening } from '../../content/feral/ruler-joint.mjs';
+
+const title = 'The ruler has a joint.';
+const description = 'A folding rule keeps all its marks while the distance between its brass tips quietly disappears.';
+const initial = measureOpening(initialOpening);
+const graduations = Array.from({ length: marksPerArm }, (_, i) => i + 1);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | Feral</title>
+    <link rel="canonical" href="https://softcat.ai/feral/the-ruler-has-a-joint/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="sheet">
+      <nav aria-label="Feral navigation"><a href="/feral/">← Feral</a><span>Workshop sheet 23</span></nav>
+      <header>
+        <p class="eyebrow">Two readings from one instrument</p>
+        <h1>{title}</h1>
+      </header>
+
+      <figure class="board">
+        <svg viewBox="0 0 640 322" role="img" aria-labelledby="rule-diagram" xmlns="http://www.w3.org/2000/svg">
+          <title id="rule-diagram">Folding rule with a blue line drawn between its brass tips</title>
+          <g transform={`translate(${hinge.x} ${hinge.y})`}>
+            <g id="fixed-arm" transform="scale(-1 1)">
+              <rect class="arm" x="-12" y="-19" width={armLength + 18} height="38" rx="5" />
+              <path class="inset" d={`M 20 10 H ${armLength - 22}`} />
+              <rect class="brass" x={armLength - 22} y="-19" width="28" height="38" rx="3" />
+              {graduations.map((mark) => <line class="etch" x1={mark * armLength / marksPerArm} x2={mark * armLength / marksPerArm} y1="-18" y2={mark % 3 === 0 ? '-4' : '-10'} />)}
+            </g>
+            <g id="moving-arm" transform={`rotate(${initial.rotation})`}>
+              <rect class="arm" x="-12" y="-19" width={armLength + 18} height="38" rx="5" />
+              <path class="inset" d={`M 20 10 H ${armLength - 22}`} />
+              <rect class="brass" x={armLength - 22} y="-19" width="28" height="38" rx="3" />
+              {graduations.map((mark) => <line class="etch" x1={mark * armLength / marksPerArm} x2={mark * armLength / marksPerArm} y1="-18" y2={mark % 3 === 0 ? '-4' : '-10'} />)}
+            </g>
+          </g>
+          <line class="witness" id="witness" x1={fixedTip.x} y1={fixedTip.y} x2={initial.movingTip.x} y2={initial.movingTip.y} />
+          <circle class="tip" cx={fixedTip.x} cy={fixedTip.y} r="7" />
+          <circle class="tip" id="moving-tip" cx={initial.movingTip.x} cy={initial.movingTip.y} r="7" />
+          <circle class="rivet" cx={hinge.x} cy={hinge.y} r="18" />
+          <circle class="rivet-core" cx={hinge.x} cy={hinge.y} r="6" />
+        </svg>
+        <figcaption>The blue line joins the two brass tips.</figcaption>
+      </figure>
+
+      <dl class="readings">
+        <div>
+          <dt>Along the rule</dt>
+          <dd><span>{marksPerArm * 2}</span> marks</dd>
+        </div>
+        <div>
+          <dt>Between the tips</dt>
+          <dd><span id="between">{initial.between}</span> marks</dd>
+        </div>
+      </dl>
+
+      <div class="controls" id="controls" hidden>
+        <label for="opening">Open the joint</label>
+        <input type="range" id="opening" min="0" max="180" step="1" value={initialOpening} />
+        <div class="ends" aria-hidden="true"><span>Closed</span><span>Straight</span></div>
+      </div>
+      <noscript><p>The joint is shown partly open. JavaScript is needed to move it.</p></noscript>
+
+      <footer><span>Marks are units of this drawing.</span><a href="/feral/#ledger">Council record ↗</a></footer>
+    </main>
+
+    <script>
+      import { measureOpening } from '../../content/feral/ruler-joint.mjs';
+
+      const controls = document.getElementById('controls');
+      const slider = document.querySelector<HTMLInputElement>('#opening');
+      const arm = document.getElementById('moving-arm');
+      const tip = document.getElementById('moving-tip');
+      const witness = document.getElementById('witness');
+      const between = document.getElementById('between');
+
+      if (controls && slider && arm && tip && witness && between) {
+        const render = () => {
+          const opening = slider.valueAsNumber;
+          const reading = measureOpening(opening);
+          const { x, y } = reading.movingTip;
+          arm.setAttribute('transform', `rotate(${reading.rotation})`);
+          tip.setAttribute('cx', String(x));
+          tip.setAttribute('cy', String(y));
+          witness.setAttribute('x2', String(x));
+          witness.setAttribute('y2', String(y));
+          between.textContent = String(reading.between);
+          const pose = opening === 0 ? 'Closed' : opening === 180 ? 'Straight' : `${opening} degrees open`;
+          slider.setAttribute('aria-valuetext', `${pose}, ${reading.between} marks between the tips`);
+        };
+        slider.addEventListener('input', render);
+        window.addEventListener('pageshow', render);
+        render();
+        controls.hidden = false;
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { color-scheme: light; background: #e2dfd0; color: #2c2d28; }
+  :global(body) { margin: 0; padding: clamp(.65rem, 4vw, 3rem); font: 1rem/1.45 Georgia, 'Times New Roman', serif; }
+  .sheet { width: min(100%, 53rem); margin: 0 auto; padding: clamp(.8rem, 4vw, 2.7rem); background: #f9f7ee; border: 1px solid #888575; box-shadow: .35rem .35rem 0 #bcb7a5; }
+  nav, footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
+  nav, footer, .eyebrow, .ends, figcaption { font: .8rem/1.45 ui-monospace, Consolas, monospace; }
+  nav { border-block-end: 1px solid #aaa590; }
+  footer { border-block-start: 1px solid #aaa590; margin-top: 1.35rem; }
+  a { color: inherit; text-underline-offset: .22em; display: inline-flex; align-items: center; min-height: 2.75rem; }
+  :is(a, input):focus-visible { outline: 3px solid #1f4777; outline-offset: 3px; }
+  .eyebrow { margin: 1rem 0 .22rem; text-transform: uppercase; letter-spacing: .09em; }
+  h1 { margin: 0 0 .68em; font-size: clamp(2.15rem, 7vw, 4.8rem); line-height: 1; font-weight: 400; letter-spacing: -.045em; }
+  .board { margin: 0; border: 1px solid #888575; background-color: #f0eee0; background-image: linear-gradient(to right, #6969501c 1px, transparent 1px), linear-gradient(to bottom, #6969501c 1px, transparent 1px); background-size: 20px 20px; }
+  .board svg { display: block; width: 100%; height: auto; }
+  figcaption { padding: .45rem .7rem; border-top: 1px solid #888575; background: #f3efdf; }
+  .arm { fill: #dbc194; stroke: #4e3d29; stroke-width: 2; }
+  .inset { fill: none; stroke: #8e6744; stroke-width: 1.5; }
+  .brass { fill: #bb9148; stroke: #5f4624; stroke-width: 2; }
+  .etch { stroke: #3e3023; stroke-width: 2; }
+  .witness { stroke: #1f4777; stroke-width: 6; }
+  .tip { fill: #1f4777; stroke: #f9f7ee; stroke-width: 2; }
+  .rivet { fill: #a14736; stroke: #572a1f; stroke-width: 3; }
+  .rivet-core { fill: #e8ba9b; }
+  .readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: .85rem 0 1.15rem; border-block: 1px solid #888575; }
+  .readings div { min-width: 0; padding: .55rem clamp(.35rem, 2vw, .85rem); }
+  .readings div + div { border-inline-start: 1px solid #888575; }
+  dt { font-weight: 700; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  dd span { font-size: clamp(1.5rem, 5.5vw, 2.4rem); }
+  .controls label { display: block; font-weight: 700; }
+  input[type="range"] { display: block; margin: 0; width: 100%; height: 2.75rem; accent-color: #1f4777; }
+  .ends { display: flex; justify-content: space-between; }
+</style>
