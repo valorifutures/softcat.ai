@@ -1,30 +1,29 @@
 {
-  "updated_at": "2026-12-28T16:01:00Z",
+  "updated_at": "2026-12-29T08:58:05Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "1503b247f37dccc4abfdc1d2b101962ec21a7858",
-    "at": "2026-12-28T16:01:00Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52331162140"
+    "sha": "fc3cb13c4d719f92ba0afa794be70be053e6b5d2",
+    "at": "2026-12-29T08:58:05Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52485920350"
   },
   "maintenance_receipt": {
-    "date": "2026-12-28",
-    "problem": "Glossary and About the project lacked a current indicator in the mobile menu. On child routes, the parent section was marked as the exact page.",
-    "change": "Use a common current-link rule for both menus. Mark the exact page and the containing section separately, including Tools on lab routes.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/384",
-    "reviewed_head": "f064556e4bd4149eb6e481e63af04a46ad4af7b2",
-    "merge_sha": "329c1535ed127371034fe78b2d753e846ad73672",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52261392028",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52261888158",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52105093733",
-    "validation": "All validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline audit found no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,814 accessibility elements and relationships.",
+    "date": "2026-12-29",
+    "problem": "Prompt Diff silently shortened a paste over the input limit and could then compare incomplete text.",
+    "change": "Keep the whole paste, identify the affected input and pause the comparison and cost estimates until both prompts fit. The worker limit remains in place.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/388",
+    "reviewed_head": "ed79a8ca1f0f8c0a8fb717045afb490a41d93e77",
+    "merge_sha": "fc3cb13c4d719f92ba0afa794be70be053e6b5d2",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52485488908",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52485920350",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52318163035",
+    "validation": "All validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline audit found no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,829 accessibility elements and relationships.",
     "live_checks": [
-      "Live Chromium confirmed the current navigation value on Glossary, a glossary entry, About the project, Horizon, the Horizon record and Token Cost. Only one mobile link was current on each tested route. At 320px, Enter opened the menu and Escape closed it and returned focus to Menu. Desktop Tools retained its section indicator on Token Cost.",
-      "The baseline Chromium sweep covered representative Horizon, guide, glossary, recipe, lab, notebook and Feral routes at 320, 390, 768 and 1,280px. The 31 local routes had no page-wide overflow or failed same-origin assets.",
-      "On the live site, keyboard search returned results and restored focus, the Accessibility Audit worked example copied exactly, and Model Comparison handled a preset, a one-model CSV export, empty results and reset."
+      "Chromium verified both editors retain oversize text and comparison, estimates and stale report actions are unavailable until both inputs fit. The exact limit is accepted. After shortening the prompts, the tool compared, copied and saved the originals correctly. No horizontal page scrolling at 320, 390, 768 or 1,280px.",
+      "A live sweep of 18 representative routes at four widths found no broken same-origin requests or page-wide overflow. Context Budget Planner recalculated a zero budget, downloaded a plan and reported a separate output-cap warning. The Model Evaluation recipe copied its worked example exactly."
     ],
-    "operations_check": "The 27 December price refresh and its Pages deployment passed. The live Pipeline timestamp and run link matched. No prices changed and four models were held for review. The operations guide is on main and the legacy Feral workflow is manual-only.",
-    "scope": "Navigation orientation only. Seven pre-existing supporting Horizon review warnings remain. No predictions or review dates changed. No tracked pending drafts were found."
+    "operations_check": "The 28 December price refresh and deployment passed. Pipeline showed the matching timestamp and workflow link. The snapshot recorded one applied change, four models held for review and twelve not listed. The operations guide is on main and the legacy Feral workflow is manual-only.",
+    "scope": "Prompt Diff input integrity only. No tracked pending publication draft was found. The 28 December Horizon review and seven existing supporting-forecast warnings remain unchanged. No legacy script, duplicate refresh or creative cycle ran."
   },
   "horizon_review_receipt": {
     "date": "2026-12-28",
@@ -1660,5 +1659,23 @@
       "Prioritise named production cohorts with fixed ticket or workflow eligibility, human intervention, escalations and failures. Track approved release and seven-day monitoring for software separately.",
       "Seek six-month same-platform robot datasets with interventions, teleoperation and full task cost. For education, prioritise term-long independent trials with an AI-free assessment at least eight weeks after the intervention."
     ]
+  },
+  "maintenance_2026_12_29": {
+    "date": "2026-12-29",
+    "problem": "Prompt Diff silently shortened a paste over the input limit and could then compare incomplete text.",
+    "change": "Keep the whole paste, identify the affected input and pause the comparison and cost estimates until both prompts fit. The worker limit remains in place.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/388",
+    "reviewed_head": "ed79a8ca1f0f8c0a8fb717045afb490a41d93e77",
+    "merge_sha": "fc3cb13c4d719f92ba0afa794be70be053e6b5d2",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52485488908",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52485920350",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52318163035",
+    "validation": "All validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline audit found no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,829 accessibility elements and relationships.",
+    "live_checks": [
+      "Chromium verified both editors retain oversize text and comparison, estimates and stale report actions are unavailable until both inputs fit. The exact limit is accepted. After shortening the prompts, the tool compared, copied and saved the originals correctly. No horizontal page scrolling at 320, 390, 768 or 1,280px.",
+      "A live sweep of 18 representative routes at four widths found no broken same-origin requests or page-wide overflow. Context Budget Planner recalculated a zero budget, downloaded a plan and reported a separate output-cap warning. The Model Evaluation recipe copied its worked example exactly."
+    ],
+    "operations_check": "The 28 December price refresh and deployment passed. Pipeline showed the matching timestamp and workflow link. The snapshot recorded one applied change, four models held for review and twelve not listed. The operations guide is on main and the legacy Feral workflow is manual-only.",
+    "scope": "Prompt Diff input integrity only. No tracked pending publication draft was found. The 28 December Horizon review and seven existing supporting-forecast warnings remain unchanged. No legacy script, duplicate refresh or creative cycle ran."
   }
 }

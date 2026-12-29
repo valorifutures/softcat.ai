@@ -3672,3 +3672,25 @@ The separate [28 December price run](https://github.com/valorifutures/softcat.ai
 No price refresh or creative cycle was started.
 
 Next: Find replicated frozen-system evaluations with post-freeze tasks, matched skilled-adult baselines and published per-domain results. Prioritise named production cohorts with fixed ticket or workflow eligibility, human intervention, escalations and failures. Track approved release and seven-day monitoring for software separately. Seek six-month same-platform robot datasets with interventions, teleoperation and full task cost. For education, prioritise term-long independent trials with an AI-free assessment at least eight weeks after the intervention.
+
+
+## 29 December 2026: preserve oversize pastes in Prompt Diff
+
+A prompt longer than the supported input limit could lose its end in the
+editor, then be compared as if it were intact. Both editors now keep the text
+and show a warning. Comparisons and estimates are unavailable until the prompts
+fit. No comparison starts above the existing limit.
+
+[Fix](https://github.com/valorifutures/softcat.ai/pull/388) reviewed head `ed79a8ca1f0f8c0a8fb717045afb490a41d93e77`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/52485488908) passed. The merge was `fc3cb13c4d719f92ba0afa794be70be053e6b5d2`.
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/52485920350) deployed that commit successfully.
+
+All validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 661-page production build and offline audit found no errors across 34,506 internal links, 3,376 local assets and metadata references, and 48,829 accessibility elements and relationships.
+
+Chromium verified both editors retain oversize text and comparison, estimates and stale report actions are unavailable until both inputs fit. The exact limit is accepted. After shortening the prompts, the tool compared, copied and saved the originals correctly. No horizontal page scrolling at 320, 390, 768 or 1,280px.
+
+A live sweep of 18 representative routes at four widths found no broken same-origin requests or page-wide overflow. Context Budget Planner recalculated a zero budget, downloaded a plan and reported a separate output-cap warning. The Model Evaluation recipe copied its worked example exactly.
+
+[Price job](https://github.com/valorifutures/softcat.ai/actions/runs/52318163035): The 28 December price refresh and deployment passed. Pipeline showed the matching timestamp and workflow link. The snapshot recorded one applied change, four models held for review and twelve not listed. The operations guide is on main and the legacy Feral workflow is manual-only. No duplicate refresh or creative cycle ran.
+The seven existing Horizon warnings remain. No forecasts, dates, archives
+or tracked drafts changed.
