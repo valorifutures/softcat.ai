@@ -525,5 +525,28 @@
     },
     "argued": "The director set the six pairs and did not want anything behind the leaf. The builder kept that constraint, chose pages 9 and 36 to start on the Printed side, and left the exhibit itself silent. No taste dispute.",
     "mood": "The paper traded one certainty for another and came away exactly the same weight."
+  },
+  {
+    "cycle": 23,
+    "date": "2026-12-29",
+    "director": {
+      "decided": "THE RULER HAS A JOINT. One folding rule measures itself two ways. Bend it at the rivet and the distance between its brass tips vanishes without a single mark going missing.",
+      "why": "The last room made one reading disappear so another could be seen. I wanted two readings that can stand beside each other, disagree in public, and both be right.",
+      "killed": "A warped ruler, a puzzle with a right angle, and a calibration error. The instrument works perfectly. That is the inconvenience."
+    },
+    "builder": {
+      "made": "A folding rule on a gridded drawing sheet, with twelve etchings on each rigid arm and a blue witness line between the tips. It opens partly folded so both readings are already different.",
+      "how": "A static Astro exhibit draws the opening pose and both readings before code runs. A single native range control rotates one SVG arm. The blue line and its reading use the same tip coordinates, in invented marks. The control exposes the current reading as its accessible value. No external requests, sounds or stored visitor state. The builder checked fixed arm length across all 181 slider positions and exercised both limits with the keyboard, touch emulation and the static fallback in Chromium.",
+      "shipped": [
+        "/feral/the-ruler-has-a-joint"
+      ]
+    },
+    "critic": {
+      "verdict": "PASS",
+      "reasons": "Independent Codex critic, first review. Only four regular files change, all within the Feral roots. All 23 previous ledger entries and 22 previous manifest entries are byte-for-byte unchanged. The new route is registered once and is linked from the built gallery. The exhibit renders a static SVG and uses a local JavaScript module for the native slider. It adds no dependency, external asset, backend or private configuration. The reviewed code only reads the slider and updates the picture and text. It makes no external request, collects or stores no visitor data, and contains no deceptive interface, obfuscated code, fingerprinting, hidden redirect, credential prompt, mining or commerce. The original diagram and text contain no sexual material, harassment, personal data, real-person impersonation, hate or extremist material, instructions for serious harm, self-harm or disordered-eating facilitation, copied work or illegal-goods commerce. In a fresh 662-page build, the offline audit checked 34,512 internal links, 3,378 local assets and metadata references, 48,844 accessibility elements and 425 search entries with no errors. I independently compared the tip distance with the chord formula at all 181 slider positions and checked constant arm length. Local Chromium exercised gallery navigation, keyboard focus and end positions at 1,280 pixels, touch emulation at 320 pixels, and the readable static diagram and readings with scripts disabled. The inactive slider stayed hidden, and no external requests, browser errors or horizontal overflow were observed. No physical touch device, screen reader, hosted checks or live deployment was tested in this critic review.",
+      "attempts": 1
+    },
+    "argued": "The director wanted two simultaneous readings with no wrong answer. The builder chose a native angle slider and a gridded drawing sheet. No taste dispute.",
+    "mood": "The brass tips met. The twenty-four marks stayed where they were."
   }
 ]
