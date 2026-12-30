@@ -16,7 +16,7 @@
 .json-editor label span { color: #a69caf; font-weight: 400; }
 .json-editor-heading button { border-color: transparent; color: #c9b8df; font-size: .7rem; }
 .json-editor textarea { width: 100%; min-height: 380px; border: 1px solid #4a4252; border-radius: 7px; padding: 1rem; font: .8rem/1.65 var(--font-mono); resize: vertical; background: #101017; color: #e0dbe6; tab-size: 2; }
-.json-editor textarea:focus-visible { outline: 2px solid var(--json-accent); outline-offset: 3px; }
+.json-editor textarea:focus-visible, .json-report-text textarea:focus-visible { outline: 2px solid var(--json-accent); outline-offset: 3px; }
 .json-editor > p { color: #b0a7bc; font-size: .7rem; line-height: 1.6; margin-top: .5rem; }
 .json-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 .json-actions .json-validate { display: flex; gap: 1.5rem; align-items: center; color: #22152c; background: #d6c8ef; border-color: #d6c8ef; font-weight: 600; padding: .8rem 1.2rem; }
@@ -36,6 +36,10 @@
 .json-error-path { color: #eec5cc; font: .75rem/1.6 var(--font-mono); overflow-wrap: anywhere; }
 .json-error-list p { color: #e5d9de; font-size: .8rem; line-height: 1.6; overflow-wrap: anywhere; }
 .json-error-list span { color: #baa4ae; font: .6rem var(--font-mono); overflow-wrap: anywhere; }
+.json-report-text { margin-top: 1rem; }
+.json-report-text summary { cursor: pointer; min-height: 44px; width: fit-content; padding-block: .6rem; color: var(--json-accent); }
+.json-report-text label { display: block; margin-bottom: .4rem; font-size: .8rem; }
+.json-report-text textarea { display: block; width: 100%; resize: vertical; padding: .8rem; border: 1px solid #4a4252; border-radius: 7px; background: #101017; color: #e0dbe6; font: .8rem/1.65 var(--font-mono); }
 .json-method { margin-top: 1.75rem; border-top: 1px solid var(--json-border); padding-top: 1rem; font-size: .8rem; color: #c0b7cc; }
 .json-method summary { cursor: pointer; min-height: 44px; color: #d6c8ef; }
 .json-method p { line-height: 1.75; margin: .65rem 0; max-width: 92ch; }
