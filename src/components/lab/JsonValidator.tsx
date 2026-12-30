@@ -55,14 +55,14 @@ export default function JsonValidator() {
     try { const formatted = pretty(JSON.parse(text)); if (kind === 'schema') editSchema(formatted); else editOutput(formatted); }
     catch { setNotice(`The ${kind} must be valid JSON before it can be formatted.`); }
   };
-  const copyReport = async () => {
-    if (!result) return;
-    const report = ['SOFT CAT JSON Output Validator', headings[result.status] ?? result.status, result.message,
+  const report = result ? ['SOFT CAT JSON Output Validator', headings[result.status] ?? result.status, result.message,
       ...result.errors.map(error => `${error.path || '/ (root)'}: ${error.message} [${error.rule}]`),
       ...(result.truncated ? [`Showing ${result.errors.length} of ${result.totalErrors} errors.`] : []),
-      'A schema result does not establish factual accuracy or permission to execute a tool.'].join('\n');
+      'A schema result does not establish factual accuracy or permission to execute a tool.'].join('\n') : '';
+  const copyReport = async () => {
+    if (!report) return;
     try { await navigator.clipboard.writeText(report); setNotice('Copied the validation report.'); }
-    catch { setNotice('Copy was unavailable. Select the report below to copy it.'); }
+    catch { setNotice('Copy was unavailable. Open “Report text” to select and copy it.'); }
   };
 
   return <div class="json-validator">
@@ -85,6 +85,11 @@ export default function JsonValidator() {
       {!!result.errors.length && <><p class="json-error-count">{result.totalErrors} constraint {result.totalErrors === 1 ? 'failure' : 'failures'}. Paths use JSON Pointer notation.</p><ol class="json-error-list">{result.errors.map((error, index) => <li key={index}><code class="json-error-path">{error.path || '/ (root)'}</code><p>{error.message}</p><span>{error.rule}</span></li>)}</ol></>}
       {result.truncated && <p>Showing the first {result.errors.length} errors. Fix these and validate again to see what remains.</p>}
       {result.status === 'pass' && <p class="json-result-limit">The shape and permitted values match. Check the actual answer against your source material before relying on it.</p>}
+      <details class="json-report-text">
+        <summary>Report text</summary>
+        <label for="json-report-text">Validation report</label>
+        <textarea id="json-report-text" value={report} readOnly rows={7} spellCheck={false} />
+      </details>
     </section>}
     <p class="json-notice" role="status">{notice}</p>
     <details class="json-method"><summary>What this check covers</summary><div><p>Validation uses Ajv with JSON Schema draft-07 or 2020-12 and standard formats such as date, email and URI. It checks numeric bounds, extra properties, alternatives, array rules and local references. Unknown keywords, unknown formats, unresolved references and unsupported drafts produce a schema error.</p><p>External references are not fetched. Validation does not coerce types, remove fields or fill defaults. Each editor has a 1,000,000-character limit. A separate browser worker is stopped after 2.5 seconds if a complex schema or pattern takes too long.</p><p>A matching schema cannot establish facts, detect every harmful action or grant permission to execute a tool. A confidence between zero and one is only a number in range. It is not a calibrated probability.</p><p><a href="https://json-schema.org/draft/2020-12">JSON Schema 2020-12 ↗</a> · <a href="https://ajv.js.org/">Ajv documentation ↗</a> · <a href="https://github.com/valorifutures/softcat.ai/blob/main/src/lib/json-validation.mjs">Inspect the validator ↗</a></p></div></details>
