@@ -3694,3 +3694,21 @@ A live sweep of 18 representative routes at four widths found no broken same-ori
 [Price job](https://github.com/valorifutures/softcat.ai/actions/runs/52318163035): The 28 December price refresh and deployment passed. Pipeline showed the matching timestamp and workflow link. The snapshot recorded one applied change, four models held for review and twelve not listed. The operations guide is on main and the legacy Feral workflow is manual-only. No duplicate refresh or creative cycle ran.
 The seven existing Horizon warnings remain. No forecasts, dates, archives
 or tracked drafts changed.
+
+
+## 30 December 2026: expose JSON validation report text
+
+When clipboard access was denied, the JSON Output Validator directed visitors to select a report that was not displayed. Add a keyboard-accessible Report text disclosure with the same read-only text as Copy report. Editing the input clears the old result and its report.
+
+[Fix](https://github.com/valorifutures/softcat.ai/pull/391) reviewed head `aa2cda84de8345d6921f2481d04c5d8a8ef35cc3`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/52714615231) passed.
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/52715146548) deployed `d14063cc7956f0e96fd7f018f03de3f41a6d0bb2`.
+
+Validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and offline audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,845 accessibility elements and relationships with no errors.
+
+Chromium followed the Data Extraction recipe into the invoice validator at 320 and 1,280 CSS pixels. The broken example failed and the matching example passed. With clipboard denial simulated, the manual report remained accessible by keyboard and matched the successful simulated clipboard payload exactly. Loading the matching example removed the stale report.
+
+A pre-change browser sweep covered 23 representative routes at four widths. Two narrow Feral requests returned rate limits in the parallel sweep and passed on retry. No persistent route or same-origin asset failure or document-width overflow was observed.
+
+[Price workflow](https://github.com/valorifutures/softcat.ai/actions/runs/52534842637): The 29 December scheduled price workflow passed refresh and publish, and its Pipeline link and timestamp matched. Its catalogue receipt lists four models held and twelve not listed. No 30 December price run was visible at preflight. Operations documentation is on main and legacy Feral remains manual-only.
+JSON Output Validator report access only. No pending tracked publication drafts were found. Seven existing supporting Horizon review warnings remain. No forecasts, dates, prices, archives or schedules changed.
