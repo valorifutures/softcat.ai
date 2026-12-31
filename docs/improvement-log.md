@@ -3712,3 +3712,21 @@ A pre-change browser sweep covered 23 representative routes at four widths. Two 
 
 [Price workflow](https://github.com/valorifutures/softcat.ai/actions/runs/52534842637): The 29 December scheduled price workflow passed refresh and publish, and its Pipeline link and timestamp matched. Its catalogue receipt lists four models held and twelve not listed. No 30 December price run was visible at preflight. Operations documentation is on main and legacy Feral remains manual-only.
 JSON Output Validator report access only. No pending tracked publication drafts were found. Seven existing supporting Horizon review warnings remain. No forecasts, dates, prices, archives or schedules changed.
+
+
+## 31 December 2026: return focus after clearing recipe filters
+
+Clearing an empty recipe search removed the focused button and left keyboard focus on the page body. Clear the search and task group, restore the full list and return keyboard focus to Find a recipe.
+
+[Fix](https://github.com/valorifutures/softcat.ai/pull/393) reviewed head `1bc35c11f7f6d7bbda05bf785a81a1893bd279a6`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/52935500424) passed.
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/52935976924) deployed `ada51a89b8e5cc361e4f0368f4a516927f3f0758`.
+
+The validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and offline audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,844 accessibility elements with no errors.
+
+At 320 and 1,280 CSS pixels, Chromium reproduced focus loss before the change. After deployment, keyboard reset restored the full list and focused the search field. A second query opened Model Evaluation by keyboard and its worked-example copy matched the displayed prompt.
+
+A pre-change sweep of 24 representative routes at 320, 390, 768 and 1,280 CSS pixels found no page-wide overflow, missing headings or failed same-origin requests.
+
+[Price workflow](https://github.com/valorifutures/softcat.ai/actions/runs/52755775930): The 30 December price workflow passed refresh and Pages publication. The live Pipeline timestamp and run link matched. Its catalogue receipt lists 23 verified models, four held for review and twelve not listed. No 31 December refresh was visible at preflight. The operations guide is on main and Feral remains manual-only in GitHub Actions.
+Recipe directory keyboard focus only. No pending tracked drafts were found. Seven existing supporting Horizon review warnings remain. No predictions, review dates, prices, archives or schedules changed.
