@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-30T08:53:06Z",
+  "updated_at": "2026-12-31T09:05:33Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "d14063cc7956f0e96fd7f018f03de3f41a6d0bb2",
-    "at": "2026-12-30T08:53:06Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52715146548"
+    "sha": "ada51a89b8e5cc361e4f0368f4a516927f3f0758",
+    "at": "2026-12-31T09:05:33Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52935976924"
   },
   "maintenance_receipt": {
-    "date": "2026-12-30",
-    "problem": "When clipboard access was denied, the JSON Output Validator directed visitors to select a report that was not displayed.",
-    "change": "Add a keyboard-accessible Report text disclosure with the same read-only text as Copy report. Editing the input clears the old result and its report.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/391",
-    "reviewed_head": "aa2cda84de8345d6921f2481d04c5d8a8ef35cc3",
-    "merge_sha": "d14063cc7956f0e96fd7f018f03de3f41a6d0bb2",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52714615231",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52715146548",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52534842637",
-    "validation": "Validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and offline audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,845 accessibility elements and relationships with no errors.",
+    "date": "2026-12-31",
+    "problem": "Clearing an empty recipe search removed the focused button and left keyboard focus on the page body.",
+    "change": "Clear the search and task group, restore the full list and return keyboard focus to Find a recipe.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/393",
+    "reviewed_head": "1bc35c11f7f6d7bbda05bf785a81a1893bd279a6",
+    "merge_sha": "ada51a89b8e5cc361e4f0368f4a516927f3f0758",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52935500424",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52935976924",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52755775930",
+    "validation": "The validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and offline audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,844 accessibility elements with no errors.",
     "live_checks": [
-      "Chromium followed the Data Extraction recipe into the invoice validator at 320 and 1,280 CSS pixels. The broken example failed and the matching example passed. With clipboard denial simulated, the manual report remained accessible by keyboard and matched the successful simulated clipboard payload exactly. Loading the matching example removed the stale report.",
-      "A pre-change browser sweep covered 23 representative routes at four widths. Two narrow Feral requests returned rate limits in the parallel sweep and passed on retry. No persistent route or same-origin asset failure or document-width overflow was observed."
+      "At 320 and 1,280 CSS pixels, Chromium reproduced focus loss before the change. After deployment, keyboard reset restored the full list and focused the search field. A second query opened Model Evaluation by keyboard and its worked-example copy matched the displayed prompt.",
+      "A pre-change sweep of 24 representative routes at 320, 390, 768 and 1,280 CSS pixels found no page-wide overflow, missing headings or failed same-origin requests."
     ],
-    "operations_check": "The 29 December scheduled price workflow passed refresh and publish, and its Pipeline link and timestamp matched. Its catalogue receipt lists four models held and twelve not listed. No 30 December price run was visible at preflight. Operations documentation is on main and legacy Feral remains manual-only.",
-    "scope": "JSON Output Validator report access only. No pending tracked publication drafts were found. Seven existing supporting Horizon review warnings remain. No forecasts, dates, prices, archives or schedules changed."
+    "operations_check": "The 30 December price workflow passed refresh and Pages publication. The live Pipeline timestamp and run link matched. Its catalogue receipt lists 23 verified models, four held for review and twelve not listed. No 31 December refresh was visible at preflight. The operations guide is on main and Feral remains manual-only in GitHub Actions.",
+    "scope": "Recipe directory keyboard focus only. No pending tracked drafts were found. Seven existing supporting Horizon review warnings remain. No predictions, review dates, prices, archives or schedules changed."
   },
   "horizon_review_receipt": {
     "date": "2026-12-28",
@@ -1695,5 +1695,23 @@
     ],
     "operations_check": "The 29 December scheduled price workflow passed refresh and publish, and its Pipeline link and timestamp matched. Its catalogue receipt lists four models held and twelve not listed. No 30 December price run was visible at preflight. Operations documentation is on main and legacy Feral remains manual-only.",
     "scope": "JSON Output Validator report access only. No pending tracked publication drafts were found. Seven existing supporting Horizon review warnings remain. No forecasts, dates, prices, archives or schedules changed."
+  },
+  "maintenance_2026_12_31": {
+    "date": "2026-12-31",
+    "problem": "Clearing an empty recipe search removed the focused button and left keyboard focus on the page body.",
+    "change": "Clear the search and task group, restore the full list and return keyboard focus to Find a recipe.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/393",
+    "reviewed_head": "1bc35c11f7f6d7bbda05bf785a81a1893bd279a6",
+    "merge_sha": "ada51a89b8e5cc361e4f0368f4a516927f3f0758",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52935500424",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52935976924",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52755775930",
+    "validation": "The validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and offline audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,844 accessibility elements with no errors.",
+    "live_checks": [
+      "At 320 and 1,280 CSS pixels, Chromium reproduced focus loss before the change. After deployment, keyboard reset restored the full list and focused the search field. A second query opened Model Evaluation by keyboard and its worked-example copy matched the displayed prompt.",
+      "A pre-change sweep of 24 representative routes at 320, 390, 768 and 1,280 CSS pixels found no page-wide overflow, missing headings or failed same-origin requests."
+    ],
+    "operations_check": "The 30 December price workflow passed refresh and Pages publication. The live Pipeline timestamp and run link matched. Its catalogue receipt lists 23 verified models, four held for review and twelve not listed. No 31 December refresh was visible at preflight. The operations guide is on main and Feral remains manual-only in GitHub Actions.",
+    "scope": "Recipe directory keyboard focus only. No pending tracked drafts were found. Seven existing supporting Horizon review warnings remain. No predictions, review dates, prices, archives or schedules changed."
   }
 }
