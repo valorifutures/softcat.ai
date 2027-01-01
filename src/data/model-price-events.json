@@ -1228,5 +1228,20 @@
       "inputPrice": 0.05,
       "outputPrice": 0.9
     }
+  },
+  {
+    "type": "changed",
+    "modelId": "qwen/qwen3.6-27b",
+    "checkedAt": "2027-01-01T13:53:56.044Z",
+    "source": "https://openrouter.ai/api/v1/models",
+    "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/53147900681",
+    "previous": {
+      "inputPrice": 0.45,
+      "outputPrice": 3.2
+    },
+    "applied": {
+      "inputPrice": 0.32,
+      "outputPrice": 3.2
+    }
   }
 ]

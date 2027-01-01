@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-31T13:24:41.205Z",
+  "checkedAt": "2027-01-01T13:53:56.044Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "2bb8a7a09d619c285c3b12cd7630eee6a862f61f92be76f3fddca23c19231228",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/52972525839",
+  "sourceSha256": "20c77218176e4b0c0168693a26ac71286f78505607bc646dc2131b07adbd7d10",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/53147900681",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 488,
-  "previousCatalogueModels": 491,
-  "catalogueFloor": 393,
+  "catalogueModels": 489,
+  "previousCatalogueModels": 488,
+  "catalogueFloor": 391,
   "trackedModels": 39,
   "matched": 27,
   "expectedListedModels": 27,
@@ -17,7 +17,7 @@
   "notListed": 12,
   "reviewNeeded": 4,
   "unverified": 0,
-  "priceChanges": 0,
+  "priceChanges": 1,
   "checks": [
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -44,11 +44,11 @@
         "outputPrice": 3.2
       },
       "quoted": {
-        "inputPrice": 0.45,
+        "inputPrice": 0.32,
         "outputPrice": 3.2
       },
       "applied": {
-        "inputPrice": 0.45,
+        "inputPrice": 0.32,
         "outputPrice": 3.2
       },
       "issues": []
