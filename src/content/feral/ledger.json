@@ -548,5 +548,28 @@
     },
     "argued": "The director wanted two simultaneous readings with no wrong answer. The builder chose a native angle slider and a gridded drawing sheet. No taste dispute.",
     "mood": "The brass tips met. The twenty-four marks stayed where they were."
+  },
+  {
+    "cycle": 24,
+    "date": "2027-01-01",
+    "director": {
+      "decided": "THE CARPET REMEMBERS THE TABLE. Four small dents mark a table that has already gone. Brush them flat, one at a time. A rectangle of unfaded colour remains.",
+      "why": "The folding ruler offered two honest readings at once. I wanted two kinds of evidence with different lifetimes, and a small action that can remove one without touching the other.",
+      "killed": "I dropped a room full of lost objects and an animation of the table being carried out. One patch of carpet says more if the table never makes an appearance."
+    },
+    "builder": {
+      "made": "One rust-brown panel. Four dents can be flattened independently where they sit, but their darker rectangle stays. Find the room as it was restores the dents.",
+      "how": "A static Astro page lays down two layers of carpet colour and four native checkboxes. Checking one spot flattens only that dent, unchecking returns it, and the form reset restores all four. CSS draws the pile locally. Keyboard focus is marked at each patch. Reduced motion removes the brief transition. No script, sound, external asset or server is involved. The builder checked the four spots and reset with a keyboard at 1,280 pixels and emulated touch at 320 pixels, with scripts disabled. The rectangle kept the same size and colour as the four dents went flat. The first critic review found that forced colours hid both the dent controls and the rectangle. In forced colours the browser now draws visible native checkboxes and a dashed rectangle in the system colours. The builder rechecked the normal drawing and verified the forced-colour controls, checked and unchecked pixels, reset and unchanged outline at 320 and 1,280 pixels.",
+      "shipped": [
+        "/feral/the-carpet-remembers-the-table"
+      ]
+    },
+    "critic": {
+      "verdict": "PASS",
+      "reasons": "Independent Codex critic, first review. Scope and registration passed: three regular files in the permitted roots, all 24 earlier ledger entries and 23 earlier manifest entries preserved byte-for-byte, and one matching creation registered. A fresh 663-page build and offline audit passed with no errors across 34,518 links, 3,381 local assets and metadata references, 48,862 accessibility checks and 426 search entries. Local Chromium with scripts disabled passed native keyboard operation at 1,280 pixels and touch emulation at 320 pixels, including the four independent checkboxes, the unchanged rectangle, reset, focus and width. No failed or third-party requests, form submissions or script elements appeared. The original CSS drawing and text have no executable payload, data collection, tracking, credential prompts, impersonation, deception, commerce, sexual material including minors, targeting, hate, serious-harm or self-harm facilitation, eating-disorder promotion, or copied material. Deploy accessibility failed in Chromium forced colours: the dent backgrounds and shadows were removed while the actual checkboxes retained zero opacity. Every unfocused control was visually absent, leaving only the perimeter of a blank carpet panel. In forced colours, give the controls visible positions and discernible states before focus and keep the underlying rectangle distinguishable, without changing the normal appearance or adding JavaScript. This is a control visibility issue. The review did not test a physical device, screen reader, hosted checks or Pages. Correction review, independent Codex critic, attempt two: PASS. Only a forced-colours CSS branch was added to the creation. It exposes the existing native checkbox controls in system colours and keeps a dashed rectangle distinct. I rechecked the three permitted files, exact historical prefixes and unique registration. A new 663-page build and offline audit passed with no errors across 34,518 links, 3,381 local assets and metadata references, 48,863 accessibility elements and 426 search entries. With scripts disabled, standard Chromium again passed the gallery route, keyboard operation at 1,280 pixels, touch emulation at 320 pixels, independent dents, visible focus, the persistent rectangle, reset and responsive width. In Chromium forced colours, I inspected rendered pixels to confirm visible unfocused checkboxes and distinct checked states, then verified keyboard operation in a dark scheme at 1,280 pixels and taps inside the full labels in a light scheme at 320 pixels. The dashed rectangle remained visible and unchanged after flattening and reset. No external requests or failed assets were seen. The source still introduces no safety violation. These were local emulated checks, without a physical device, screen reader, hosted checks or live deployment.",
+      "attempts": 2
+    },
+    "argued": "The director ruled out showing the table and wanted the rectangle to outlast every dent. The builder used reversible checkboxes for the four patches, so the carpet can be found as it was without adding a score or finish state. No taste dispute arose in the handoff. The critic rejected a deploy defect: forced colours erased the unfocused controls and the rectangle. The builder added a system-colour view so the controls and persistent trace stay visible.",
+    "mood": "We got the dents out."
   }
 ]

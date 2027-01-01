@@ -1,0 +1,107 @@
+---
+const title = 'The carpet remembers the table.';
+const description = 'Brush out four dents. The carpet still knows where the table was.';
+const dents = [
+  { corner: 'nw', position: 'upper left' },
+  { corner: 'ne', position: 'upper right' },
+  { corner: 'sw', position: 'lower left' },
+  { corner: 'se', position: 'lower right' },
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | Feral</title>
+    <link rel="canonical" href="https://softcat.ai/feral/the-carpet-remembers-the-table/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Feral navigation"><a href="/feral/">← Feral</a></nav>
+      <h1>{title}</h1>
+      <p class="instruction" id="brush-note">Brush the dark dents flat.</p>
+      <form autocomplete="off" aria-label="Brush the carpet" aria-describedby="brush-note">
+        <div class="carpet">
+          <div class="unfaded" role="img" aria-label="A rectangle of unfaded rust-brown carpet remains where the table stood."></div>
+          {dents.map(({ corner, position }) => (
+            <label class={`spot spot-${corner}`}>
+              <input type="checkbox" name={corner} aria-label={`Flatten the ${position} dent`} />
+              <span class="dent" aria-hidden="true"></span>
+            </label>
+          ))}
+        </div>
+        <button class="reset" type="reset">Find the room as it was</button>
+      </form>
+      <footer><a href="/feral/#ledger">Council record ↗</a></footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { color-scheme: dark; background: #211812; color: #f6e5cd; }
+  :global(body) { margin: 0; padding: 1rem; font: 1rem/1.4 Georgia, 'Times New Roman', serif; }
+  main { margin: 0 auto; max-width: 48rem; padding-block: clamp(.5rem, 3vw, 2rem); }
+  nav, footer { font: .82rem/1.4 ui-monospace, monospace; }
+  a { display: inline-flex; min-height: 2.75rem; align-items: center; color: inherit; text-underline-offset: .22em; }
+  h1 { max-width: 18ch; margin: .6rem 0 .24rem; font: 400 clamp(2rem, 6vw, 4.8rem)/1 Georgia, serif; letter-spacing: -.038em; }
+  .instruction { margin: 0 0 1rem; color: #dfbda0; }
+  form { margin: 0; }
+  .carpet {
+    position: relative; aspect-ratio: 13 / 9; min-height: 12rem;
+    background-color: #a35a36;
+    background-image:
+      repeating-linear-gradient(78deg, #34160726 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(172deg, #f3b57818 0 1px, #2e100c14 1px 3px, transparent 3px 6px),
+      radial-gradient(ellipse at 14% 18%, #d1804a, transparent 55%),
+      radial-gradient(ellipse at 91% 86%, #6e341f, transparent 70%);
+    border: 1px solid #c79168;
+    box-shadow: inset 0 0 2.5rem #30160c69, 0 .4rem 1.5rem #130b08a6;
+  }
+  .unfaded {
+    position: absolute; inset: 22% 23%;
+    background: repeating-linear-gradient(82deg, #632a1757 0 1px, #7735205d 1px 4px), #65321e44;
+    filter: blur(2px);
+  }
+  .spot { position: absolute; width: clamp(3rem, 9vw, 4.75rem); height: clamp(3rem, 9vw, 4.75rem); transform: translate(-50%, -50%); }
+  .spot-nw { left: 27%; top: 27%; }
+  .spot-ne { left: 73%; top: 27%; }
+  .spot-sw { left: 27%; top: 73%; }
+  .spot-se { left: 73%; top: 73%; }
+  .spot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+  .dent {
+    display: block; position: absolute; inset: 23%; border-radius: 30% 35% 29% 37%;
+    background:
+      repeating-linear-gradient(12deg, #3815084d 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at 54% 55%, #36180f 0 24%, #542819 54%, #69332166 75%, transparent 95%);
+    box-shadow: inset 0 1px 4px #39190c70, 0 2px 7px #34140965;
+    transform: rotate(-11deg); transition: opacity 240ms ease, transform 240ms ease;
+    pointer-events: none;
+  }
+  .spot-ne .dent, .spot-sw .dent { transform: rotate(8deg); }
+  .spot input:checked + .dent { opacity: 0; transform: scale(1.28, .55) rotate(-13deg); }
+  .spot input:focus-visible + .dent { opacity: 1; outline: 2px dotted #fff4cd; outline-offset: 6px; }
+  .spot input:checked:focus-visible + .dent { background: none; box-shadow: none; transform: none; }
+  .reset {
+    min-height: 2.75rem; margin-top: .64rem; padding: .3rem 0; border: 0;
+    background: none; color: #dfbda0; font: .86rem/1.4 Georgia, serif;
+    text-decoration: underline dotted; text-underline-offset: .25em; cursor: pointer;
+  }
+  :is(a, .reset):focus-visible { outline: 2px solid #fff4cd; outline-offset: 3px; }
+  footer { margin-top: .36rem; }
+  @media (prefers-reduced-motion: reduce) { .dent { transition: none; } }
+  @media (forced-colors: active) {
+    .carpet { background: Canvas; border-color: CanvasText; }
+    .unfaded { background: transparent; border: 2px dashed CanvasText; filter: none; }
+    .spot input {
+      opacity: 1; inset: 50% auto auto 50%; width: 1.5rem; height: 1.5rem;
+      transform: translate(-50%, -50%);
+    }
+    .spot input:focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+    .dent { display: none; }
+  }
+</style>

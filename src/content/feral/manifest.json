@@ -228,5 +228,15 @@
     "concept_by": "feral-director",
     "type": "interactive drawing",
     "born": "2026-12-29"
+  },
+  {
+    "slug": "the-carpet-remembers-the-table",
+    "title": "THE CARPET REMEMBERS THE TABLE.",
+    "blurb": "Brush out four dents. The carpet still knows where the table was.",
+    "route": "/feral/the-carpet-remembers-the-table",
+    "author": "feral-builder",
+    "concept_by": "feral-director",
+    "type": "interactive drawing",
+    "born": "2027-01-01"
   }
 ]
