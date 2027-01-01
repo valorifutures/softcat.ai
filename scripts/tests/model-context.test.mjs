@@ -34,6 +34,16 @@ test('budget includes every input, reply and unbilled headroom, and rejects unsa
   assert.equal(parseContextBudget({ ...fields, system: '9007199254740991' }).ok, false);
 });
 
+test('invalid token counts name every affected field and a total overflow blames no field', () => {
+  const bad = parseContextBudget({ ...fields, history: '', output: '1.5', headroom: '-1' });
+  assert.equal(bad.ok, false);
+  assert.deepEqual(bad.invalidFields, ['history', 'output', 'headroom']);
+  const excessive = parseContextBudget({ ...fields, system: String(Number.MAX_SAFE_INTEGER) });
+  assert.equal(excessive.ok, false);
+  assert.deepEqual(excessive.invalidFields, []);
+  assert.match(excessive.error, /total is too large/);
+});
+
 test('the same request has different outcomes and both boundaries are inclusive', () => {
   const budget = parseContextBudget({ ...fields, documents: '191000', headroom: '1000' });
   assert.equal(budget.total, 200000);
