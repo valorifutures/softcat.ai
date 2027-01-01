@@ -19,6 +19,7 @@ export default function ContextWindowViz({ models }: { models: Model[] }) {
   const [notice, setNotice] = useState('');
   const model = models.find(item => item.id === selectedId);
   const budget = parseContextBudget(counts);
+  const invalidFields = new Set(budget.ok ? [] : budget.invalidFields);
   if (!model) return <p>No reviewed model records are available.</p>;
   const result = assessContext(model, budget);
   const rows = models.filter(item => `${item.id} ${item.name} ${item.provider}`.toLowerCase().includes(query.trim().toLowerCase()))
@@ -38,8 +39,8 @@ export default function ContextWindowViz({ models }: { models: Model[] }) {
       <div class="cb-section-title"><div><p class="eyebrow">01 / COUNT THE WHOLE REQUEST</p><h2 id="cb-input-title">What needs to fit?</h2></div><span>Local calculation · no API call</span></div>
       <p class="cb-help" id="cb-count-help">Enter token counts from your tokenizer or API usage. Include messages sent again on this call. The examples are illustrative workloads.</p>
       <div class="cb-presets">{presets.map(preset => <button type="button" onClick={() => { setCounts({ ...preset.counts }); setNotice(''); }}>{preset.name}</button>)}<button type="button" onClick={() => { setCounts(Object.fromEntries(budgetFields.map(field => [field.key, '0']))); setNotice(''); }}>Clear counts</button></div>
-      <div class="cb-fields">{budgetFields.map(field => <label><span><i style={{ background: field.colour }} aria-hidden="true" />{field.label}</span><input type="number" min="0" step="1" inputMode="numeric" value={counts[field.key]} onInput={event => { setCounts({ ...counts, [field.key]: event.currentTarget.value }); setNotice(''); }} aria-invalid={!budget.ok} aria-describedby={budget.ok ? 'cb-count-help' : 'cb-error'} /></label>)}</div>
-      {!budget.ok && <p id="cb-error" role="alert" class="cb-error">{budget.error}</p>}
+      <div class="cb-fields">{budgetFields.map(field => <label><span><i style={{ background: field.colour }} aria-hidden="true" />{field.label}</span><input type="number" min="0" step="1" inputMode="numeric" value={counts[field.key]} onInput={event => { setCounts({ ...counts, [field.key]: event.currentTarget.value }); setNotice(''); }} aria-invalid={invalidFields.has(field.key)} aria-describedby={invalidFields.has(field.key) ? 'cb-count-help cb-error' : 'cb-count-help'} /></label>)}</div>
+      {!budget.ok && <p id="cb-error" role="alert" class="cb-error">{budget.error}{invalidFields.size > 0 && <> Check: {budgetFields.filter(field => invalidFields.has(field.key)).map(field => field.label).join(', ')}.</>}</p>}
       <p class="cb-help">Reply allowance reserves space for the output. Extra headroom leaves space unused for message formatting or uncertain counts. It is your planning margin, not extra billable input.</p>
     </section>
 

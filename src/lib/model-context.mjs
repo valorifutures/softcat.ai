@@ -50,13 +50,18 @@ export const budgetFields = [
 
 export function parseContextBudget(values) {
   const counts = {};
+  const invalidFields = [];
   for (const { key } of budgetFields) {
     const raw = String(values?.[key] ?? '').trim();
-    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(Number(raw))) return { ok: false, error: 'Use a whole number of zero or more in every field.' };
-    counts[key] = Number(raw);
+    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(Number(raw))) {
+      invalidFields.push(key);
+    } else {
+      counts[key] = Number(raw);
+    }
   }
+  if (invalidFields.length) return { ok: false, invalidFields, error: 'Use a whole number of zero or more in each marked field.' };
   const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
-  if (!Number.isSafeInteger(total)) return { ok: false, error: 'The total is too large to calculate reliably. Reduce the counts.' };
+  if (!Number.isSafeInteger(total)) return { ok: false, invalidFields, error: 'The total is too large to calculate reliably. Reduce the counts.' };
   return { ok: true, counts, input: counts.system + counts.history + counts.documents + counts.tools, total, request: total - counts.headroom };
 }
 
