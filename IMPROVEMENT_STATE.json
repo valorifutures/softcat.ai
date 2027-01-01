@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-31T09:05:33Z",
+  "updated_at": "2027-01-01T08:47:22Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "ada51a89b8e5cc361e4f0368f4a516927f3f0758",
-    "at": "2026-12-31T09:05:33Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/52935976924"
+    "sha": "8c8df267fec876bf6feab43751d113da4d78d32c",
+    "at": "2027-01-01T08:47:22Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/53114804190"
   },
   "maintenance_receipt": {
-    "date": "2026-12-31",
-    "problem": "Clearing an empty recipe search removed the focused button and left keyboard focus on the page body.",
-    "change": "Clear the search and task group, restore the full list and return keyboard focus to Find a recipe.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/393",
-    "reviewed_head": "1bc35c11f7f6d7bbda05bf785a81a1893bd279a6",
-    "merge_sha": "ada51a89b8e5cc361e4f0368f4a516927f3f0758",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/52935500424",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/52935976924",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52755775930",
-    "validation": "The validators, 287 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and offline audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,844 accessibility elements with no errors.",
+    "date": "2027-01-01",
+    "problem": "A single invalid count in Context Budget Planner marked all six input fields as invalid.",
+    "change": "Flag and name each count that needs correcting. When the counts are valid but the total is too large, show a separate total error without marking the fields.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/395",
+    "reviewed_head": "2c59da1a8ef38ac7b7981363b600accf089bb5c5",
+    "merge_sha": "8c8df267fec876bf6feab43751d113da4d78d32c",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/53114533905",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/53114804190",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52972525839",
+    "validation": "Validators, 288 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,844 accessibility elements with no errors.",
     "live_checks": [
-      "At 320 and 1,280 CSS pixels, Chromium reproduced focus loss before the change. After deployment, keyboard reset restored the full list and focused the search field. A second query opened Model Evaluation by keyboard and its worked-example copy matched the displayed prompt.",
-      "A pre-change sweep of 24 representative routes at 320, 390, 768 and 1,280 CSS pixels found no page-wide overflow, missing headings or failed same-origin requests."
+      "Chromium followed the Context Budget Planner guide to the tool at 320 and 1,280 CSS pixels. One and two invalid counts marked only the affected fields, which referenced the visible error. An oversized total did not mark any field. Correction restored the 19,000-token example and the copied and downloaded plans matched exactly.",
+      "The pre-change sweep of 24 representative routes at four widths found one main heading per page, no page-wide overflow and no failed same-origin requests. The live Data Extraction recipe copied its displayed worked prompt exactly by keyboard."
     ],
-    "operations_check": "The 30 December price workflow passed refresh and Pages publication. The live Pipeline timestamp and run link matched. Its catalogue receipt lists 23 verified models, four held for review and twelve not listed. No 31 December refresh was visible at preflight. The operations guide is on main and Feral remains manual-only in GitHub Actions.",
-    "scope": "Recipe directory keyboard focus only. No pending tracked drafts were found. Seven existing supporting Horizon review warnings remain. No predictions, review dates, prices, archives or schedules changed."
+    "operations_check": "The 31 December price workflow passed refresh and Pages publication and matched the live Pipeline receipt. The catalogue record lists 23 verified models, four held for review and twelve not listed. No 1 January price run was visible at preflight. The operations guide is on main and legacy Feral remains manual-only.",
+    "scope": "Context Budget Planner input errors only. No pending tracked drafts were found. The Horizon validator reported seven existing review warnings and three scenario band warnings caused by the 2027 year rollover. No prediction, scenario date, price, archive or schedule changed."
   },
   "horizon_review_receipt": {
     "date": "2026-12-28",
@@ -1713,5 +1713,23 @@
     ],
     "operations_check": "The 30 December price workflow passed refresh and Pages publication. The live Pipeline timestamp and run link matched. Its catalogue receipt lists 23 verified models, four held for review and twelve not listed. No 31 December refresh was visible at preflight. The operations guide is on main and Feral remains manual-only in GitHub Actions.",
     "scope": "Recipe directory keyboard focus only. No pending tracked drafts were found. Seven existing supporting Horizon review warnings remain. No predictions, review dates, prices, archives or schedules changed."
+  },
+  "maintenance_2027_01_01": {
+    "date": "2027-01-01",
+    "problem": "A single invalid count in Context Budget Planner marked all six input fields as invalid.",
+    "change": "Flag and name each count that needs correcting. When the counts are valid but the total is too large, show a separate total error without marking the fields.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/395",
+    "reviewed_head": "2c59da1a8ef38ac7b7981363b600accf089bb5c5",
+    "merge_sha": "8c8df267fec876bf6feab43751d113da4d78d32c",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/53114533905",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/53114804190",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52972525839",
+    "validation": "Validators, 288 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,844 accessibility elements with no errors.",
+    "live_checks": [
+      "Chromium followed the Context Budget Planner guide to the tool at 320 and 1,280 CSS pixels. One and two invalid counts marked only the affected fields, which referenced the visible error. An oversized total did not mark any field. Correction restored the 19,000-token example and the copied and downloaded plans matched exactly.",
+      "The pre-change sweep of 24 representative routes at four widths found one main heading per page, no page-wide overflow and no failed same-origin requests. The live Data Extraction recipe copied its displayed worked prompt exactly by keyboard."
+    ],
+    "operations_check": "The 31 December price workflow passed refresh and Pages publication and matched the live Pipeline receipt. The catalogue record lists 23 verified models, four held for review and twelve not listed. No 1 January price run was visible at preflight. The operations guide is on main and legacy Feral remains manual-only.",
+    "scope": "Context Budget Planner input errors only. No pending tracked drafts were found. The Horizon validator reported seven existing review warnings and three scenario band warnings caused by the 2027 year rollover. No prediction, scenario date, price, archive or schedule changed."
   }
 }
