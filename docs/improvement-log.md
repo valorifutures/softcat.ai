@@ -3730,3 +3730,21 @@ A pre-change sweep of 24 representative routes at 320, 390, 768 and 1,280 CSS pi
 
 [Price workflow](https://github.com/valorifutures/softcat.ai/actions/runs/52755775930): The 30 December price workflow passed refresh and Pages publication. The live Pipeline timestamp and run link matched. Its catalogue receipt lists 23 verified models, four held for review and twelve not listed. No 31 December refresh was visible at preflight. The operations guide is on main and Feral remains manual-only in GitHub Actions.
 Recipe directory keyboard focus only. No pending tracked drafts were found. Seven existing supporting Horizon review warnings remain. No predictions, review dates, prices, archives or schedules changed.
+
+
+## 1 January 2027: identify invalid context budget counts
+
+A single invalid count in Context Budget Planner marked all six input fields as invalid. Flag and name each count that needs correcting. When the counts are valid but the total is too large, show a separate total error without marking the fields.
+
+[Fix](https://github.com/valorifutures/softcat.ai/pull/395) reviewed head `2c59da1a8ef38ac7b7981363b600accf089bb5c5`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/53114533905) passed.
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/53114804190) deployed `8c8df267fec876bf6feab43751d113da4d78d32c`.
+
+Validators, 288 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,844 accessibility elements with no errors.
+
+Chromium followed the Context Budget Planner guide to the tool at 320 and 1,280 CSS pixels. One and two invalid counts marked only the affected fields, which referenced the visible error. An oversized total did not mark any field. Correction restored the 19,000-token example and the copied and downloaded plans matched exactly.
+
+The pre-change sweep of 24 representative routes at four widths found one main heading per page, no page-wide overflow and no failed same-origin requests. The live Data Extraction recipe copied its displayed worked prompt exactly by keyboard.
+
+[Price workflow](https://github.com/valorifutures/softcat.ai/actions/runs/52972525839): The 31 December price workflow passed refresh and Pages publication and matched the live Pipeline receipt. The catalogue record lists 23 verified models, four held for review and twelve not listed. No 1 January price run was visible at preflight. The operations guide is on main and legacy Feral remains manual-only.
+Context Budget Planner input errors only. No pending tracked drafts were found. The Horizon validator reported seven existing review warnings and three scenario band warnings caused by the 2027 year rollover. No prediction, scenario date, price, archive or schedule changed.
