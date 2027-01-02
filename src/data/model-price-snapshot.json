@@ -1,21 +1,21 @@
 {
-  "checkedAt": "2027-01-01T13:53:56.044Z",
+  "checkedAt": "2027-01-02T12:34:17.463Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "sourceSha256": "20c77218176e4b0c0168693a26ac71286f78505607bc646dc2131b07adbd7d10",
-  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/53147900681",
+  "sourceSha256": "e0b2f760084932541df6982befe165afe52b3be316ef4a7a50e0dc08f0effc77",
+  "workflowUrl": "https://github.com/valorifutures/softcat.ai/actions/runs/53298032686",
   "maxAutoDelta": 0.5,
-  "catalogueModels": 489,
-  "previousCatalogueModels": 488,
-  "catalogueFloor": 391,
+  "catalogueModels": 491,
+  "previousCatalogueModels": 489,
+  "catalogueFloor": 392,
   "trackedModels": 39,
   "matched": 27,
   "expectedListedModels": 27,
   "expectedListedMatched": 27,
   "newlyNotListed": 0,
   "allowedNewlyNotListed": 2,
-  "verified": 23,
+  "verified": 24,
   "notListed": 12,
-  "reviewNeeded": 4,
+  "reviewNeeded": 3,
   "unverified": 0,
   "priceChanges": 1,
   "checks": [
@@ -40,7 +40,7 @@
       "id": "qwen/qwen3.6-27b",
       "status": "verified",
       "previous": {
-        "inputPrice": 0.45,
+        "inputPrice": 0.32,
         "outputPrice": 3.2
       },
       "quoted": {
@@ -666,33 +666,20 @@
     },
     {
       "id": "z-ai/glm-5.1",
-      "status": "review-needed",
+      "status": "verified",
       "previous": {
         "inputPrice": 0.966,
         "outputPrice": 3.036
       },
       "quoted": {
-        "inputPrice": 1.95,
-        "outputPrice": 6.2
+        "inputPrice": 1.19,
+        "outputPrice": 3.74
       },
       "applied": {
-        "inputPrice": 0.966,
-        "outputPrice": 3.036
+        "inputPrice": 1.19,
+        "outputPrice": 3.74
       },
-      "issues": [
-        {
-          "field": "inputPrice",
-          "reason": "delta-over-50-percent",
-          "previous": 0.966,
-          "quoted": 1.95
-        },
-        {
-          "field": "outputPrice",
-          "reason": "delta-over-50-percent",
-          "previous": 3.036,
-          "quoted": 6.2
-        }
-      ]
+      "issues": []
     },
     {
       "id": "z-ai/glm-5",
