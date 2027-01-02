@@ -1,29 +1,29 @@
 {
-  "updated_at": "2027-01-01T08:47:22Z",
+  "updated_at": "2027-01-02T08:24:00Z",
   "phase": "published-and-pages-verified",
   "active_branch": null,
   "last_verified_deployment": {
-    "sha": "8c8df267fec876bf6feab43751d113da4d78d32c",
-    "at": "2027-01-01T08:47:22Z",
-    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/53114804190"
+    "sha": "97a2b8a0fe375173eef56bab36d0da3a658e32f3",
+    "at": "2027-01-02T08:24:00Z",
+    "url": "https://github.com/valorifutures/softcat.ai/actions/runs/53271447986"
   },
   "maintenance_receipt": {
-    "date": "2027-01-01",
-    "problem": "A single invalid count in Context Budget Planner marked all six input fields as invalid.",
-    "change": "Flag and name each count that needs correcting. When the counts are valid but the total is too large, show a separate total error without marking the fields.",
-    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/395",
-    "reviewed_head": "2c59da1a8ef38ac7b7981363b600accf089bb5c5",
-    "merge_sha": "8c8df267fec876bf6feab43751d113da4d78d32c",
-    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/53114533905",
-    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/53114804190",
-    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/52972525839",
-    "validation": "Validators, 288 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests, 46 recovery tests and both research receipt verifiers passed. The 662-page build and audit checked 34,512 internal links, 3,379 assets and metadata references, and 48,844 accessibility elements with no errors.",
+    "date": "2027-01-02",
+    "problem": "The Horizon validator compared preserved April 2026 scenario bands with the current year, which produced three false warnings at the 2027 rollover.",
+    "change": "Check the bands against the year in the preserved scenario baseline. Continue checking the freshness of separately reviewed forecasts against the current date.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/398",
+    "reviewed_head": "a8fa245f67caf1a69911291f0fd1792ff4b7e69d",
+    "merge_sha": "97a2b8a0fe375173eef56bab36d0da3a658e32f3",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/53271122965",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/53271447986",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/53147900681",
+    "validation": "The validators, 288 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests and 46 recovery tests passed, as did both research receipt verifiers. The unchanged local boundary suite saw two connection resets and a receipt mismatch before both checks passed on an isolated rerun. The 663-page build and offline audit found no errors across 34,518 internal links, 3,381 asset or metadata references and 48,863 accessibility elements. A clock-controlled check before and after midnight UTC confirmed that a genuinely wrong historical band still warns. Seven current review warnings remain.",
     "live_checks": [
-      "Chromium followed the Context Budget Planner guide to the tool at 320 and 1,280 CSS pixels. One and two invalid counts marked only the affected fields, which referenced the visible error. An oversized total did not mark any field. Correction restored the 19,000-token example and the copied and downloaded plans matched exactly.",
-      "The pre-change sweep of 24 representative routes at four widths found one main heading per page, no page-wide overflow and no failed same-origin requests. The live Data Extraction recipe copied its displayed worked prompt exactly by keyboard."
+      "At 320 and 1,280 CSS pixels the live Horizon pages had no page-wide overflow. The Scenarios method opened by keyboard, still dated the original windows to 22 April 2026 and still linked to their preserved Git source.",
+      "Before the change, a 24-route sweep at four viewport widths found no failed same-origin loads or horizontal overflow. The Data Extraction recipe copied its displayed worked example exactly, and Context Budget Planner still isolated an invalid field and recovered the 19,000-token example after correction."
     ],
-    "operations_check": "The 31 December price workflow passed refresh and Pages publication and matched the live Pipeline receipt. The catalogue record lists 23 verified models, four held for review and twelve not listed. No 1 January price run was visible at preflight. The operations guide is on main and legacy Feral remains manual-only.",
-    "scope": "Context Budget Planner input errors only. No pending tracked drafts were found. The Horizon validator reported seven existing review warnings and three scenario band warnings caused by the 2027 year rollover. No prediction, scenario date, price, archive or schedule changed."
+    "operations_check": "The 1 January price workflow passed refresh and Pages publication. Its timestamp and link matched the live Pipeline. The catalogue receipt reports 23 verified models, four held for review and twelve not listed. No 2 January price run was visible at preflight. The operations guide is on main and the legacy Feral workflow remains manual-only.",
+    "scope": "Historical scenario validation only. No pending tracked publication drafts were found. No forecast, review date, scenario window, price, archive or schedule changed."
   },
   "horizon_review_receipt": {
     "date": "2026-12-28",
@@ -1731,5 +1731,23 @@
     ],
     "operations_check": "The 31 December price workflow passed refresh and Pages publication and matched the live Pipeline receipt. The catalogue record lists 23 verified models, four held for review and twelve not listed. No 1 January price run was visible at preflight. The operations guide is on main and legacy Feral remains manual-only.",
     "scope": "Context Budget Planner input errors only. No pending tracked drafts were found. The Horizon validator reported seven existing review warnings and three scenario band warnings caused by the 2027 year rollover. No prediction, scenario date, price, archive or schedule changed."
+  },
+  "maintenance_2027_01_02": {
+    "date": "2027-01-02",
+    "problem": "The Horizon validator compared preserved April 2026 scenario bands with the current year, which produced three false warnings at the 2027 rollover.",
+    "change": "Check the bands against the year in the preserved scenario baseline. Continue checking the freshness of separately reviewed forecasts against the current date.",
+    "pull_request": "https://github.com/valorifutures/softcat.ai/pull/398",
+    "reviewed_head": "a8fa245f67caf1a69911291f0fd1792ff4b7e69d",
+    "merge_sha": "97a2b8a0fe375173eef56bab36d0da3a658e32f3",
+    "hosted_checks": "https://github.com/valorifutures/softcat.ai/actions/runs/53271122965",
+    "deployment": "https://github.com/valorifutures/softcat.ai/actions/runs/53271447986",
+    "price_workflow": "https://github.com/valorifutures/softcat.ai/actions/runs/53147900681",
+    "validation": "The validators, 288 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests and 46 recovery tests passed, as did both research receipt verifiers. The unchanged local boundary suite saw two connection resets and a receipt mismatch before both checks passed on an isolated rerun. The 663-page build and offline audit found no errors across 34,518 internal links, 3,381 asset or metadata references and 48,863 accessibility elements. A clock-controlled check before and after midnight UTC confirmed that a genuinely wrong historical band still warns. Seven current review warnings remain.",
+    "live_checks": [
+      "At 320 and 1,280 CSS pixels the live Horizon pages had no page-wide overflow. The Scenarios method opened by keyboard, still dated the original windows to 22 April 2026 and still linked to their preserved Git source.",
+      "Before the change, a 24-route sweep at four viewport widths found no failed same-origin loads or horizontal overflow. The Data Extraction recipe copied its displayed worked example exactly, and Context Budget Planner still isolated an invalid field and recovered the 19,000-token example after correction."
+    ],
+    "operations_check": "The 1 January price workflow passed refresh and Pages publication. Its timestamp and link matched the live Pipeline. The catalogue receipt reports 23 verified models, four held for review and twelve not listed. No 2 January price run was visible at preflight. The operations guide is on main and the legacy Feral workflow remains manual-only.",
+    "scope": "Historical scenario validation only. No pending tracked publication drafts were found. No forecast, review date, scenario window, price, archive or schedule changed."
   }
 }

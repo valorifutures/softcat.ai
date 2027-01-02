@@ -3748,3 +3748,21 @@ The pre-change sweep of 24 representative routes at four widths found one main h
 
 [Price workflow](https://github.com/valorifutures/softcat.ai/actions/runs/52972525839): The 31 December price workflow passed refresh and Pages publication and matched the live Pipeline receipt. The catalogue record lists 23 verified models, four held for review and twelve not listed. No 1 January price run was visible at preflight. The operations guide is on main and legacy Feral remains manual-only.
 Context Budget Planner input errors only. No pending tracked drafts were found. The Horizon validator reported seven existing review warnings and three scenario band warnings caused by the 2027 year rollover. No prediction, scenario date, price, archive or schedule changed.
+
+
+## 2 January 2027: validate the original Horizon scenario bands
+
+The Horizon validator compared preserved April 2026 scenario bands with the current year, which produced three false warnings at the 2027 rollover. Check the bands against the year in the preserved scenario baseline. Continue checking the freshness of separately reviewed forecasts against the current date.
+
+[Fix](https://github.com/valorifutures/softcat.ai/pull/398) reviewed head `a8fa245f67caf1a69911291f0fd1792ff4b7e69d`.
+[Hosted checks](https://github.com/valorifutures/softcat.ai/actions/runs/53271122965) passed.
+[Pages](https://github.com/valorifutures/softcat.ai/actions/runs/53271447986) deployed `97a2b8a0fe375173eef56bab36d0da3a658e32f3`.
+
+The validators, 288 Node tests, 32 Python publication tests, 141 bot tests, 25 boundary tests and 46 recovery tests passed, as did both research receipt verifiers. The unchanged local boundary suite saw two connection resets and a receipt mismatch before both checks passed on an isolated rerun. The 663-page build and offline audit found no errors across 34,518 internal links, 3,381 asset or metadata references and 48,863 accessibility elements. A clock-controlled check before and after midnight UTC confirmed that a genuinely wrong historical band still warns. Seven current review warnings remain.
+
+At 320 and 1,280 CSS pixels the live Horizon pages had no page-wide overflow. The Scenarios method opened by keyboard, still dated the original windows to 22 April 2026 and still linked to their preserved Git source.
+
+Before the change, a 24-route sweep at four viewport widths found no failed same-origin loads or horizontal overflow. The Data Extraction recipe copied its displayed worked example exactly, and Context Budget Planner still isolated an invalid field and recovered the 19,000-token example after correction.
+
+[Price workflow](https://github.com/valorifutures/softcat.ai/actions/runs/53147900681): The 1 January price workflow passed refresh and Pages publication. Its timestamp and link matched the live Pipeline. The catalogue receipt reports 23 verified models, four held for review and twelve not listed. No 2 January price run was visible at preflight. The operations guide is on main and the legacy Feral workflow remains manual-only.
+Historical scenario validation only. No pending tracked publication drafts were found. No forecast, review date, scenario window, price, archive or schedule changed.
