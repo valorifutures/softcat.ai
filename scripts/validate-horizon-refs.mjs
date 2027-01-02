@@ -239,20 +239,21 @@ for (const s of scenarios) {
 
 // Retain validation of the April 2026 representative years and bands.
 // The current explorer plots timeframe wording, not these historical points.
-const BAND_NEAR_MAX_DELTA = 4;   // 0-4 years out of currentYear
+const BAND_NEAR_MAX_DELTA = 4;   // 0-4 years from the baseline year
 const BAND_MID_MAX_DELTA = 9;    // 5-9 years out
 const BAND_FAR_MAX_DELTA = 19;   // 10-19 years out; 20+ is indefinite
 
-function yearToBand(year, currentYear) {
+function yearToBand(year, baselineYear) {
   if (year == null) return 'indefinite';
-  const delta = year - currentYear;
+  const delta = year - baselineYear;
   if (delta <= BAND_NEAR_MAX_DELTA) return 'near';
   if (delta <= BAND_MID_MAX_DELTA) return 'mid';
   if (delta <= BAND_FAR_MAX_DELTA) return 'far';
   return 'indefinite';
 }
 
-const CURRENT_YEAR = new Date().getUTCFullYear();
+// The snapshot keeps its original bands as the calendar moves on.
+const SCENARIO_BASELINE_YEAR = new Date(history[0]?.date).getUTCFullYear();
 for (const s of scenarios) {
   // debate_ref must resolve to an existing debate id.
   if (s.debate_ref) {
@@ -261,22 +262,22 @@ for (const s of scenarios) {
       errors.push(`scenarios.json: "${s.id}" debate_ref -> unknown debate id "${s.debate_ref}"`);
     }
   }
-  // Band/year consistency (warning — bot drift without band update is expected).
+  // Check the preserved band against the date of the original scenario.
   for (const stance of ['optimistic', 'pragmatic', 'sceptical']) {
     const entry = s[stance];
     if (!entry || !entry.band) continue;
     const { year, band } = entry;
     if (band === 'indefinite' && year != null) {
       warnings.push(
-        `scenarios.json: "${s.id}" ${stance} has band="indefinite" but year=${year} (year will be ignored at render)`,
+        `scenarios.json: "${s.id}" ${stance} has band="indefinite" but year=${year} (the historical fields disagree)`,
       );
       continue;
     }
     if (band !== 'indefinite' && year != null) {
-      const derived = yearToBand(year, CURRENT_YEAR);
+      const derived = yearToBand(year, SCENARIO_BASELINE_YEAR);
       if (derived !== band) {
         warnings.push(
-          `scenarios.json: "${s.id}" ${stance} band="${band}" does not match year-derived band="${derived}" (year=${year}, currentYear=${CURRENT_YEAR})`,
+          `scenarios.json: "${s.id}" ${stance} band="${band}" does not match year-derived band="${derived}" (year=${year}, baselineYear=${SCENARIO_BASELINE_YEAR})`,
         );
       }
     }
